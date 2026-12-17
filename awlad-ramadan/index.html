@@ -4,17 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مركز صيانة أولاد رمضان | صيانة تلاجات وغسالات وبوتاجازات في المنصورة</title>
+<meta name="keywords" content="صيانة المنصورة، صيانة ثلاجات المنصورة، صيانة غسالات المنصورة، صيانة بوتاجازات المنصورة، أولاد رمضان، مركز صيانة أولاد رمضان">
 <meta name="description" content="صيانة تلاجات وغسالات وديب فريزر وبوتاجازات وسخانات وتكييفات وكهرباء منزلية في كل مناطق المنصورة. اختار الجهاز والعطل ومنطقتك، والفني يجيلك لحد البيت بنفس اليوم.">
 <meta name="theme-color" content="#0B1F22">
 <meta property="og:title" content="مركز صيانة أولاد رمضان">
 <meta property="og:description" content="قولنا العطل ومنطقتك، والفني يجيلك النهارده. كشف في البيت وضمان على الإصلاح.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://emadborey123-rgb.github.io/awlad-ramadan/">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://emadborey123-rgb.github.io/awlad-ramadan/">
+<meta name="robots" content="index,follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.pexels.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"مركز صيانة أولاد رمضان","telephone":"+201009079976","areaServed":"المنصورة، الدقهلية","address":{"@type":"PostalAddress","streetAddress":"نهاية شارع السجل، مساكن الشناوي","addressLocality":"المنصورة","addressRegion":"الدقهلية","addressCountry":"EG"},"openingHours":"Sa-Th 09:00-22:00","priceRange":"$$"}
+{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"مركز صيانة أولاد رمضان","telephone":"+201065394263","url":"https://emadborey123-rgb.github.io/awlad-ramadan/","openingHours":"Sa-Th 09:00-22:00","contactPoint":[{"@type":"ContactPoint","telephone":"+201065476721","contactType":"customer service","name":"المهندس رمضان"},{"@type":"ContactPoint","telephone":"+201065394263","contactType":"customer service","name":"المهندس عبد الله رمضان"},{"@type":"ContactPoint","telephone":"+201027064404","contactType":"customer service","name":"المهندس محمد رمضان"}],"areaServed":"المنصورة، الدقهلية","address":{"@type":"PostalAddress","streetAddress":"نهاية شارع السجل، مساكن الشناوي","addressLocality":"المنصورة","addressRegion":"الدقهلية","addressCountry":"EG"},"openingHours":"Sa-Th 09:00-22:00","priceRange":"$$"}
 </script>
 <style>
 :root{
@@ -792,7 +797,7 @@ footer{background:#07161A;border-top:4px solid var(--blue)}
         <li>السبت إلى الخميس، 9 ص إلى 10 م</li>
       </ul>
     </div>
-    <div class="copy"><span>© <span id="yr"></span> مركز صيانة أولاد رمضان</span><span>نموذج عرض (Demo)</span></div>
+    <div class="copy"><span>© <span id="yr"></span> مركز صيانة أولاد رمضان</span><span>المنصورة، نهاية شارع السجل، مساكن الشناوي</span></div>
   </div>
 </footer>
 
@@ -809,18 +814,17 @@ footer{background:#07161A;border-top:4px solid var(--blue)}
    ========================================================= */
 const CONFIG = {
   name: "مركز صيانة أولاد رمضان",
-  whatsapp: "201009079976",       // international format, no +
-  phone: "01009079976",
+  whatsapp: "201065394263",       // receives all service requests (international format, no +)
+  phone: "01065394263",
   ticketPrefix: "AR"
 };
 
 /* Appliances: brands, specs (type questions) and common faults */
-/* Engineers shown in the "اتصل الآن" section (from the center's card).
-   Demo: every call/WhatsApp goes to the demo number. Put each engineer's real number in phone when going live. */
+/* Engineers shown in the "اتصل الآن" section: each one has his own call/WhatsApp number. */
 const TEAM = [
-  { name:"المهندس رمضان", role:"الإدارة", phone:CONFIG.phone },
-  { name:"المهندس عبد الله رمضان", role:"مهندس صيانة أجهزة منزلية", phone:CONFIG.phone },
-  { name:"المهندس محمد رمضان", role:"مهندس صيانة أجهزة منزلية", phone:CONFIG.phone }
+  { name:"المهندس رمضان", role:"الإدارة", phone:"01065476721" },
+  { name:"المهندس عبد الله رمضان", role:"مهندس صيانة أجهزة منزلية", phone:"01065394263" },
+  { name:"المهندس محمد رمضان", role:"مهندس صيانة أجهزة منزلية", phone:"01027064404" }
 ];
 const COMMON_FRIDGE_BRANDS = ["توشيبا العربي","شارب العربي","سامسونج","إل جي","كريازي","يونيون إير","إيديال زانوسي","فريش","بيكو","وايت ويل","هيتاشي","ميديا"];
 const APPLIANCES = [
@@ -1230,7 +1234,7 @@ $("#areaCloud").innerHTML = `<span class="g">المنصورة</span>` + AREAS.ma
 /* --- team --- */
 $("#teamCards").innerHTML = TEAM.map(t => `
   <div class="eng"><span class="av"><svg class="i"><use href="#ic-user"/></svg></span>
-    <div><b>${esc(t.name)}</b><small>${esc(t.role)}</small></div>
+    <div><b>${esc(t.name)}</b><small>${esc(t.role)} • <span dir="ltr">${esc(t.phone)}</span></small></div>
     <a class="btn btn-blue btn-sm" href="tel:${t.phone}"><svg class="i"><use href="#ic-phone"/></svg><span>اتصل</span></a>
     <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/2${t.phone}?text=${encodeURIComponent("السلام عليكم يا " + t.name + "، محتاج فني صيانة في المنصورة.")}" aria-label="واتساب ${esc(t.name)}"><svg class="i"><use href="#ic-wa"/></svg></a>
   </div>`).join("");
