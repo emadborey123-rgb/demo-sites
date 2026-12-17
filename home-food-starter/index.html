@@ -431,7 +431,7 @@ function renderSummary(){
   $("clearBtn").hidden = !ids.length;
   $("lines").innerHTML = ITEMS.filter(i => cart[i.id]).map(i => `
     <li class="line"><b>${i.name}</b><span class="lp">${money(i.price * cart[i.id])}</span>
-      <span class="meta">${cart[i.id].toLocaleString("ar-EG")} × ${money(i.price)} (${i.unit})</span>
+      <span class="meta">${i.unit} – ${cart[i.id].toLocaleString("ar-EG")} × ${money(i.price)}</span>
       ${stepper(i.id, cart[i.id], "mini")}</li>`).join("");
   $("subTotal").textContent = money(t.sub);
   $("delFee").textContent = !t.area ? "اختار المنطقة" : t.area.fee == null ? "هنأكدها معاك" : money(t.area.fee);
@@ -484,7 +484,7 @@ $("orderForm").addEventListener("submit", e => {
   if (bad.length) { $(bad[0]).focus(); return; }
 
   const t = totals();
-  const lines = ITEMS.filter(i => cart[i.id]).map(i => `▪️ ${i.name} (${i.unit}) × ${cart[i.id]} = ${i.price * cart[i.id]} ج.م`);
+  const lines = ITEMS.filter(i => cart[i.id]).map(i => `▪️ ${i.name} – ${i.unit} × ${cart[i.id]} = ${i.price * cart[i.id]} ج.م`);
   const msg = [
     `السلام عليكم 👋`,
     `أريد طلب من ${CONFIG.brand}:`,

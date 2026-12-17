@@ -151,7 +151,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;o
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---------- marquee ---------- */
-.strip{background:var(--olive-deep);color:var(--paper);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:10px -10px 0;position:relative;z-index:2}
+.strip{background:var(--olive-deep);color:var(--paper);overflow:hidden;padding:16px 0;position:relative;z-index:2;-webkit-mask-image:linear-gradient(to left,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(to left,transparent,#000 8%,#000 92%,transparent)}
 .strip-track{display:flex;gap:48px;width:max-content;animation:marquee 32s linear infinite}
 .strip-track span{display:flex;align-items:center;gap:48px;font-family:var(--f-display);font-size:1.35rem;white-space:nowrap}
 .strip-track span::after{content:"✦";color:var(--terra);font-size:1rem}
@@ -276,12 +276,76 @@ main{overflow-x:clip}
 .copy{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;font-size:.85rem;color:#8A8174}
 
 /* floating wa */
-.fab{position:fixed;bottom:22px;left:22px;z-index:40;width:60px;height:60px;border-radius:50%;background:#1F8F55;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(31,143,85,.8);transition:transform .35s var(--ease),opacity .35s;opacity:0;transform:scale(.6);pointer-events:none}
+.fab{position:fixed;bottom:22px;left:22px;z-index:40;width:60px;height:60px;border-radius:50%;background:var(--olive-deep);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(54,64,42,.8);transition:transform .35s var(--ease),opacity .35s;opacity:0;transform:scale(.6);pointer-events:none}
 .fab.show{opacity:1;transform:scale(1);pointer-events:auto}
 .fab:hover{transform:scale(1.08)}
-.fab svg{width:30px;height:30px}
-.fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #1F8F55;animation:ring 2.4s infinite}
+.fab svg{width:28px;height:28px}
+.fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--terra);animation:ring 2.4s infinite;opacity:0}
+.fab.has::before{opacity:1}
 @keyframes ring{from{transform:scale(1);opacity:.7}to{transform:scale(1.6);opacity:0}}
+
+
+/* ---------- cart ---------- */
+.add{height:40px;padding:0 18px;border-radius:999px;background:var(--terra);color:#fff;font-weight:600;font-size:.95rem;display:inline-flex;align-items:center;gap:6px;transition:background .25s}
+.add:hover{background:var(--terra-deep)}
+.add svg,.step svg{width:18px;height:18px}
+.step{display:inline-flex;align-items:center;background:var(--olive-deep);color:var(--paper);border-radius:999px;height:40px;padding:2px}
+.step button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
+.step button:hover{background:rgba(255,255,255,.15)}
+.step output{min-width:28px;text-align:center;font-weight:700}
+.dish.in-cart{box-shadow:0 0 0 2px var(--olive),var(--shadow)}
+.cart-count{background:var(--terra);color:#fff;border-radius:999px;min-width:22px;height:22px;padding:0 6px;display:inline-grid;place-items:center;font-size:.8rem;font-weight:700;line-height:1}
+.nav-cart{position:relative;width:46px;height:46px;border-radius:14px;background:var(--paper);box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;color:var(--olive-deep)}
+.nav-cart svg{width:22px;height:22px}
+.nav-cart .cart-count{position:absolute;top:-6px;left:-6px}
+.bump{animation:bump .4s var(--ease)}
+@keyframes bump{40%{transform:scale(1.25)}}
+.overlay{position:fixed;inset:0;background:rgba(42,37,31,.45);z-index:70;opacity:0;pointer-events:none;transition:opacity .35s}
+.cart-open .overlay{opacity:1;pointer-events:auto}
+.cart{position:fixed;top:0;bottom:0;left:0;width:min(440px,100%);background:var(--paper);z-index:80;display:flex;flex-direction:column;transform:translateX(-105%);transition:transform .45s var(--ease);box-shadow:20px 0 60px -30px rgba(0,0,0,.5);visibility:hidden}
+.cart-open .cart{transform:none;visibility:visible}
+.cart-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:var(--olive-deep);color:var(--paper)}
+.cart-head h2{font-family:var(--f-display);font-size:1.4rem}
+.cart-x{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:1.4rem;line-height:1}
+.cart-body{flex:1;overflow:auto;padding:18px 22px 24px}
+.cart-empty{text-align:center;color:var(--muted);padding:30px 10px}
+.cart-empty svg{width:52px;height:52px;color:var(--sage);margin:0 auto 10px}
+.cart-empty .btn{margin-top:16px}
+.lines{list-style:none;display:grid;gap:12px}
+.line{display:grid;grid-template-columns:56px 1fr auto;gap:2px 12px;align-items:center;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.line img{width:56px;height:56px;border-radius:12px;object-fit:cover;grid-row:span 2;background:var(--sand)}
+.line b{font-weight:600;font-size:.95rem;line-height:1.4}
+.line .lp{font-family:var(--f-display);font-weight:700;white-space:nowrap}
+.line .meta{font-size:.8rem;color:var(--muted)}
+.mini{display:inline-flex;align-items:center;background:var(--cream);border-radius:999px;padding:2px;justify-self:end}
+.mini button{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--olive-deep)}
+.mini button:hover{background:var(--sand)}
+.mini svg{width:14px;height:14px}
+.mini output{min-width:20px;text-align:center;font-weight:600;font-size:.9rem}
+.totals{display:grid;gap:6px;margin:16px 0 6px;font-size:.95rem}
+.totals div{display:flex;justify-content:space-between}
+.totals .muted{color:var(--muted)}
+.totals .grand{font-family:var(--f-display);font-size:1.35rem;font-weight:700;color:var(--olive-deep);border-top:2px solid var(--olive-deep);padding-top:10px;margin-top:4px}
+.totals .grand span:last-child{color:var(--terra)}
+.cart form{display:grid;gap:12px;margin-top:18px}
+.f-title{font-family:var(--f-display);font-size:1.12rem;color:var(--olive-deep)}
+.cart label{display:grid;gap:4px;font-size:.88rem;font-weight:500}
+.cart label .opt{color:var(--muted);font-weight:400}
+.cart input,.cart select,.cart textarea{width:100%;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink)}
+.cart input:focus,.cart select:focus,.cart textarea:focus{outline:none;border-color:var(--olive);background:#fff}
+.cart textarea{resize:vertical;min-height:60px}
+.bad input,.bad select,.bad textarea{border-color:#B3261E!important;background:#FFF5F3!important}
+.fmsg{font-size:.8rem;color:#B3261E;display:none}
+.bad .fmsg{display:block}
+.cart-foot{padding:14px 22px 18px;border-top:1px solid var(--line);background:var(--paper)}
+.send{width:100%;height:54px;border-radius:999px;background:#1F8F55;color:#fff;font-weight:700;font-size:1.05rem;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .25s}
+.send:hover{background:#187646}
+.send svg{width:24px;height:24px}
+.send-note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:8px}
+.toast{position:fixed;top:90px;left:50%;transform:translate(-50%,-16px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-size:.92rem;z-index:90;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.fab .cart-count{position:absolute;top:-4px;right:-4px}
+@media (max-width:620px){.dish-foot{flex-wrap:wrap}.cart-head,.cart-body,.cart-foot{padding-inline:16px}}
 
 /* reveal */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -350,6 +414,10 @@ main{overflow-x:clip}
   <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
   <symbol id="i-truck" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></g></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></g></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></g></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></symbol>
 </svg>
 
@@ -371,7 +439,8 @@ main{overflow-x:clip}
       </ul>
     </nav>
     <div class="nav-cta">
-      <a href="#" class="btn btn-terra" data-wa>اطلب الآن</a>
+      <a href="#menu" class="btn btn-terra">اطلب الآن</a>
+      <button type="button" class="nav-cart" data-open-cart aria-label="سلة الطلب"><svg><use href="#i-bag"/></svg><span class="cart-count" data-count>٠</span></button>
       <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="drawer"><span></span></button>
     </div>
   </div>
@@ -384,7 +453,7 @@ main{overflow-x:clip}
     <li><a class="dl" href="#about">من نحن <span>03</span></a></li>
     <li><a class="dl" href="#order">تواصل معنا <span>04</span></a></li>
   </ul>
-  <a href="#" class="btn btn-wa" data-wa><svg><use href="#i-wa"/></svg> اطلب عبر واتساب</a>
+  <button type="button" class="btn btn-wa" data-open-cart><svg><use href="#i-bag"/></svg> سلة الطلب</button>
   <a href="#" class="btn btn-light" data-tel><svg><use href="#i-phone"/></svg> اتصل بينا</a>
   <div class="drawer-foot">بنستقبل الطلبات من ١٠ الصبح لـ ٩ بالليل</div>
 </div>
@@ -399,7 +468,7 @@ main{overflow-x:clip}
       <p class="lead reveal d2">أكل بيتي مصري بنطبخه كل يوم الصبح بإيدينا، بمكونات طازة ونَفَس ست البيت. من غير مواد حافظة، ومن مطبخنا لسفرتك وهو لسه سخن.</p>
       <div class="hero-actions reveal d3">
         <a href="#menu" class="btn btn-terra">تصفح قائمة الطعام <svg><use href="#i-arrow"/></svg></a>
-        <a href="#" class="btn btn-ghost" data-wa><svg><use href="#i-wa"/></svg> اطلب عبر واتساب</a>
+        <a href="#" class="btn btn-ghost" data-wa><svg><use href="#i-wa"/></svg> استفسر على واتساب</a>
       </div>
       <div class="hero-meta reveal d3">
         <div><strong>+٢٠٠٠</strong><span>طلب وصل بيوت سعيدة</span></div>
@@ -449,7 +518,7 @@ main{overflow-x:clip}
       <div class="reveal">
         <span class="kicker">من مطبخنا</span>
         <h2 class="sec-title">قائمة الطعام</h2>
-        <p class="sec-sub">كل طبق بيتعمل بالطلب في نفس اليوم. اختار اللي نفسك فيه واطلبه بضغطة على واتساب.</p>
+        <p class="sec-sub">كل طبق بيتعمل بالطلب في نفس اليوم. اضغط «أضف» واختار الكمية، وطلبك كله هيتجمع في السلة.</p>
       </div>
       <div class="filters reveal d1" role="group" aria-label="تصفية الأطباق">
         <button class="chip" data-filter="all" aria-pressed="true">الكل</button>
@@ -460,84 +529,84 @@ main{overflow-x:clip}
     </div>
 
     <div class="menu-grid" id="menuGrid">
-      <article class="dish reveal" data-cat="main">
+      <article class="dish reveal" data-cat="main" data-id="mahshi" data-price="240" data-unit="كيلو">
         <div class="dish-img">
           <img loading="lazy" src="https://images.pexels.com/photos/27294718/pexels-photo-27294718.jpeg?auto=compress&cs=tinysrgb&w=640" alt="طبق محشي ورق عنب بالليمون والنعناع" width="640" height="512">
           <span class="tag">الأكثر طلبًا</span>
         </div>
         <div class="dish-body">
-          <div class="dish-top"><h3>محشي ورق عنب وكرنب</h3><span class="price">١٥٠<small>ج.م</small></span></div>
+          <div class="dish-top"><h3>محشي ورق عنب وكرنب</h3><span class="price">٢٤٠<small>ج.م</small></span></div>
           <p>ورق عنب وكرنب ملفوف بإيدينا، محشي رز بالخلطة الخضرا والطماطم، ومستوي في شوربة على نار هادية.</p>
-          <div class="dish-foot"><span class="unit">كيلو</span><a href="#" class="order-link" data-wa data-dish="محشي ورق عنب وكرنب (كيلو)"><svg><use href="#i-wa"/></svg> اطلب</a></div>
+          <div class="dish-foot"><span class="unit">كيلو</span><div class="ctl"></div></div>
         </div>
       </article>
 
-      <article class="dish reveal d1" data-cat="main">
+      <article class="dish reveal d1" data-cat="main" data-id="molokhia" data-price="260" data-unit="ربع أرنب + رز">
         <div class="dish-img">
           <img loading="lazy" src="https://images.pexels.com/photos/17696680/pexels-photo-17696680.jpeg?auto=compress&cs=tinysrgb&w=640" alt="طاجن ملوخية خضرا" width="640" height="512">
           <span class="tag green">طازة</span>
         </div>
         <div class="dish-body">
-          <div class="dish-top"><h3>ملوخية بالأرانب</h3><span class="price">٢٢٠<small>ج.م</small></span></div>
+          <div class="dish-top"><h3>ملوخية بالأرانب</h3><span class="price">٢٦٠<small>ج.م</small></span></div>
           <p>ملوخية خضرا مخروطة في البيت بالشهقة والتقلية، مع ربع أرنب متسبك وطبق رز أبيض.</p>
-          <div class="dish-foot"><span class="unit">وجبة لفرد · متاحة بالفراخ</span><a href="#" class="order-link" data-wa data-dish="ملوخية بالأرانب"><svg><use href="#i-wa"/></svg> اطلب</a></div>
+          <div class="dish-foot"><span class="unit">ربع أرنب + رز</span><div class="ctl"></div></div>
         </div>
       </article>
 
-      <article class="dish reveal d2" data-cat="main">
+      <article class="dish reveal d2" data-cat="main" data-id="chicken" data-price="380" data-unit="فرخة كاملة + رز">
         <div class="dish-img">
           <img loading="lazy" src="https://images.pexels.com/photos/10821324/pexels-photo-10821324.jpeg?auto=compress&cs=tinysrgb&w=640" alt="فرخة مشوية كاملة مع بطاطس وفاصوليا" width="640" height="512">
         </div>
         <div class="dish-body">
-          <div class="dish-top"><h3>فراخ مشوية</h3><span class="price">٢٨٠<small>ج.م</small></span></div>
+          <div class="dish-top"><h3>فراخ مشوية</h3><span class="price">٣٨٠<small>ج.م</small></span></div>
           <p>فرخة كاملة متتبلة من الليلة اللي قبلها بالثوم والليمون والبهارات، ومشوية لحد ما تبقى دهبي.</p>
-          <div class="dish-foot"><span class="unit">فرخة كاملة</span><a href="#" class="order-link" data-wa data-dish="فراخ مشوية (فرخة كاملة)"><svg><use href="#i-wa"/></svg> اطلب</a></div>
+          <div class="dish-foot"><span class="unit">فرخة كاملة + رز</span><div class="ctl"></div></div>
         </div>
       </article>
 
-      <article class="dish reveal" data-cat="oven">
+      <article class="dish reveal" data-cat="oven" data-id="bechamel" data-price="360" data-unit="صينية وسط (٣–٤ أفراد)">
         <div class="dish-img">
           <img loading="lazy" src="https://images.pexels.com/photos/14930731/pexels-photo-14930731.jpeg?auto=compress&cs=tinysrgb&w=640" alt="صينية مكرونة بشاميل بالجبنة" width="640" height="512">
           <span class="tag">طلب العيلة</span>
         </div>
         <div class="dish-body">
-          <div class="dish-top"><h3>مكرونة بشاميل</h3><span class="price">١٨٠<small>ج.م</small></span></div>
+          <div class="dish-top"><h3>مكرونة بشاميل</h3><span class="price">٣٦٠<small>ج.م</small></span></div>
           <p>طبقات مكرونة ولحمة مفرومة متسبكة، وصوص بشاميل كريمي ووشّ محمر في الفرن.</p>
-          <div class="dish-foot"><span class="unit">صينية وسط (٣–٤ أفراد)</span><a href="#" class="order-link" data-wa data-dish="مكرونة بشاميل (صينية وسط)"><svg><use href="#i-wa"/></svg> اطلب</a></div>
+          <div class="dish-foot"><span class="unit">صينية وسط (٣–٤ أفراد)</span><div class="ctl"></div></div>
         </div>
       </article>
 
-      <article class="dish reveal d1" data-cat="oven">
+      <article class="dish reveal d1" data-cat="oven" data-id="tray" data-price="390" data-unit="صينية (٣ أفراد)">
         <div class="dish-img">
           <img loading="lazy" src="https://images.pexels.com/photos/4589139/pexels-photo-4589139.jpeg?auto=compress&cs=tinysrgb&w=640" alt="صينية بطاطس بالفراخ في الفرن" width="640" height="512">
         </div>
         <div class="dish-body">
-          <div class="dish-top"><h3>صينية بطاطس بالفراخ</h3><span class="price">٢٤٠<small>ج.م</small></span></div>
+          <div class="dish-top"><h3>صينية بطاطس بالفراخ</h3><span class="price">٣٩٠<small>ج.م</small></span></div>
           <p>أوراك فراخ متتبلة على بطاطس وبصل وطماطم، مستوية في الفرن لحد ما الصلصة تتسبك.</p>
-          <div class="dish-foot"><span class="unit">صينية (٣ أفراد)</span><a href="#" class="order-link" data-wa data-dish="صينية بطاطس بالفراخ"><svg><use href="#i-wa"/></svg> اطلب</a></div>
+          <div class="dish-foot"><span class="unit">صينية (٣ أفراد)</span><div class="ctl"></div></div>
         </div>
       </article>
 
-      <article class="dish reveal d2" data-cat="main">
+      <article class="dish reveal d2" data-cat="main" data-id="kofta" data-price="230" data-unit="وجبة لفرد">
         <div class="dish-img">
           <img loading="lazy" src="https://images.pexels.com/photos/14731641/pexels-photo-14731641.jpeg?auto=compress&cs=tinysrgb&w=640" alt="كفتة مشوية مع رز" width="640" height="512">
         </div>
         <div class="dish-body">
-          <div class="dish-top"><h3>كفتة ورز</h3><span class="price">١٩٠<small>ج.م</small></span></div>
+          <div class="dish-top"><h3>كفتة ورز</h3><span class="price">٢٣٠<small>ج.م</small></span></div>
           <p>كفتة لحمة بلدي بالبقدونس والبصل، مشوية ومعاها رز بالشعرية وسلطة بلدي.</p>
-          <div class="dish-foot"><span class="unit">وجبة لفرد</span><a href="#" class="order-link" data-wa data-dish="كفتة ورز"><svg><use href="#i-wa"/></svg> اطلب</a></div>
+          <div class="dish-foot"><span class="unit">وجبة لفرد</span><div class="ctl"></div></div>
         </div>
       </article>
 
-      <article class="dish reveal" data-cat="daily">
+      <article class="dish reveal" data-cat="daily" data-id="daily" data-price="150" data-unit="وجبة لفرد">
         <div class="dish-img">
           <img loading="lazy" src="https://images.pexels.com/photos/9133003/pexels-photo-9133003.jpeg?auto=compress&cs=tinysrgb&w=640" alt="مكونات كشري مصري في أطباق" width="640" height="512">
           <span class="tag green">كل يوم جديد</span>
         </div>
         <div class="dish-body">
-          <div class="dish-top"><h3>طبق اليوم</h3><span class="price">١٢٠<small>ج.م</small></span></div>
+          <div class="dish-top"><h3>طبق اليوم</h3><span class="price">١٥٠<small>ج.م</small></span></div>
           <p>كل يوم طبخة مختلفة: كشري بيتي، فاصوليا ورز، بامية باللحمة، أو بسلة بالجزر. اسألنا على طبخة النهارده.</p>
-          <div class="dish-foot"><span class="unit">وجبة لفرد</span><a href="#" class="order-link" data-wa data-dish="طبق اليوم (عايز أعرف طبخة النهارده)"><svg><use href="#i-wa"/></svg> اطلب</a></div>
+          <div class="dish-foot"><span class="unit">وجبة لفرد</span><div class="ctl"></div></div>
         </div>
       </article>
 
@@ -553,18 +622,18 @@ main{overflow-x:clip}
         </div>
       </article>
 
-      <article class="dish reveal d2" data-cat="oven">
+      <article class="dish reveal d2" data-cat="oven" data-id="ruqaq" data-price="340" data-unit="صينية وسط">
         <div class="dish-img">
           <img loading="lazy" src="https://images.pexels.com/photos/6163259/pexels-photo-6163259.jpeg?auto=compress&cs=tinysrgb&w=640" alt="صينية رقاق باللحمة محمرة في الفرن" width="640" height="512">
         </div>
         <div class="dish-body">
-          <div class="dish-top"><h3>رقاق باللحمة</h3><span class="price">٢٠٠<small>ج.م</small></span></div>
+          <div class="dish-top"><h3>رقاق باللحمة</h3><span class="price">٣٤٠<small>ج.م</small></span></div>
           <p>رقاق مقرمش بطبقات لحمة مفرومة متسبكة، مدهون سمنة بلدي ومحمر في الفرن.</p>
-          <div class="dish-foot"><span class="unit">صينية وسط</span><a href="#" class="order-link" data-wa data-dish="رقاق باللحمة (صينية وسط)"><svg><use href="#i-wa"/></svg> اطلب</a></div>
+          <div class="dish-foot"><span class="unit">صينية وسط</span><div class="ctl"></div></div>
         </div>
       </article>
     </div>
-    <p class="menu-note reveal">الأسعار تجريبية للعرض. عايز كمية أكبر أو طبق مش موجود؟ <a href="#" data-wa data-dish="طلب خاص">كلمنا على واتساب</a></p>
+    <p class="menu-note reveal">الأسعار للعرض. عايز كمية أكبر أو طبق مش موجود؟ <a href="#" data-wa data-dish="طلب خاص">كلمنا على واتساب</a></p>
   </div>
 </section>
 
@@ -642,12 +711,12 @@ main{overflow-x:clip}
         <span class="kicker">جعان؟</span>
         <h2 class="sec-title">اطلب في ٣ خطوات بسيطة</h2>
         <ol class="steps">
-          <li><div><b>اختار أطباقك</b><span>من قائمة الطعام أو اسألنا على طبخة النهارده.</span></div></li>
-          <li><div><b>ابعتلنا على واتساب</b><span>الرسالة بتتكتب لوحدها، ضيف بس العنوان والكمية.</span></div></li>
-          <li><div><b>استلم أكلك سخن</b><span>نأكدلك الطلب وميعاد التوصيل، والدفع كاش عند الاستلام.</span></div></li>
+          <li><div><b>اختار أطباقك</b><span>اضغط «أضف» على الطبق وحدد الكمية بـ + و −.</span></div></li>
+          <li><div><b>راجع السلة واكتب بياناتك</b><span>هتشوف ملخص الطلب والتوصيل والإجمالي قبل ما تبعت.</span></div></li>
+          <li><div><b>اطلب عبر واتساب</b><span>الرسالة بتتكتب لوحدها، ونأكدلك الطلب والميعاد. الدفع كاش عند الاستلام.</span></div></li>
         </ol>
         <div class="order-actions">
-          <a href="#" class="btn btn-wa" data-wa><svg><use href="#i-wa"/></svg> اطلب عبر واتساب</a>
+          <button type="button" class="btn btn-terra" data-open-cart><svg><use href="#i-bag"/></svg> افتح سلة الطلب</button>
           <a href="#" class="btn btn-ghost" data-tel><svg><use href="#i-phone"/></svg> اتصل الآن</a>
         </div>
       </div>
@@ -693,7 +762,34 @@ main{overflow-x:clip}
   </div>
 </footer>
 
-<a href="#" class="fab" id="fab" data-wa aria-label="اطلب عبر واتساب"><svg><use href="#i-wa"/></svg></a>
+<div class="overlay" id="overlay"></div>
+<aside class="cart" id="cart" aria-labelledby="cartTitle" aria-hidden="true">
+  <div class="cart-head"><h2 id="cartTitle">سلة الطلب</h2><button type="button" class="cart-x" id="cartClose" aria-label="إغلاق السلة">×</button></div>
+  <div class="cart-body">
+    <div class="cart-empty" id="cartEmpty"><svg><use href="#i-pot"/></svg><p>السلة فاضية.<br>اختار من قائمة الطعام اللي نفسك فيه.</p><a href="#menu" class="btn btn-terra" data-close-cart>تصفح قائمة الطعام</a></div>
+    <ul class="lines" id="lines"></ul>
+    <div class="totals" id="totals" hidden>
+      <div class="muted"><span>المجموع</span><span id="subTotal"></span></div>
+      <div class="muted"><span>التوصيل</span><span id="delFee"></span></div>
+      <div class="grand"><span>الإجمالي</span><span id="grandTotal"></span></div>
+    </div>
+    <form id="orderForm" novalidate hidden>
+      <h3 class="f-title">بيانات التوصيل</h3>
+      <label id="f-cname">الاسم<input id="cname" autocomplete="name" placeholder="مثلاً: أحمد محمد"><span class="fmsg">اكتب اسمك</span></label>
+      <label id="f-cphone">رقم الموبايل<input id="cphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr"><span class="fmsg">اكتب رقم موبايل صحيح (١١ رقم يبدأ بـ 01)</span></label>
+      <label id="f-carea">المنطقة<select id="carea"></select><span class="fmsg">اختار منطقة التوصيل</span></label>
+      <label id="f-caddr">العنوان بالتفصيل<textarea id="caddr" rows="2" autocomplete="street-address" placeholder="الشارع، رقم العمارة، الدور، الشقة"></textarea><span class="fmsg">اكتب العنوان عشان نوصلك</span></label>
+      <label>ملاحظات <span class="opt">(اختياري)</span><input id="cnotes" placeholder="مثلاً: من غير شطة، ميعاد معين"></label>
+    </form>
+  </div>
+  <div class="cart-foot" id="cartFoot" hidden>
+    <button type="submit" form="orderForm" class="send"><svg><use href="#i-wa"/></svg>اطلب عبر واتساب – <span id="sendTotal"></span></button>
+    <p class="send-note">هيفتح واتساب ورسالة طلبك جاهزة، اضغط إرسال بس.</p>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<button type="button" class="fab" id="fab" data-open-cart aria-label="سلة الطلب"><svg><use href="#i-bag"/></svg><span class="cart-count" data-count>٠</span></button>
 
 <script>
 /* ===== Business settings: edit these only ===== */
@@ -725,7 +821,7 @@ const CONFIG = {
   const onScroll = () => {
     const y = window.scrollY;
     header.classList.toggle("scrolled", y > 30);
-    fab.classList.toggle("show", y > 600);
+    fab.classList.toggle("show", y > 600 || fab.classList.contains("has"));
   };
   window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
 
@@ -777,6 +873,120 @@ const CONFIG = {
   } else {
     document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
   }
+
+  /* ================= CART ================= */
+  const AREAS = [
+    {name:"مدينة نصر", fee:25}, {name:"مصر الجديدة", fee:30}, {name:"المعادي", fee:40},
+    {name:"التجمع الخامس", fee:45}, {name:"الزمالك", fee:40}, {name:"منطقة تانية", fee:null}
+  ];
+  const $ = id => document.getElementById(id);
+  const arNum = n => Number(n).toLocaleString("ar-EG");
+  const money = n => arNum(n) + " ج.م";
+  const ITEMS = {};
+  document.querySelectorAll(".dish[data-id]").forEach(d => {
+    ITEMS[d.dataset.id] = {id:d.dataset.id, name:d.querySelector("h3").textContent, price:+d.dataset.price, unit:d.dataset.unit, img:d.querySelector("img").currentSrc || d.querySelector("img").src};
+  });
+  const ORDER = Object.keys(ITEMS);
+  let cart = {};
+  try { cart = JSON.parse(localStorage.getItem("lh-adv-cart") || "{}") || {}; } catch(e) {}
+  for (const k in cart) if (!ITEMS[k] || !(cart[k] > 0)) delete cart[k];
+  const save = () => { try { localStorage.setItem("lh-adv-cart", JSON.stringify(cart)); } catch(e){} };
+
+  $("carea").innerHTML = '<option value="">اختار منطقتك</option>' + AREAS.map((a,i) =>
+    `<option value="${i}">${a.name}${a.fee == null ? " (هنأكدلك رسوم التوصيل)" : ` (توصيل ${arNum(a.fee)} ج.م)`}</option>`).join("");
+
+  const stepper = (id, q, cls) => `<div class="${cls}" role="group" aria-label="الكمية"><button type="button" data-act="inc" data-id="${id}" aria-label="زوّد"><svg><use href="#i-plus"/></svg></button><output>${arNum(q)}</output><button type="button" data-act="dec" data-id="${id}" aria-label="قلّل"><svg><use href="#i-${q === 1 ? "trash" : "minus"}"/></svg></button></div>`;
+
+  const totals = () => {
+    const sub = Object.entries(cart).reduce((s,[id,q]) => s + ITEMS[id].price * q, 0);
+    const area = AREAS[$("carea").value];
+    const fee = area && area.fee != null ? area.fee : 0;
+    return {sub, area, fee, total: sub + fee, count: Object.values(cart).reduce((s,q) => s + q, 0)};
+  };
+
+  function render(){
+    document.querySelectorAll(".dish[data-id]").forEach(d => {
+      const id = d.dataset.id, q = cart[id] || 0;
+      d.classList.toggle("in-cart", q > 0);
+      d.querySelector(".ctl").innerHTML = q ? stepper(id, q, "step")
+        : `<button type="button" class="add" data-act="inc" data-id="${id}"><svg><use href="#i-plus"/></svg>أضف</button>`;
+    });
+    const t = totals(), has = t.count > 0;
+    $("cartEmpty").hidden = has; $("totals").hidden = !has; $("orderForm").hidden = !has; $("cartFoot").hidden = !has;
+    $("lines").innerHTML = ORDER.filter(id => cart[id]).map(id => { const i = ITEMS[id]; return `
+      <li class="line"><img src="${i.img}" alt="" loading="lazy"><b>${i.name}</b><span class="lp">${money(i.price * cart[id])}</span>
+      <span class="meta">${i.unit} – ${arNum(cart[id])} × ${money(i.price)}</span>${stepper(id, cart[id], "mini")}</li>`; }).join("");
+    $("subTotal").textContent = money(t.sub);
+    $("delFee").textContent = !t.area ? "اختار المنطقة" : t.area.fee == null ? "هنأكدها معاك" : money(t.area.fee);
+    $("grandTotal").textContent = money(t.total);
+    $("sendTotal").textContent = money(t.total);
+    document.querySelectorAll("[data-count]").forEach(c => c.textContent = arNum(t.count));
+    fab.classList.toggle("has", has);
+    onScroll();
+  }
+
+  let toastT;
+  const toast = m => { const el = $("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 1600); };
+
+  function change(id, d){
+    const old = cart[id] || 0, q = Math.max(0, Math.min(20, old + d));
+    if (q === old) { if (d > 0) toast("أقصى كمية ٢٠"); return; }
+    if (q) cart[id] = q; else delete cart[id];
+    save(); render();
+    if (d > 0 && q === 1) toast("اتضاف للسلة: " + ITEMS[id].name);
+    document.querySelectorAll("[data-count]").forEach(c => { c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); });
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-act]"); if (b) change(b.dataset.id, b.dataset.act === "inc" ? 1 : -1);
+  });
+
+  const setCart = open => {
+    document.body.classList.toggle("cart-open", open);
+    $("cart").setAttribute("aria-hidden", !open);
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) setMenu(false);
+  };
+  document.querySelectorAll("[data-open-cart]").forEach(b => b.addEventListener("click", () => setCart(true)));
+  document.querySelectorAll("[data-close-cart]").forEach(b => b.addEventListener("click", () => setCart(false)));
+  $("cartClose").addEventListener("click", () => setCart(false));
+  $("overlay").addEventListener("click", () => setCart(false));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setCart(false); });
+
+  const F = ["cname","cphone","carea","caddr","cnotes"];
+  try { const f = JSON.parse(localStorage.getItem("lh-adv-form") || "{}"); F.forEach(k => { if (f[k] != null) $(k).value = f[k]; }); } catch(e){}
+  F.forEach(k => $(k).addEventListener("input", () => {
+    try { localStorage.setItem("lh-adv-form", JSON.stringify(Object.fromEntries(F.map(x => [x, $(x).value])))); } catch(e){}
+    $("f-"+k)?.classList.remove("bad"); if (k === "carea") render();
+  }));
+  $("carea").addEventListener("change", render);
+  const normPhone = v => v.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^\d+]/g, "").replace(/^\+?20/, "0");
+
+  $("orderForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = {name:$("cname").value.trim(), phone:normPhone($("cphone").value), area:$("carea").value, addr:$("caddr").value.trim(), notes:$("cnotes").value.trim()};
+    const bad = [];
+    if (v.name.length < 2) bad.push("cname");
+    if (!/^01[0125]\d{8}$/.test(v.phone)) bad.push("cphone");
+    if (v.area === "") bad.push("carea");
+    if (v.addr.length < 5) bad.push("caddr");
+    ["cname","cphone","carea","caddr"].forEach(k => $("f-"+k).classList.toggle("bad", bad.includes(k)));
+    if (bad.length) { $(bad[0]).focus(); return; }
+    const t = totals();
+    const msg = [
+      "السلام عليكم 👋", `أريد طلب من ${CONFIG.brand}:`, "",
+      ...ORDER.filter(id => cart[id]).map(id => `▪️ ${ITEMS[id].name} – ${ITEMS[id].unit} × ${cart[id]} = ${ITEMS[id].price * cart[id]} ج.م`),
+      "", `المجموع: ${t.sub} ج.م`,
+      `التوصيل (${t.area.name}): ${t.area.fee == null ? "برجاء التأكيد" : t.area.fee + " ج.م"}`,
+      `*الإجمالي: ${t.total} ج.م*${t.area.fee == null ? " + التوصيل" : ""}`, "",
+      `👤 الاسم: ${v.name}`, `📞 الموبايل: ${v.phone}`, `📍 العنوان: ${t.area.name} - ${v.addr}`,
+      v.notes ? `📝 ملاحظات: ${v.notes}` : null, "", "برجاء تأكيد الطلب. شكرًا 🌿"
+    ].filter(x => x !== null).join("\n");
+    const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+    window.lastOrderUrl = url;
+    const w = window.open(url, "_blank");
+    if (w) w.opener = null; else location.href = url;
+  });
+  render();
   window.addEventListener("load", () => document.documentElement.classList.add("loaded"));
 })();
 </script>
