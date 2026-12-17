@@ -29,6 +29,7 @@ a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px dashed var(--rose-d);outline-offset:3px;border-radius:8px}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
@@ -148,6 +149,22 @@ section{scroll-margin-top:80px}
 .step button{width:38px;height:38px;border-radius:50%;border:0;background:var(--paper);display:grid;place-items:center}
 .step button svg{width:16px;height:16px}
 .step output{min-width:32px;text-align:center;font-weight:600}
+
+/* compact 2-column shop on phones */
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr 1fr;gap:22px 12px}
+  .card .img{border-radius:16px}
+  .card .img::after{inset:6px;border-radius:12px}
+  .badge{top:10px;inset-inline-start:10px;font-size:.68rem;padding:3px 8px}
+  .card h3{font-size:.98rem;margin-top:10px}
+  .card p{font-size:.78rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .opts{gap:4px}.opts small{display:none}
+  .opt{min-width:0;flex:1;height:30px;padding:0 4px;font-size:.76rem;border-radius:8px}
+  .buy{flex-direction:column;align-items:stretch;gap:8px}
+  .price{font-size:1.12rem}
+  .add,.step{width:100%;justify-content:center}
+  .step{justify-content:space-between}
+}
 
 /* about */
 .about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
@@ -476,7 +493,7 @@ const ITEMS = [
   {id:"backpack",  cat:"bags",  name:"باك باك كروشيه",          price:1150, img:10820406, desc:"خيط سميك متين بأطراف جلد، مناسب للجامعة والخروج."},
   {id:"market",    cat:"bags",  name:"شنطة شبك للسوق",          price:280,  img:2557040,  desc:"شبك قطن بيتمط، بتتطبق صغيرة في الشنطة.", opts:{label:"اللون", values:["بيج","وردي"]}},
 
-  {id:"blue-dress",  cat:"dress", name:"فستان كتان أزرق مطرز",  price:1650, img:29090735, desc:"كتان طبيعي بتطريز يدوي على الصدر والأكمام.", opts:SIZES},
+  {id:"blue-dress",  cat:"dress", name:"فستان أزرق «نيلي» مطرز",  price:1650, img:29090735, desc:"تطريز يدوي كامل بالخيط الملون على الصدر والأكمام.", opts:SIZES},
   {id:"white-dress", cat:"dress", name:"فستان أبيض «ياسمين»",   price:1850, img:22392080, desc:"قطن ناعم بتطريز أبيض على أبيض.", opts:SIZES, badge:"بالطلب خلال ٥ أيام"},
   {id:"lilac-dress", cat:"dress", name:"فستان موف بتطريز ورد",   price:1750, img:33408990, desc:"قصة واسعة مريحة وتطريز ملون على الياقة.", opts:SIZES},
   {id:"red-dress",   cat:"dress", name:"فستان أحمر «رمان»",      price:1950, img:36567501, desc:"قماش تقيل بتطريز يدوي كامل، للمناسبات.", opts:SIZES},
