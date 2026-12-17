@@ -80,8 +80,8 @@ svg.i{width:1em;height:1em;flex:none;stroke:currentColor;fill:none;stroke-width:
 .hero p.lead{font-size:1.12rem;color:var(--ink-2);max-width:34em;margin:0 0 26px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
 .hero-cta .btn{padding:15px 24px;font-size:1.05rem}
-.trust{display:grid;grid-template-columns:repeat(4,auto);gap:10px 22px;justify-content:start;font-size:.9rem;color:var(--ink-2);font-weight:500}
-.trust span{display:flex;align-items:center;gap:7px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.9rem;color:var(--ink-2);font-weight:500}
+.trust span{display:flex;white-space:nowrap;align-items:center;gap:7px}
 .trust svg.i{color:var(--mint);font-size:1.15em}
 
 .hero-visual{position:relative;aspect-ratio:1/1.02;max-width:520px;justify-self:end;width:100%}
@@ -297,7 +297,7 @@ footer .logo b{color:#fff}
   .hero{padding:28px 0 56px}
   .hero .wrap{grid-template-columns:1fr;gap:34px}
   .hero-visual{justify-self:center;max-width:440px}
-  .trust{grid-template-columns:1fr 1fr}
+  .trust{display:grid;grid-template-columns:1fr 1fr}
   .why,.areas{grid-template-columns:1fr}
   .areas{padding:26px}
   footer .wrap{grid-template-columns:1fr 1fr}
