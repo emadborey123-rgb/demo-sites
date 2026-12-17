@@ -484,9 +484,9 @@ $("orderForm").addEventListener("submit", e => {
   if (bad.length) { $(bad[0]).focus(); return; }
 
   const t = totals();
-  const lines = ITEMS.filter(i => cart[i.id]).map(i => `▪️ ${i.name} – ${i.unit} × ${cart[i.id]} = ${i.price * cart[i.id]} ج.م`);
+  const lines = ITEMS.filter(i => cart[i.id]).map(i => `• ${i.name} – ${i.unit} × ${cart[i.id]} = ${i.price * cart[i.id]} ج.م`);
   const msg = [
-    `السلام عليكم 👋`,
+    `السلام عليكم`,
     `أريد طلب من ${CONFIG.brand}:`,
     ``,
     ...lines,
@@ -495,12 +495,12 @@ $("orderForm").addEventListener("submit", e => {
     `التوصيل (${t.area.name}): ${t.area.fee == null ? "برجاء التأكيد" : t.area.fee + " ج.م"}`,
     `*الإجمالي: ${t.total} ج.م*${t.area.fee == null ? " + التوصيل" : ""}`,
     ``,
-    `👤 الاسم: ${v.name}`,
-    `📞 الموبايل: ${v.phone}`,
-    `📍 العنوان: ${t.area.name} - ${v.addr}`,
-    v.notes ? `📝 ملاحظات: ${v.notes}` : null,
+    `الاسم: ${v.name}`,
+    `الموبايل: ${v.phone}`,
+    `العنوان: ${t.area.name} - ${v.addr}`,
+    v.notes ? `ملاحظات: ${v.notes}` : null,
     ``,
-    `برجاء تأكيد الطلب. شكرًا 🌿`
+    `برجاء تأكيد الطلب. شكرًا`
   ].filter(x => x !== null).join("\n");
   const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
   window.lastOrderUrl = url;

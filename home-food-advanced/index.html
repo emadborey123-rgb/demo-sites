@@ -812,8 +812,8 @@ const CONFIG = {
 
 (function(){
   const waBase = "https://wa.me/" + CONFIG.whatsapp + "?text=";
-  const general = `أهلاً ${CONFIG.brand} 👋\nعايز أطلب أكل من عندكم.\n\nالطلب:\nالعنوان:\nالاسم:`;
-  const forDish = d => `أهلاً ${CONFIG.brand} 👋\nعايز أطلب: ${d}\nالكمية: \n\nالعنوان:\nالاسم:`;
+  const general = `أهلاً ${CONFIG.brand}\nعايز أطلب أكل من عندكم.\n\nالطلب:\nالعنوان:\nالاسم:`;
+  const forDish = d => `أهلاً ${CONFIG.brand}\nعايز أطلب: ${d}\nالكمية: \n\nالعنوان:\nالاسم:`;
 
   document.querySelectorAll("[data-wa]").forEach(a=>{
     const dish = a.getAttribute("data-dish");
@@ -983,13 +983,13 @@ const CONFIG = {
     if (bad.length) { $(bad[0]).focus(); return; }
     const t = totals();
     const msg = [
-      "السلام عليكم 👋", `أريد طلب من ${CONFIG.brand}:`, "",
-      ...ORDER.filter(id => cart[id]).map(id => `▪️ ${ITEMS[id].name} – ${ITEMS[id].unit} × ${cart[id]} = ${ITEMS[id].price * cart[id]} ج.م`),
+      "السلام عليكم", `أريد طلب من ${CONFIG.brand}:`, "",
+      ...ORDER.filter(id => cart[id]).map(id => `• ${ITEMS[id].name} – ${ITEMS[id].unit} × ${cart[id]} = ${ITEMS[id].price * cart[id]} ج.م`),
       "", `المجموع: ${t.sub} ج.م`,
       `التوصيل (${t.area.name}): ${t.area.fee == null ? "برجاء التأكيد" : t.area.fee + " ج.م"}`,
       `*الإجمالي: ${t.total} ج.م*${t.area.fee == null ? " + التوصيل" : ""}`, "",
-      `👤 الاسم: ${v.name}`, `📞 الموبايل: ${v.phone}`, `📍 العنوان: ${t.area.name} - ${v.addr}`,
-      v.notes ? `📝 ملاحظات: ${v.notes}` : null, "", "برجاء تأكيد الطلب. شكرًا 🌿"
+      `الاسم: ${v.name}`, `الموبايل: ${v.phone}`, `العنوان: ${t.area.name} - ${v.addr}`,
+      v.notes ? `ملاحظات: ${v.notes}` : null, "", "برجاء تأكيد الطلب. شكرًا"
     ].filter(x => x !== null).join("\n");
     const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
     window.lastOrderUrl = url;
