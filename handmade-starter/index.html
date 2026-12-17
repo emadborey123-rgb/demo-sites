@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>غُرزة | شنط وفساتين وإكسسوارات هاند ميد</title>
+<meta name="description" content="غُرزة: شنط كروشيه وفساتين مطرزة وإكسسوارات معمولة بالإيد في البيت. اختاري قطعتك واطلبيها على واتساب، شحن لكل محافظات مصر والدفع عند الاستلام.">
+<meta name="theme-color" content="#3A2230">
+<meta property="og:title" content="غُرزة | شغل إيد بحب">
+<meta property="og:description" content="شنط كروشيه وفساتين مطرزة وإكسسوارات هاند ميد. الطلب على واتساب.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.pexels.com/photos/38560428/pexels-photo-38560428.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=Reem+Kufi:wght@500;600;700&family=Marhey:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --linen:#F5EEE6; --paper:#FFFBF6; --ink:#3A2230; --ink2:#6B5560; --rose:#C47E6E; --rose-d:#A9604F;
+  --blush:#EFD9CF; --thread:#D6A23E; --sage:#8C9A7E; --line:rgba(58,34,48,.14);
+  --r:22px; --sh:0 1px 2px rgba(58,34,48,.06),0 12px 32px -14px rgba(58,34,48,.22);
+  --f-body:"Alexandria",system-ui,sans-serif; --f-head:"Reem Kufi","Alexandria",sans-serif; --f-hand:"Marhey","Reem Kufi",cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f-body);font-weight:400;background:var(--linen);color:var(--ink);line-height:1.75;font-size:16px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px dashed var(--rose-d);outline-offset:3px;border-radius:8px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .13 0 0 0 0 .19 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,footer{position:relative;z-index:1}
+
+/* stitch helpers */
+.stitch{border:1.5px dashed rgba(58,34,48,.28)}
+.hand{font-family:var(--f-hand);font-weight:500;color:var(--rose-d)}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(245,238,230,.86);backdrop-filter:saturate(1.3) blur(12px);-webkit-backdrop-filter:saturate(1.3) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-inline-end:auto}
+.logo-mark{width:40px;height:40px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:var(--thread);position:relative}
+.logo-mark::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1.3px dashed rgba(214,162,62,.7)}
+.logo-mark svg{width:20px;height:20px}
+.logo b{font-family:var(--f-head);font-size:1.55rem;font-weight:700;line-height:1;letter-spacing:0}
+.logo small{display:block;font-size:.72rem;color:var(--ink2);margin-top:3px}
+.nav{display:flex;gap:24px;font-size:.93rem}
+.nav a{text-decoration:none;color:var(--ink2);transition:color .2s}
+.nav a:hover{color:var(--ink)}
+.icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--paper);text-decoration:none;position:relative;transition:transform .2s,background .2s}
+.icon-btn:hover{transform:translateY(-2px)}
+.icon-btn svg{width:20px;height:20px}
+.icon-btn.wa{background:#1F8F5F;color:#fff;border-color:transparent}
+.bag-count{position:absolute;top:-4px;inset-inline-start:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--rose-d);color:#fff;font-size:.72rem;display:grid;place-items:center;font-weight:600}
+.bag-count:empty,.bag-count[data-n="0"]{display:none}
+.bump{animation:bump .4s ease}
+@keyframes bump{40%{transform:scale(1.35)}}
+@media (max-width:820px){.nav{display:none}}
+
+/* hero */
+.hero{padding:40px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.88rem;color:var(--ink2);padding:6px 14px 6px 16px;border-radius:999px;background:var(--paper);border:1.5px dashed rgba(196,126,110,.55)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--thread);box-shadow:0 0 0 4px rgba(214,162,62,.2)}
+.hero h1{font-family:var(--f-head);font-weight:700;font-size:clamp(2.4rem,5.4vw,4.3rem);line-height:1.18;margin:22px 0 18px;letter-spacing:0}
+.hero h1 .hand{display:inline-block;font-size:.82em;position:relative}
+.hero h1 .hand svg{position:absolute;inset-inline:0;bottom:-.18em;width:100%;height:.35em;stroke:var(--thread);stroke-width:3;stroke-dasharray:6 7;fill:none}
+.lead{font-size:1.08rem;color:var(--ink2);max-width:33rem;margin:0 0 30px;font-weight:300}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:500;text-decoration:none;border:0;font-size:1rem;transition:transform .2s,box-shadow .2s,background .2s}
+.btn svg{width:20px;height:20px}
+.btn-dark{background:var(--ink);color:var(--linen);box-shadow:0 10px 24px -12px rgba(58,34,48,.7)}
+.btn-dark:hover{transform:translateY(-2px);background:#2B1823}
+.btn-line{background:transparent;border:1.5px dashed var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--paper)}
+.btn-wa{background:#1F8F5F;color:#fff;box-shadow:0 10px 24px -12px rgba(31,143,95,.8)}
+.btn-wa:hover{transform:translateY(-2px);background:#187A50}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin:34px 0 0;padding:0;list-style:none;font-size:.9rem;color:var(--ink2)}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust svg{width:18px;height:18px;color:var(--rose-d)}
+
+.collage{position:relative;aspect-ratio:1/1.02;max-width:560px;justify-self:center;width:100%}
+.ph{position:absolute;overflow:hidden;border-radius:var(--r);background:var(--blush);box-shadow:var(--sh)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ph:hover img{transform:scale(1.04)}
+.ph-a{inset:0 0 12% 26%;border-radius:200px 200px var(--r) var(--r)}
+.ph-b{width:42%;aspect-ratio:4/5;bottom:0;inset-inline-end:0;border:6px solid var(--paper)}
+.ph-c{width:30%;aspect-ratio:1;top:8%;inset-inline-end:2%;border-radius:50%;border:6px solid var(--paper)}
+.tag{position:absolute;inset-inline-start:2%;top:52%;background:var(--paper);padding:12px 18px 12px 16px;border-radius:14px;box-shadow:var(--sh);font-size:.85rem;display:flex;align-items:center;gap:10px;transform:rotate(-4deg)}
+.tag::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--ink2);background:var(--linen)}
+.tag b{font-family:var(--f-hand);font-weight:600;color:var(--ink);font-size:1rem}
+.thread-svg{position:absolute;inset:-6% -8% auto auto;width:60%;height:auto;z-index:-1;color:var(--rose)}
+.thread-svg path{stroke-dasharray:8 9;stroke-width:2;animation:sew 30s linear infinite}
+@keyframes sew{to{stroke-dashoffset:-340}}
+@media (max-width:900px){
+  .hero{padding:22px 0 50px}
+  .hero .wrap{grid-template-columns:1fr;gap:38px}
+  .collage{max-width:440px;order:-1}
+}
+
+/* sections */
+section{scroll-margin-top:80px}
+.sec{padding:80px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.kicker{font-family:var(--f-hand);color:var(--rose-d);font-size:1.05rem}
+.sec h2{font-family:var(--f-head);font-weight:700;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.25;margin:4px 0 0}
+.sec-head p{margin:6px 0 0;color:var(--ink2);max-width:30rem;font-weight:300}
+
+/* shop */
+.shop{background:var(--paper);border-radius:40px 40px 0 0;box-shadow:0 -1px 0 var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;margin:-4px -2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--linen);font-size:.93rem;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.chip span{font-size:.75rem;color:var(--ink2);background:var(--paper);border-radius:8px;padding:0 7px;line-height:1.6}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--linen);border-color:var(--ink)}
+.chip[aria-pressed="true"] span{background:rgba(255,255,255,.15);color:var(--linen)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px 22px;margin-top:28px}
+.card{display:flex;flex-direction:column;position:relative;animation:in .5s both}
+.card[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.card .img{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--blush)}
+.card .img img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.card:hover .img img{transform:scale(1.05)}
+.card .img::after{content:"";position:absolute;inset:8px;border-radius:calc(var(--r) - 6px);border:1.5px dashed rgba(255,251,246,.75);pointer-events:none}
+.badge{position:absolute;top:16px;inset-inline-start:16px;z-index:2;background:var(--paper);color:var(--ink);font-size:.74rem;padding:4px 11px;border-radius:999px;font-weight:500}
+.badge.sale{background:var(--rose-d);color:#fff}
+.card.in .img{box-shadow:0 0 0 2.5px var(--rose)}
+.card h3{font-family:var(--f-head);font-weight:600;font-size:1.18rem;margin:14px 0 2px;line-height:1.4}
+.card p{margin:0;color:var(--ink2);font-size:.88rem;font-weight:300;line-height:1.65}
+.opts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0}
+.opts small{font-size:.78rem;color:var(--ink2);margin-inline-end:4px}
+.opt{min-width:38px;height:32px;padding:0 10px;border-radius:9px;border:1.5px solid var(--line);background:transparent;font-size:.82rem;transition:all .15s}
+.opt[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--linen)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px}
+.price{font-family:var(--f-head);font-weight:700;font-size:1.3rem;line-height:1.2}
+.price small{font-family:var(--f-body);font-size:.75rem;font-weight:400;color:var(--ink2);margin-inline-start:3px}
+.price del{display:block;font-family:var(--f-body);font-size:.78rem;color:var(--ink2);font-weight:300}
+.add{height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--linen);display:inline-flex;align-items:center;gap:7px;font-size:.9rem;font-weight:500;transition:transform .15s,background .2s}
+.add:hover{background:var(--rose-d)}
+.add:active{transform:scale(.96)}
+.add svg{width:17px;height:17px}
+.step{display:inline-flex;align-items:center;height:44px;border-radius:999px;background:var(--blush);padding:3px}
+.step button{width:38px;height:38px;border-radius:50%;border:0;background:var(--paper);display:grid;place-items:center}
+.step button svg{width:16px;height:16px}
+.step output{min-width:32px;text-align:center;font-weight:600}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.about-img{position:relative;aspect-ratio:5/6;border-radius:220px 220px var(--r) var(--r);overflow:hidden;box-shadow:var(--sh)}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about-note{position:absolute;bottom:22px;inset-inline:22px;background:rgba(255,251,246,.94);border-radius:16px;padding:14px 18px;font-size:.9rem}
+.about-note b{font-family:var(--f-hand);font-weight:600;font-size:1.05rem}
+.about p.big{font-size:1.1rem;color:var(--ink2);font-weight:300;margin:16px 0 26px}
+.promises{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.promises li{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;border-radius:18px;background:var(--paper)}
+.promises .ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--blush);color:var(--rose-d)}
+.promises .ic svg{width:22px;height:22px}
+.promises b{display:block;font-family:var(--f-head);font-weight:600;font-size:1.05rem}
+.promises span{color:var(--ink2);font-size:.9rem;font-weight:300}
+@media (max-width:900px){.about .wrap{grid-template-columns:1fr;gap:34px}.about-img{max-width:420px;width:100%;justify-self:center}}
+
+/* custom order */
+.custom{padding:0 0 80px}
+.custom-box{background:var(--ink);color:var(--linen);border-radius:32px;padding:44px clamp(24px,5vw,60px);display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center;position:relative;overflow:hidden}
+.custom-box::before{content:"";position:absolute;inset:12px;border-radius:24px;border:1.5px dashed rgba(214,162,62,.45);pointer-events:none}
+.custom-box h2{font-family:var(--f-head);font-weight:700;font-size:clamp(1.6rem,3vw,2.2rem);margin:4px 0 8px;line-height:1.3}
+.custom-box p{margin:0;color:rgba(245,238,230,.75);font-weight:300;max-width:36rem}
+.custom-box .kicker{color:var(--thread)}
+@media (max-width:760px){.custom-box{grid-template-columns:1fr}}
+
+/* order */
+.order{background:var(--paper);border-radius:40px 40px 0 0;box-shadow:0 -1px 0 var(--line)}
+.order-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:28px;align-items:start}
+.panel{background:var(--linen);border-radius:28px;padding:26px}
+.panel h3{font-family:var(--f-head);font-weight:600;font-size:1.3rem;margin:0 0 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.panel h3 .n{font-family:var(--f-hand);color:var(--rose-d);font-size:1rem}
+.lines{list-style:none;margin:0;padding:0}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1.5px dashed var(--line)}
+.line img{width:64px;height:76px;object-fit:cover;border-radius:12px;background:var(--blush)}
+.line b{font-weight:500;font-size:.95rem;display:block;line-height:1.5}
+.line .meta{font-size:.8rem;color:var(--ink2)}
+.line .rt{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.line .lp{font-weight:600;font-size:.95rem}
+.mini{display:inline-flex;align-items:center;border-radius:999px;background:var(--paper);padding:2px}
+.mini button{width:28px;height:28px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center}
+.mini button:hover{background:var(--blush)}
+.mini svg{width:14px;height:14px}
+.mini output{min-width:22px;text-align:center;font-size:.85rem;font-weight:600}
+.empty{text-align:center;padding:30px 10px;color:var(--ink2)}
+.empty svg{width:46px;height:46px;color:var(--rose);stroke-width:1.3;margin:0 auto 8px}
+.empty a{color:var(--rose-d);font-weight:500}
+.totals{margin:16px 0 0;display:grid;gap:8px;font-size:.93rem}
+.totals div{display:flex;justify-content:space-between;gap:10px}
+.totals dt{color:var(--ink2)}
+.totals dd{margin:0;font-weight:500}
+.totals .grand{border-top:1.5px solid var(--ink);padding-top:12px;margin-top:4px;font-size:1.15rem}
+.totals .grand dt{color:var(--ink);font-family:var(--f-head);font-weight:600}
+.totals .grand dd{font-family:var(--f-head);font-weight:700}
+.free-hint{margin-top:14px;font-size:.84rem;background:var(--paper);border-radius:12px;padding:10px 14px}
+.free-hint .bar{height:6px;border-radius:3px;background:var(--blush);margin-top:8px;overflow:hidden}
+.free-hint .bar i{display:block;height:100%;background:var(--sage);border-radius:3px;transition:width .4s}
+.link-btn{background:none;border:0;color:var(--ink2);font-size:.82rem;text-decoration:underline;padding:0}
+
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.86rem;font-weight:500}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:50px;transition:border-color .2s,box-shadow .2s;width:100%}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--rose);box-shadow:0 0 0 4px rgba(196,126,110,.15)}
+.field .err{display:none;font-size:.78rem;color:#B23A2E}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:#B23A2E}
+.field.bad .err{display:block}
+.pay{display:flex;flex-wrap:wrap;gap:8px}
+.pay label{flex:1 1 120px;position:relative}
+.pay input{position:absolute;opacity:0}
+.pay span{display:flex;align-items:center;justify-content:center;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);font-size:.86rem;cursor:pointer;transition:all .15s;text-align:center;padding:0 8px}
+.pay input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--linen)}
+.pay input:focus-visible+span{outline:2px dashed var(--rose-d);outline-offset:2px}
+.send{grid-column:1/-1;height:58px;font-size:1.05rem;margin-top:6px;width:100%}
+.send[aria-disabled="true"]{opacity:.55}
+.form-err{grid-column:1/-1;display:none;background:#FBE9E5;color:#8E2E22;border-radius:12px;padding:10px 14px;font-size:.88rem}
+.form-err.show{display:block}
+.fine{grid-column:1/-1;font-size:.8rem;color:var(--ink2);margin:0;text-align:center}
+@media (max-width:900px){.order-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.form{grid-template-columns:1fr}.panel{padding:20px;border-radius:22px}}
+
+/* footer */
+footer{background:var(--ink);color:rgba(245,238,230,.8);padding:56px 0 110px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer .logo b{color:var(--linen)}
+footer .logo small{color:rgba(245,238,230,.6)}
+footer h4{font-family:var(--f-head);font-weight:600;color:var(--linen);margin:0 0 12px;font-size:1.05rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.92rem}
+footer a{text-decoration:none}
+footer a:hover{color:var(--thread)}
+footer .copy{grid-column:1/-1;border-top:1px dashed rgba(245,238,230,.2);padding-top:20px;font-size:.8rem;color:rgba(245,238,230,.5)}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+/* sticky mobile bar */
+.mbar{position:fixed;z-index:50;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--linen);border-radius:20px;padding:10px 10px 10px 16px;box-shadow:0 18px 40px -12px rgba(58,34,48,.6);transform:translateY(140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.mbar.show{transform:none}
+.mbar .t{flex:1;line-height:1.35}
+.mbar .t small{display:block;font-size:.76rem;opacity:.7}
+.mbar .t b{font-family:var(--f-head);font-size:1.1rem}
+.mbar a{height:46px;padding:0 18px;border-radius:14px;background:var(--thread);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.92rem}
+.mbar a svg{width:18px;height:18px}
+@media (min-width:901px){.mbar{inset-inline:auto 24px;width:360px}}
+
+.toast{position:fixed;z-index:60;top:84px;left:50%;transform:translate(-50%,-20px);opacity:0;background:var(--ink);color:var(--linen);padding:10px 18px;border-radius:999px;font-size:.88rem;pointer-events:none;transition:all .3s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-needle" viewBox="0 0 24 24"><path d="M4 20 18 6"/><ellipse cx="19" cy="5" rx="1.6" ry="2.6" transform="rotate(45 19 5)"/><path d="M19 5c3 4-4 9-8 7s-7 3-5 6" stroke-dasharray="2 2.4"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.6c0 3.3 3.1 6.4 6.4 6.4l1.1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2z" fill="currentColor" stroke-width="1"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m3 17 14-14 4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 9 11 5 20 4c0 9-4 15-14 15"/><path d="M5 19 13 11"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="غُرزة - الرئيسية">
+      <span class="logo-mark"><svg><use href="#i-needle"/></svg></span>
+      <span><b>غُرزة</b><small>شغل إيد · بحب</small></span>
+    </a>
+    <nav class="nav" aria-label="القائمة">
+      <a href="#shop">المنتجات</a>
+      <a href="#about">حكايتنا</a>
+      <a href="#custom">تفصيل خاص</a>
+      <a href="#order">إتمام الطلب</a>
+    </nav>
+    <a class="icon-btn" data-tel aria-label="اتصلي بينا"><svg><use href="#i-call"/></svg></a>
+    <a class="icon-btn wa" data-wa aria-label="كلمينا واتساب"><svg><use href="#i-wa"/></svg></a>
+    <a class="icon-btn" href="#order" aria-label="السلة"><svg><use href="#i-bag"/></svg><span class="bag-count" id="bagCount" data-n="0">0</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow"><i></i>كل قطعة معمولة بالإيد في البيت</span>
+        <h1>قطع بتتعمل <span class="hand">غُرزة بغُرزة<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M2 14C50 4 150 4 198 12"/></svg></span><br>مش هتلاقيها في أي محل</h1>
+        <p class="lead">شنط كروشيه، فساتين مطرزة يدوي، وإكسسوارات خرز وخشب. اختاري قطعتك، حددي المقاس واللون، وابعتي طلبك على واتساب في دقيقة.</p>
+        <div class="ctas">
+          <a class="btn btn-dark" href="#shop">تسوقي القطع <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-line" href="#custom">اطلبي تفصيل خاص</a>
+        </div>
+        <ul class="trust">
+          <li><svg><use href="#i-truck"/></svg>شحن لكل المحافظات</li>
+          <li><svg><use href="#i-cash"/></svg>الدفع عند الاستلام</li>
+          <li><svg><use href="#i-swap"/></svg>استبدال خلال ٣ أيام</li>
+        </ul>
+      </div>
+      <div class="collage reveal" aria-hidden="true">
+        <svg class="thread-svg" viewBox="0 0 300 200"><path d="M10 180C60 40 140 200 200 90S290 20 296 10"/></svg>
+        <div class="ph ph-a"><img src="https://images.pexels.com/photos/38560428/pexels-photo-38560428.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" fetchpriority="high"></div>
+        <div class="ph ph-b"><img src="https://images.pexels.com/photos/33207480/pexels-photo-33207480.jpeg?auto=compress&cs=tinysrgb&w=500" alt="" loading="lazy"></div>
+        <div class="ph ph-c"><img src="https://images.pexels.com/photos/35340673/pexels-photo-35340673.jpeg?auto=compress&cs=tinysrgb&w=360" alt="" loading="lazy"></div>
+        <div class="tag"><span>كولكشن الشتا<br><b>وصل جديد</b></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec shop" id="shop" aria-labelledby="shop-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker">من إيدنا لدولابك</span>
+          <h2 id="shop-h">القطع المتاحة</h2>
+          <p>الكميات محدودة لأن كل قطعة بتاخد وقتها. لو القطعة خلصت نقدر نعملها لك تاني بالطلب.</p>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="التصنيفات"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="sec about" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="about-img reveal">
+        <img src="https://images.pexels.com/photos/7585823/pexels-photo-7585823.jpeg?auto=compress&cs=tinysrgb&w=800" alt="إيد بتنظم خرز إسورة على ترابيزة الشغل" loading="lazy">
+        <div class="about-note"><b>من ورشة صغيرة في البيت</b><br>كل طلب بيتغلف بإيدنا ومعاه كارت شكر.</div>
+      </div>
+      <div class="reveal">
+        <span class="kicker">حكايتنا</span>
+        <h2 id="about-h">بدأت بإبرة كروشيه وكُبّة خيط</h2>
+        <p class="big">غُرزة مشروع بيتي بدأ من حب الشغل اليدوي. بنختار الخيوط والأقمشة بنفسنا، وبنشتغل كل قطعة على مهلها عشان توصلك متقنة ومختلفة. مفيش قطعتين شبه بعض بالظبط، وده سر جمالها.</p>
+        <ul class="promises">
+          <li><span class="ic"><svg><use href="#i-leaf"/></svg></span><div><b>خامات طبيعية</b><span>قطن وكتان وخيوط كروشيه ناعمة، مريحة في اللبس والاستعمال.</span></div></li>
+          <li><span class="ic"><svg><use href="#i-ruler"/></svg></span><div><b>مقاسات على قدك</b><span>الفساتين متاحة بمقاسات من S لـ XL، وممكن نفصّل على مقاساتك.</span></div></li>
+          <li><span class="ic"><svg><use href="#i-heart"/></svg></span><div><b>تغليف هدية مجاني</b><span>قوليلنا في الملاحظات لو القطعة هدية وهنغلفها بشكل مميز.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="custom" id="custom" aria-labelledby="custom-h">
+    <div class="wrap">
+      <div class="custom-box reveal">
+        <div>
+          <span class="kicker">تفصيل خاص</span>
+          <h2 id="custom-h">عاوزة لون تاني أو مقاس مختلف؟</h2>
+          <p>ابعتي لنا صورة أو فكرة، ونقولك السعر والمدة. الطلبات الخاصة بتجهز عادة خلال ٥ لـ ٧ أيام.</p>
+        </div>
+        <a class="btn btn-wa" data-wa="custom"><svg><use href="#i-wa"/></svg>ابعتي فكرتك على واتساب</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec order" id="order" aria-labelledby="order-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker">خطوة أخيرة</span>
+          <h2 id="order-h">راجعي طلبك وابعتيه</h2>
+          <p>هيتفتح واتساب برسالة فيها كل تفاصيل الطلب، وإحنا بنأكد معاكي ميعاد الشحن.</p>
+        </div>
+      </div>
+      <div class="order-grid">
+        <div class="panel reveal" aria-live="polite">
+          <h3>سلة المشتريات <span class="n" id="cartN"></span></h3>
+          <div class="empty" id="emptyState">
+            <svg><use href="#i-bag"/></svg>
+            <div>السلة لسه فاضية</div>
+            <a href="#shop">اختاري أول قطعة</a>
+          </div>
+          <ul class="lines" id="lines"></ul>
+          <dl class="totals" id="totals" hidden>
+            <div><dt>المنتجات</dt><dd id="subTotal"></dd></div>
+            <div><dt>الشحن</dt><dd id="shipFee"></dd></div>
+            <div class="grand"><dt>الإجمالي</dt><dd id="grandTotal"></dd></div>
+          </dl>
+          <div class="free-hint" id="freeHint" hidden></div>
+          <p style="margin:14px 0 0;text-align:left"><button type="button" class="link-btn" id="clearBtn" hidden>إفراغ السلة</button></p>
+        </div>
+
+        <form class="panel form reveal" id="orderForm" novalidate>
+          <h3 class="full" style="grid-column:1/-1">بيانات التوصيل</h3>
+          <div class="field" id="f-name"><label for="name">الاسم</label><input id="name" autocomplete="name" placeholder="اسمك بالكامل"><span class="err">اكتبي اسمك</span></div>
+          <div class="field" id="f-phone"><label for="phone">رقم الموبايل</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right"><span class="err">رقم موبايل مصري صحيح (١١ رقم)</span></div>
+          <div class="field" id="f-gov"><label for="gov">المحافظة</label><select id="gov"></select><span class="err">اختاري المحافظة</span></div>
+          <div class="field" id="f-city"><label for="city">المنطقة / المدينة</label><input id="city" placeholder="مثلًا: المعادي"><span class="err">اكتبي المنطقة</span></div>
+          <div class="field full" id="f-addr"><label for="addr">العنوان بالتفصيل</label><input id="addr" autocomplete="street-address" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"><span class="err">اكتبي العنوان بالتفصيل</span></div>
+          <div class="field full"><span style="font-size:.86rem;font-weight:500">طريقة الدفع</span><div class="pay" id="pay" role="radiogroup" aria-label="طريقة الدفع"></div></div>
+          <div class="field full"><label for="notes">ملاحظات <span style="font-weight:300;color:var(--ink2)">(اختياري)</span></label><textarea id="notes" placeholder="هدية؟ لون بديل لو القطعة خلصت؟ اكتبي هنا"></textarea></div>
+          <div class="form-err" id="formErr">ضيفي قطعة واحدة على الأقل للسلة الأول.</div>
+          <button class="btn btn-wa send" id="sendBtn" type="submit" aria-disabled="true"><svg><use href="#i-wa"/></svg>إرسال الطلب على واتساب</button>
+          <p class="fine">مفيش دفع أونلاين. الطلب بيتأكد معاكي على واتساب قبل الشحن.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#"><span class="logo-mark"><svg><use href="#i-needle"/></svg></span><span><b>غُرزة</b><small>شغل إيد · بحب</small></span></a>
+      <p style="margin:16px 0 0;font-weight:300;font-size:.92rem;max-width:26rem">شنط كروشيه وفساتين مطرزة وإكسسوارات معمولة بالإيد. بنشحن لكل محافظات مصر.</p>
+    </div>
+    <div>
+      <h4>تواصلي معانا</h4>
+      <ul>
+        <li><a data-wa>واتساب</a></li>
+        <li><a data-tel data-tel-text></a></li>
+        <li>الطلبات يوميًا من ١٠ص لـ ١٠م</li>
+      </ul>
+    </div>
+    <div>
+      <h4>معلومات الطلب</h4>
+      <ul>
+        <li>التجهيز ١ لـ ٣ أيام، والتفصيل ٥ لـ ٧ أيام</li>
+        <li>الاستبدال خلال ٣ أيام من الاستلام</li>
+        <li>الدفع كاش أو إنستاباي أو فودافون كاش</li>
+      </ul>
+    </div>
+    <div class="copy">© <span id="year"></span> غُرزة. جميع الحقوق محفوظة.</div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar" aria-hidden="true">
+  <div class="t"><small id="barCount"></small><b id="barTotal"></b></div>
+  <a href="#order" tabindex="-1">إتمام الطلب <svg><use href="#i-arrow"/></svg></a>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ========= إعدادات النشاط: عدّل هنا فقط ========= */
+const CONFIG = {
+  brand: "غُرزة",
+  whatsapp: "201009079976",       // بالصيغة الدولية بدون + أو مسافات
+  phone: "+201009079976",
+  phoneDisplay: "0100 907 9976",
+  currency: "ج.م",
+  freeShippingOver: 1500          // شحن مجاني فوق المبلغ ده (0 = إلغاء)
+};
+
+const IMG = (id, w = 600) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+
+const CATS = [
+  {id:"bags",  name:"شنط"},
+  {id:"dress", name:"فساتين"},
+  {id:"acc",   name:"إكسسوارات"}
+];
+
+const SIZES = {label:"المقاس", values:["S","M","L","XL"]};
+
+const ITEMS = [
+  {id:"rose-bag",  cat:"bags",  name:"شنطة كروشيه «وردة»",     price:720,  old:850, img:30859912, desc:"كروشيه قطن بتطريز ورد يدوي، ببطانة قماش وسوستة.", opts:{label:"اللون", values:["بيج","وردي"]}},
+  {id:"field-bag", cat:"bags",  name:"شنطة كتف «غيط»",         price:650,  img:25469611, desc:"شنطة كتف بيج بزهور مطرزة، خفيفة وواسعة لليوم كله."},
+  {id:"color-bag", cat:"bags",  name:"شنطة «ألوان» بيد جلد",    price:890,  img:33853683, desc:"غرز ملونة متداخلة ويد جلد طبيعي.", badge:"قطعة واحدة"},
+  {id:"backpack",  cat:"bags",  name:"باك باك كروشيه",          price:1150, img:10820406, desc:"خيط سميك متين بأطراف جلد، مناسب للجامعة والخروج."},
+  {id:"market",    cat:"bags",  name:"شنطة شبك للسوق",          price:280,  img:2557040,  desc:"شبك قطن بيتمط، بتتطبق صغيرة في الشنطة.", opts:{label:"اللون", values:["بيج","وردي"]}},
+
+  {id:"blue-dress",  cat:"dress", name:"فستان كتان أزرق مطرز",  price:1650, img:29090735, desc:"كتان طبيعي بتطريز يدوي على الصدر والأكمام.", opts:SIZES},
+  {id:"white-dress", cat:"dress", name:"فستان أبيض «ياسمين»",   price:1850, img:22392080, desc:"قطن ناعم بتطريز أبيض على أبيض.", opts:SIZES, badge:"بالطلب خلال ٥ أيام"},
+  {id:"lilac-dress", cat:"dress", name:"فستان موف بتطريز ورد",   price:1750, img:33408990, desc:"قصة واسعة مريحة وتطريز ملون على الياقة.", opts:SIZES},
+  {id:"red-dress",   cat:"dress", name:"فستان أحمر «رمان»",      price:1950, img:36567501, desc:"قماش تقيل بتطريز يدوي كامل، للمناسبات.", opts:SIZES},
+
+  {id:"bracelets",  cat:"acc", name:"طقم أساور خرز (٣ قطع)",    price:260, img:11449103, desc:"خرز زجاج ملون على خيط مطاط، مقاس واحد."},
+  {id:"wood-set",   cat:"acc", name:"سلسلة وأسورة خشب وخرز",    price:340, img:10029927, desc:"خرز خشب طبيعي بألوان هادية."},
+  {id:"turq-set",   cat:"acc", name:"طقم فيروز (سلسلة + أسورة)", price:420, old:480, img:33737462, desc:"أحجار فيروز صناعي بلمسة فضي."}
+];
+
+const GOVS = [
+  {name:"القاهرة", fee:60},
+  {name:"الجيزة", fee:60},
+  {name:"القليوبية", fee:65},
+  {name:"الإسكندرية", fee:75},
+  {name:"محافظات الدلتا", fee:80},
+  {name:"مدن القناة والسويس", fee:80},
+  {name:"الصعيد", fee:95},
+  {name:"البحر الأحمر وسيناء ومطروح", fee:120}
+];
+
+const PAY = ["كاش عند الاستلام","إنستاباي","فودافون كاش"];
+/* ================================================ */
+
+const $ = id => document.getElementById(id);
+const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+const ar = n => n.toLocaleString("ar-EG");
+const money = n => ar(n) + " " + CONFIG.currency;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MAX = 10;
+const KEY = "ghorza-cart", FKEY = "ghorza-form";
+
+/* cart = { "id|option": qty } */
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { cart = {}; }
+for (const k in cart) { const [id, o] = k.split("|"); const it = byId[id];
+  if (!it || !(cart[k] > 0) || (it.opts ? !it.opts.values.includes(o) : o)) delete cart[k]; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch(e){} };
+const sel = {}; ITEMS.forEach(i => { if (i.opts) sel[i.id] = i.opts.values[0]; });
+const keyOf = id => id + "|" + (sel[id] || "");
+
+/* chips */
+let filter = "all";
+const countIn = c => ITEMS.filter(i => c === "all" || i.cat === c).length;
+$("chips").innerHTML = [{id:"all", name:"الكل"}, ...CATS].map(c =>
+  `<button type="button" class="chip" data-filter="${c.id}" aria-pressed="${c.id === "all"}">${c.name}<span>${ar(countIn(c.id))}</span></button>`).join("");
+
+/* products */
+$("grid").innerHTML = ITEMS.map(i => `
+  <article class="card" data-id="${i.id}" data-cat="${i.cat}">
+    <div class="img">
+      ${i.old ? `<span class="badge sale">خصم ${ar(Math.round((1 - i.price / i.old) * 100))}٪</span>` : i.badge ? `<span class="badge">${i.badge}</span>` : ""}
+      <img loading="lazy" src="${IMG(i.img)}" alt="${esc(i.name)}" width="600" height="750">
+    </div>
+    <h3>${i.name}</h3>
+    <p>${i.desc}</p>
+    ${i.opts ? `<div class="opts" role="group" aria-label="${i.opts.label}"><small>${i.opts.label}:</small>${i.opts.values.map(v =>
+      `<button type="button" class="opt" data-opt="${esc(v)}" data-for="${i.id}" aria-pressed="${v === sel[i.id]}">${v}</button>`).join("")}</div>` : ""}
+    <div class="buy">
+      <span class="price">${ar(i.price)}<small>${CONFIG.currency}</small>${i.old ? `<del>${money(i.old)}</del>` : ""}</span>
+      <div class="ctl"></div>
+    </div>
+  </article>`).join("");
+
+const stepper = (key, q, cls = "step") => `<div class="${cls}" role="group" aria-label="الكمية">
+  <button type="button" data-act="inc" data-key="${esc(key)}" aria-label="زوّدي"><svg><use href="#i-plus"/></svg></button>
+  <output>${ar(q)}</output>
+  <button type="button" data-act="dec" data-key="${esc(key)}" aria-label="${q === 1 ? "شيليها" : "قلّلي"}"><svg><use href="#i-${q === 1 ? "trash" : "minus"}"/></svg></button></div>`;
+
+function renderCards(){
+  document.querySelectorAll(".card").forEach(card => {
+    const id = card.dataset.id, k = keyOf(id), q = cart[k] || 0;
+    const any = Object.keys(cart).some(x => x.split("|")[0] === id);
+    card.classList.toggle("in", any);
+    card.querySelectorAll(".opt").forEach(b => b.setAttribute("aria-pressed", b.dataset.opt === sel[id]));
+    card.querySelector(".ctl").innerHTML = q ? stepper(k, q)
+      : `<button type="button" class="add" data-act="inc" data-key="${esc(k)}"><svg><use href="#i-plus"/></svg>أضيفي للسلة</button>`;
+  });
+}
+
+/* governorates + payment */
+$("gov").innerHTML = `<option value="">اختاري المحافظة</option>` + GOVS.map((g, i) => `<option value="${i}">${g.name} (شحن ${ar(g.fee)} ج.م)</option>`).join("");
+$("pay").innerHTML = PAY.map((p, i) => `<label><input type="radio" name="pay" value="${i}" ${i ? "" : "checked"}><span>${p}</span></label>`).join("");
+
+function totals(){
+  const lines = Object.entries(cart).map(([k, q]) => { const [id, o] = k.split("|"); return {k, q, o, it: byId[id]}; });
+  const sub = lines.reduce((s, l) => s + l.it.price * l.q, 0);
+  const g = GOVS[$("gov").value];
+  const free = CONFIG.freeShippingOver > 0 && sub >= CONFIG.freeShippingOver;
+  const fee = !g || !lines.length ? 0 : free ? 0 : g.fee;
+  return {lines, sub, g, free, fee, total: sub + fee, count: lines.reduce((s, l) => s + l.q, 0)};
+}
+
+function renderSummary(){
+  const t = totals(), has = t.lines.length > 0;
+  $("emptyState").hidden = has; $("totals").hidden = !has; $("clearBtn").hidden = !has;
+  $("cartN").textContent = has ? `${ar(t.count)} ${t.count === 1 ? "قطعة" : t.count <= 10 ? "قطع" : "قطعة"}` : "";
+  const order = Object.fromEntries(ITEMS.map((i, n) => [i.id, n]));
+  $("lines").innerHTML = t.lines.sort((a, b) => order[a.it.id] - order[b.it.id]).map(l => `
+    <li class="line">
+      <img src="${IMG(l.it.img, 160)}" alt="" loading="lazy">
+      <div><b>${l.it.name}</b><span class="meta">${l.o ? `${l.it.opts.label}: ${l.o} · ` : ""}${money(l.it.price)}</span></div>
+      <div class="rt"><span class="lp">${money(l.it.price * l.q)}</span>${stepper(l.k, l.q, "mini")}</div>
+    </li>`).join("");
+  $("subTotal").textContent = money(t.sub);
+  $("shipFee").textContent = t.free ? "مجاني" : !t.g ? "حسب المحافظة" : money(t.g.fee);
+  $("grandTotal").textContent = money(t.total);
+  const fh = $("freeHint");
+  if (has && CONFIG.freeShippingOver > 0) {
+    fh.hidden = false;
+    const left = CONFIG.freeShippingOver - t.sub, pct = Math.min(100, t.sub / CONFIG.freeShippingOver * 100);
+    fh.innerHTML = (left > 0 ? `فاضل <b>${money(left)}</b> وتاخدي الشحن مجاني` : `<b>مبروك!</b> طلبك شحنه مجاني`) + `<div class="bar"><i style="width:${pct}%"></i></div>`;
+  } else fh.hidden = true;
+  const bc = $("bagCount"); bc.textContent = ar(t.count); bc.dataset.n = t.count;
+  $("barCount").textContent = `${ar(t.count)} ${t.count === 1 ? "قطعة" : "قطع"} في السلة`;
+  $("barTotal").textContent = money(t.total);
+  $("sendBtn").setAttribute("aria-disabled", has ? "false" : "true");
+  if (has) $("formErr").classList.remove("show");
+  updateBar();
+}
+
+let toastT;
+function toast(msg){ const el = $("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 1700); }
+
+function change(k, d){
+  const cur = cart[k] || 0, q = Math.max(0, Math.min(MAX, cur + d));
+  if (q === cur) { if (d > 0) toast(`أقصى كمية ${ar(MAX)} قطع`); return; }
+  if (q) cart[k] = q; else delete cart[k];
+  save(); renderCards(); renderSummary();
+  const [id, o] = k.split("|");
+  if (d > 0 && q === 1) toast(`اتضافت للسلة: ${byId[id].name}${o ? " (" + o + ")" : ""}`);
+  const bc = $("bagCount"); bc.classList.remove("bump"); void bc.offsetWidth; bc.classList.add("bump");
+}
+
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-act]");
+  if (a) return change(a.dataset.key, a.dataset.act === "inc" ? 1 : -1);
+  const o = e.target.closest(".opt");
+  if (o) { sel[o.dataset.for] = o.dataset.opt; return renderCards(); }
+  const f = e.target.closest("[data-filter]");
+  if (f) {
+    filter = f.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach(b => b.setAttribute("aria-pressed", b === f));
+    document.querySelectorAll(".card").forEach(c => { c.hidden = !(filter === "all" || c.dataset.cat === filter); if (!c.hidden) { c.style.animation = "none"; void c.offsetWidth; c.style.animation = ""; } });
+  }
+});
+$("clearBtn").addEventListener("click", () => { cart = {}; save(); renderCards(); renderSummary(); toast("السلة اتفضت"); });
+
+/* form */
+const fields = ["name","phone","gov","city","addr","notes"];
+try { const f = JSON.parse(localStorage.getItem(FKEY) || "{}"); fields.forEach(k => { if (f[k] != null) $(k).value = f[k]; }); if (f.pay != null) { const r = document.querySelector(`[name=pay][value="${f.pay}"]`); if (r) r.checked = true; } } catch(e){}
+const payVal = () => (document.querySelector("[name=pay]:checked") || {}).value || "0";
+const saveForm = () => { try { localStorage.setItem(FKEY, JSON.stringify({...Object.fromEntries(fields.map(k => [k, $(k).value])), pay: payVal()})); } catch(e){} };
+fields.forEach(k => $(k).addEventListener("input", () => { saveForm(); $("f-" + k)?.classList.remove("bad"); }));
+$("gov").addEventListener("change", () => { saveForm(); $("f-gov").classList.remove("bad"); renderSummary(); });
+$("pay").addEventListener("change", saveForm);
+
+const normPhone = v => v.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^\d+]/g, "").replace(/^\+?20/, "0");
+
+$("orderForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const t = totals();
+  if (!t.lines.length) { $("formErr").classList.add("show"); $("shop").scrollIntoView({behavior:"smooth"}); return; }
+  const v = {name:$("name").value.trim(), phone:normPhone($("phone").value), gov:$("gov").value, city:$("city").value.trim(), addr:$("addr").value.trim(), notes:$("notes").value.trim()};
+  const bad = [];
+  if (v.name.length < 2) bad.push("name");
+  if (!/^01[0125]\d{8}$/.test(v.phone)) bad.push("phone");
+  if (v.gov === "") bad.push("gov");
+  if (v.city.length < 2) bad.push("city");
+  if (v.addr.length < 5) bad.push("addr");
+  ["name","phone","gov","city","addr"].forEach(k => $("f-" + k).classList.toggle("bad", bad.includes(k)));
+  if (bad.length) { $(bad[0]).focus(); return; }
+
+  const msg = [
+    `السلام عليكم`,
+    `أريد طلب من ${CONFIG.brand}:`,
+    ``,
+    ...t.lines.map(l => `• ${l.it.name}${l.o ? ` (${l.it.opts.label}: ${l.o})` : ""} × ${l.q} = ${l.it.price * l.q} ج.م`),
+    ``,
+    `المنتجات: ${t.sub} ج.م`,
+    `الشحن (${t.g.name}): ${t.free ? "مجاني" : t.fee + " ج.م"}`,
+    `*الإجمالي: ${t.total} ج.م*`,
+    `الدفع: ${PAY[payVal()]}`,
+    ``,
+    `الاسم: ${v.name}`,
+    `الموبايل: ${v.phone}`,
+    `العنوان: ${t.g.name} - ${v.city} - ${v.addr}`,
+    v.notes ? `ملاحظات: ${v.notes}` : null,
+    ``,
+    `برجاء تأكيد الطلب. شكرا`
+  ].filter(x => x !== null).join("\n");
+  const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  window.lastOrderUrl = url;
+  const w = window.open(url, "_blank");
+  if (w) w.opener = null; else location.href = url;
+});
+
+/* contact links */
+const waText = {
+  "": `السلام عليكم، عندي استفسار عن منتجات ${CONFIG.brand}`,
+  custom: `السلام عليكم، عاوزة أطلب تفصيل خاص من ${CONFIG.brand}. الفكرة:`
+};
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(waText[a.dataset.wa] || waText[""])}`; a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll("[data-tel]").forEach(a => { a.href = "tel:" + CONFIG.phone; if (a.hasAttribute("data-tel-text")) a.textContent = CONFIG.phoneDisplay; });
+$("year").textContent = ar(new Date().getFullYear()).replace(/٬/g, "");
+
+/* header shadow + mobile bar */
+let orderVisible = false;
+const updateBar = () => { $("mbar").classList.toggle("show", totals().count > 0 && !orderVisible); };
+new IntersectionObserver(es => { orderVisible = es[0].isIntersecting; updateBar(); }, {threshold:.12}).observe($("order"));
+addEventListener("scroll", () => $("top").classList.toggle("scrolled", scrollY > 10), {passive:true});
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("on"); io.unobserve(x.target); } }), {threshold:.12, rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+renderCards(); renderSummary();
+}
+</script>
+</body>
+</html>
