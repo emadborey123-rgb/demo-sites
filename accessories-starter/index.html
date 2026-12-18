@@ -89,12 +89,6 @@ header{position:sticky;top:0;z-index:40;background:rgba(252,247,242,.86);backdro
 .spark.s1{top:40px;left:2%;width:26px}.spark.s2{bottom:30px;left:36%;width:18px;animation-delay:1s}
 @keyframes tw{50%{opacity:.3;transform:scale(.7) rotate(20deg)}}
 
-/* marquee */
-.ribbon{background:var(--rose);color:#fff;overflow:hidden;white-space:nowrap;padding:.7rem 0;font-family:var(--f-h);font-size:1.2rem}
-.ribbon .track{display:inline-flex;gap:2.4rem;animation:mq 30s linear infinite}
-.ribbon span{display:inline-flex;align-items:center;gap:2.4rem}
-.ribbon span::after{content:"✦";color:var(--gold2);font-size:.9rem}
-@keyframes mq{to{transform:translateX(50%)}}
 
 /* sections */
 section.blk{padding:4.5rem 0}
@@ -310,7 +304,6 @@ footer a:hover{color:var(--gold2)}
  </div>
 </section>
 
-<div class="ribbon" aria-hidden="true"><div class="track" id="rib"></div></div>
 
 <section class="blk" id="shop">
  <div class="wrap">
@@ -447,9 +440,6 @@ const byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const imgOf=(it,oi)=>{const o=it.opts&&it.opts[oi];return P(o&&o[2]?o[2]:it.img)};
 const keyOf=it=>it.id+"|"+(it.opts?sel[it.id]:"-");
 
-// ribbon
-const RIB=["طُرح بألوان الموسم","إكسسوارات ما بتسودّش","روج وباليتات","تغليف هدايا","دفع عند الاستلام","شحن لكل المحافظات"];
-$("#rib").innerHTML=[...RIB,...RIB,...RIB,...RIB].map(t=>`<span>${t}</span>`).join("");
 
 // tabs + catalog
 $("#tabs").innerHTML=`<button class="tab" role="tab" aria-selected="true" data-c="all">الكل <span class="c">${ITEMS.length}</span></button>`+CATS.map(c=>`<button class="tab" role="tab" aria-selected="false" data-c="${c.id}">${c.name} <span class="c">${ITEMS.filter(i=>i.cat===c.id).length}</span></button>`).join("");
