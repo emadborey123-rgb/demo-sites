@@ -150,15 +150,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;o
 .stamp text{font-family:var(--f-display);font-size:13.5px;fill:var(--terra-deep);letter-spacing:2px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ---------- marquee ---------- */
-.strip{background:var(--olive-deep);color:var(--paper);overflow:hidden;padding:16px 0;position:relative;z-index:2}
-.strip-track{display:flex;width:max-content;animation:marquee 40s linear infinite}
-.strip:hover .strip-track{animation-play-state:paused}
-.strip .grp{display:flex;align-items:center;gap:44px;padding-inline-end:44px;list-style:none}
-.strip .grp li{display:flex;align-items:center;gap:44px;font-family:var(--f-display);font-size:1.3rem;white-space:nowrap}
-.strip .grp li::after{content:"✦";color:var(--terra);font-size:.95rem}
-.strip a:hover{color:#F0B48F}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(50%)}}
 
 /* ---------- sections ---------- */
 section{position:relative}
@@ -393,19 +384,11 @@ main{overflow-x:clip}
   .chip{flex:none}
   .order-actions .btn{flex:1 1 100%}
   .footer-grid{grid-template-columns:1fr;gap:32px}
-  .strip .grp li{font-size:1.1rem}
-  .about-visual .small{left:-6px;bottom:-24px}
+    .about-visual .small{left:-6px;bottom:-24px}
   .fab{bottom:16px;left:16px;width:56px;height:56px}
 }
 @media (prefers-reduced-motion:reduce){
-  .strip{overflow-x:auto;scrollbar-width:none}
-  .strip::-webkit-scrollbar{display:none}
-  .strip-track{min-width:100%;justify-content:center}
-  .strip .grp{gap:28px;padding-inline:16px}
-  .strip .grp li{gap:28px;font-size:1.1rem}
-  .strip .grp li:last-child::after{display:none}
-  .strip .grp[aria-hidden]{display:none}
-  *,*::before,*::after{animation:none!important;transition:none!important}
+                *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
@@ -513,13 +496,6 @@ main{overflow-x:clip}
     </div>
   </div>
 </section>
-
-<div class="strip">
-  <div class="strip-track">
-    <ul class="grp" aria-label="أطباقنا"><li><a href="#menu">محشي ورق عنب</a></li><li><a href="#menu">ملوخية بالأرانب</a></li><li><a href="#menu">مكرونة بشاميل</a></li><li><a href="#menu">صينية بطاطس بالفراخ</a></li><li><a href="#menu">كفتة ورز</a></li><li><a href="#menu">فراخ مشوية</a></li><li><a href="#menu">رقاق باللحمة</a></li><li><a href="#menu">طبق اليوم</a></li></ul>
-    <ul class="grp" aria-hidden="true"><li><a href="#menu" tabindex="-1">محشي ورق عنب</a></li><li><a href="#menu" tabindex="-1">ملوخية بالأرانب</a></li><li><a href="#menu" tabindex="-1">مكرونة بشاميل</a></li><li><a href="#menu" tabindex="-1">صينية بطاطس بالفراخ</a></li><li><a href="#menu" tabindex="-1">كفتة ورز</a></li><li><a href="#menu" tabindex="-1">فراخ مشوية</a></li><li><a href="#menu" tabindex="-1">رقاق باللحمة</a></li><li><a href="#menu" tabindex="-1">طبق اليوم</a></li></ul>
-  </div>
-</div>
 
 <!-- ================= MENU ================= -->
 <section class="section" id="menu">
