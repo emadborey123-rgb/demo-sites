@@ -354,7 +354,7 @@ html:not(.priced) .price,html:not(.priced) .mprice,html:not(.priced) [data-p="fr
       <li><a href="#pricing">الأسعار</a></li>
     </ul>
     <button type="button" class="lang-btn" id="langBtn" aria-label="Read this page in English">EN</button>
-    <a class="btn btn-wa js-wa" data-msg="أهلاً، شفت معرض أعمالكم وعايز أستفسر عن موقع لنشاطي." href="#"><svg><use href="#i-wa"/></svg>كلمنا</a>
+    <a class="btn btn-wa js-wa" data-t="nav" data-msg="أهلاً، شفت معرض أعمالكم وعايز أستفسر عن موقع لنشاطي." href="#"><svg><use href="#i-wa"/></svg>كلمنا</a>
   </div>
 </header>
 
@@ -502,7 +502,7 @@ html:not(.priced) .price,html:not(.priced) .mprice,html:not(.priced) [data-p="fr
           <li><svg><use href="#i-check"/></svg>تحديث واحد مجاني بعد المعاينة والموافقة</li>
         </ul>
         <div class="fit"><svg><use href="#i-bulb"/></svg><span>تناسبك لو أسعارك وأصنافك وصورك ثابتة ومش محتاج تعديلات مستمرة.</span></div>
-        <a class="btn btn-ink js-wa" data-plan="basic" href="#"><svg><use href="#i-wa"/></svg>اختار الأساسية</a>
+        <a class="btn btn-ink js-wa" data-plan="basic" data-t="plan:basic" href="#"><svg><use href="#i-wa"/></svg>اختار الأساسية</a>
       </article>
 
       <article class="plan rv d1">
@@ -522,7 +522,7 @@ html:not(.priced) .price,html:not(.priced) .mprice,html:not(.priced) [data-p="fr
           <li><svg><use href="#i-check"/></svg>أي تعديل تطلبه.. ابعته واتساب واحنا ننفذ</li>
         </ul>
         <div class="fit"><svg><use href="#i-bulb"/></svg><span>تناسبك لو عندك أصناف وأسعار بتتغير ومش فاضي تتابع بنفسك.</span></div>
-        <a class="btn btn-ink js-wa" id="mBtn" href="#"><svg><use href="#i-wa"/></svg>اختار المتابعة</a>
+        <a class="btn btn-ink js-wa" id="mBtn" data-t="plan:monthly" href="#"><svg><use href="#i-wa"/></svg>اختار المتابعة</a>
       </article>
 
       <article class="plan star rv d2">
@@ -536,7 +536,7 @@ html:not(.priced) .price,html:not(.priced) .mprice,html:not(.priced) [data-p="fr
           <li><svg><use href="#i-check"/></svg>من غير ما تحتاج ترجع لنا في كل تعديل</li>
         </ul>
         <div class="fit"><svg><use href="#i-bulb"/></svg><span>تناسبك لو بتغيّر كتير وعايز تتحكم في كل حاجة لوحدك.</span></div>
-        <a class="btn btn-sun js-wa" data-plan="dash" href="#"><svg><use href="#i-wa"/></svg>اختار لوحة التحكم</a>
+        <a class="btn btn-sun js-wa" data-plan="dash" data-t="plan:dash" href="#"><svg><use href="#i-wa"/></svg>اختار لوحة التحكم</a>
       </article>
     </div>
 
@@ -593,7 +593,7 @@ html:not(.priced) .price,html:not(.priced) .mprice,html:not(.priced) [data-p="fr
     <h2 class="rv">جاهز يبقى لنشاطك موقع زي ده؟</h2>
     <p class="rv d1">ابعت لنا على واتساب نوع نشاطك، ونقولك الشكل والنظام المناسب ليك. ومفيش أي مقدّم: تدفع بعد ما تستلم ويعجبك.</p>
     <div class="cta-row rv d2">
-      <a class="btn btn-wa js-wa" data-msg="أهلاً، شفت معرض أعمالكم وعايز موقع لنشاطي." href="#"><svg><use href="#i-wa"/></svg>ابدأ مشروعك على واتساب</a>
+      <a class="btn btn-wa js-wa" data-t="final" data-msg="أهلاً، شفت معرض أعمالكم وعايز موقع لنشاطي." href="#"><svg><use href="#i-wa"/></svg>ابدأ مشروعك على واتساب</a>
       <a class="btn btn-ghost" href="#showroom">ارجع شوف المواقع</a>
     </div>
     <span class="phone-num rv d3">أو اتصل: <a href="tel:+201009079976" data-p="phone">0100 907 9976</a></span>
@@ -602,8 +602,9 @@ html:not(.priced) .price,html:not(.priced) .mprice,html:not(.priced) [data-p="fr
 </main>
 
 <footer>© <span id="yr"></span> صفحات · تصميم صفحات إلكترونية احترافية</footer>
-<a class="fab js-wa" id="fab" data-msg="أهلاً، شفت معرض أعمالكم وعايز أستفسر." href="#" aria-label="كلمنا على واتساب"><svg><use href="#i-wa"/></svg></a>
+<a class="fab js-wa" id="fab" data-t="fab" data-msg="أهلاً، شفت معرض أعمالكم وعايز أستفسر." href="#" aria-label="كلمنا على واتساب"><svg><use href="#i-wa"/></svg></a>
 
+<script src="t.js" data-site="showcase"></script>
 <script>
 (function(){
 "use strict";
@@ -641,6 +642,7 @@ const tr=s=>lang==="en"?(EN[s]??s):s;
 const L=(ar,en)=>lang==="en"?en:ar;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const wa=msg=>"https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+const T=(...a)=>{try{window.sfT&&window.sfT(...a)}catch(e){}},seenDemo=new Set();
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("yr").textContent=new Date().getFullYear();
 
@@ -674,7 +676,7 @@ function renderChoices(){choicesEl.innerHTML=CHOICES.map(c=>`<button type="butto
 let list=[],cur=0,mode="phone",loadTimer,firstLoad=true,choice=null;
 choicesEl.addEventListener("click",e=>{const b=e.target.closest(".choice");if(b)pick(b.dataset.c)});
 function pick(id){
-  choice=CHOICES.find(c=>c.id===id);
+  choice=CHOICES.find(c=>c.id===id);T("choice","",id);
   choicesEl.querySelectorAll(".choice").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===id));
   list=choice.ids?choice.ids.map(i=>PROJECTS.find(p=>p.id===i)).filter(Boolean):PROJECTS.slice();
   paintRoom();
@@ -682,6 +684,7 @@ function pick(id){
   room.hidden=false;sizeDevice();select(0);
   const y=room.getBoundingClientRect().top+scrollY-80;scrollTo({top:y,behavior:reduce?"auto":"smooth"});
 }
+$("pOpen").addEventListener("click",()=>{const p=list[cur];if(p)T("open","",p.id)});
 $("changePick").onclick=()=>{const y=choicesEl.getBoundingClientRect().top+scrollY-120;scrollTo({top:y,behavior:reduce?"auto":"smooth"})};
 function renderList(){
   plist.innerHTML=list.map((p,i)=>`<button type="button" role="listitem" class="pcard" data-i="${i}" style="--c1:${p.c1};--c2:${p.c2}" aria-current="${i===cur}">
@@ -701,6 +704,7 @@ function select(i,user){
     clearTimeout(loadTimer);loadTimer=setTimeout(()=>loader.classList.add("hide"),9000)}
   paintInfo(p);
   $("pOpen").href=p.url;
+  if(!seenDemo.has(p.id)){seenDemo.add(p.id);T("demo","",p.id)}
 
   if(user&&innerWidth<=980){const card=plist.querySelector('[aria-current="true"]');card&&card.scrollIntoView({behavior:reduce?"auto":"smooth",inline:"center",block:"nearest"})}
 }
@@ -783,17 +787,17 @@ const R=()=>({
   dash:["لوحة التحكم الخاصة · "+P.short(P.dash),"هتعدّل كل حاجة بنفسك في أي وقت، وتوفّر الاشتراك الشهري.","أهلاً، جاوبت الاختبار في معرض أعمالكم وطلعت لي باقة لوحة التحكم الخاصة ("+P.short(P.dash)+")."]
 });
 let lastResult=null;
-function showResult(k){lastResult=k;if(!P)return;const r=(lang==="en"?REN:R)()[k];$("rTitle").textContent=r[0];$("rText").textContent=r[1];setWa($("rBtn"),r[2]);const box=$("result");box.hidden=true;void box.offsetWidth;box.hidden=false}
+function showResult(k,user){lastResult=k;if(user)T("quiz","",k);$("rBtn").dataset.t="quiz:"+k;if(!P)return;const r=(lang==="en"?REN:R)()[k];$("rTitle").textContent=r[0];$("rText").textContent=r[1];setWa($("rBtn"),r[2]);const box=$("result");box.hidden=true;void box.offsetWidth;box.hidden=false}
 document.querySelectorAll(".opts").forEach(g=>g.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
   ans[g.dataset.q]=b.dataset.v;
   if(g.dataset.q==="1"){
-    if(b.dataset.v==="rare"){$("q2").hidden=true;showResult("basic")}
+    if(b.dataset.v==="rare"){$("q2").hidden=true;showResult("basic",1)}
     else{$("q2").hidden=false;if(ans[2])decide();else $("result").hidden=true}
   }else decide();
 }));
-function decide(){if(ans[2]==="me")showResult("dash");else showResult(ans[1]==="often"?"m300":"m200")}
+function decide(){if(ans[2]==="me")showResult("dash",1);else showResult(ans[1]==="often"?"m300":"m200",1)}
 const REN=()=>{const b=P.short(P.basic);return{
   basic:["Basic plan · "+b,EN["شغلك ثابت، فموقع احترافي بتحديث مجاني واحد هيكفيك تماماً."],"Hi, I took the quiz on your portfolio and got the Basic plan ("+b+")."],
   m200:["Monthly care · "+b+" + "+P.short(P.m.a)+" / month",EN["احنا نحدّث لك الأسعار والأصناف مرتين في الأسبوع وانت مرتاح."],"Hi, I took the quiz on your portfolio and got the Monthly care plan ("+b+" + "+P.short(P.m.a)+" / month)."],
@@ -919,7 +923,7 @@ function setLang(l,save){
   lang=l;const h=document.documentElement;h.lang=l;h.dir=l==="en"?"ltr":"rtl";
   document.title=META[l][0];document.querySelector('meta[name=description]').content=META[l][1];
   $("langBtn").textContent=l==="en"?"عربي":"EN";$("langBtn").setAttribute("aria-label",l==="en"?"اقرأ الصفحة بالعربي":"Read this page in English");
-  if(save){try{localStorage.setItem("lang",l)}catch(e){}}
+  if(save){try{localStorage.setItem("lang",l)}catch(e){}T("lang","",l)}
   walk();
   renderChoices();if(!room.hidden&&choice){paintRoom();select(cur)}
   if(P)applyPrices(ccNow);
@@ -933,11 +937,13 @@ function paintInfo(p){
   $("pName").innerHTML=esc(tr(p.name))+`<span class="tag ${p.live?"live":"demo"}">${tr(p.live?"موقع عميل حقيقي منشور":"نموذج تجريبي")}</span>`;
   $("pDesc").textContent=tr(p.desc);
   $("pFeats").innerHTML=p.feats.map(f=>`<li>${esc(tr(f))}</li>`).join("");
+  $("pWant").dataset.t="want:"+p.id;
   setWa($("pWant"),L(`أهلاً، شفت موقع «${p.name}» في معرض أعمالكم وعايز موقع زيه لنشاطي.`,`Hi, I saw the «${EN[p.name]||p.name}» website in your portfolio and I want one like it for my business.`));
 }
 renderChoices();
 {let l="ar";try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")||"ar"}catch(e){}if(l==="en")setLang("en")}
 getCountry().then(applyPrices);
+{const pr=$("pricing");if(pr){const po=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){po.disconnect();T("pricing")}},{threshold:.25});po.observe(pr)}}
 })();
 </script>
 </body>
