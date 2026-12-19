@@ -51,7 +51,9 @@ h1,h2,h3,.hf{font-family:var(--hf);line-height:1.25;margin:0}
 .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)}
 .btn-ink{background:var(--ink);color:#fff}
 .nav .btn{padding:10px 16px;font-size:14px}
-@media (max-width:820px){.nav ul{display:none}.nav .btn{margin-inline-start:auto}}
+.lang-btn{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;padding:8px 12px;font:700 14px var(--hf);min-width:52px}
+.lang-btn:hover{background:rgba(255,255,255,.16)}
+@media (max-width:820px){.nav ul{display:none}.lang-btn{margin-inline-start:auto}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;background:var(--night);color:#fff;overflow:hidden;padding:120px 0 90px;isolation:isolate}
@@ -82,7 +84,7 @@ h1,h2,h3,.hf{font-family:var(--hf);line-height:1.25;margin:0}
 .choice b{font:800 17px/1.4 var(--hf);position:relative;z-index:1}
 .choice small{display:block;font-size:14px;color:#AEB4DE;line-height:1.5;position:relative;z-index:1;margin-top:2px}
 .choice[aria-pressed="true"] small{color:var(--mut)}
-.choice .go{position:absolute;top:18px;left:16px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);transition:transform .25s}
+.choice .go{position:absolute;top:18px;inset-inline-end:16px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);transition:transform .25s}
 .choice .go svg{width:15px;height:15px}
 .choice:hover .go{transform:translateX(-4px)}
 .choice[aria-pressed="true"] .go{background:var(--sun);color:var(--ink)}
@@ -103,7 +105,7 @@ h1,h2,h3,.hf{font-family:var(--hf);line-height:1.25;margin:0}
 @media (max-width:720px){
   .hero{padding:96px 0 60px}
   .choices{grid-template-columns:1fr;gap:10px}
-  .choice{flex-direction:row;align-items:center;padding:14px 14px 14px 52px;border-radius:18px}
+  .choice{flex-direction:row;align-items:center;padding:14px;padding-inline-end:52px;border-radius:18px}
   .choice .ci{width:44px;height:44px}
   .choice b{font-size:16px}.choice small{font-size:13px}
   .choice .go{top:50%;translate:0 -50%}
@@ -127,7 +129,7 @@ section{position:relative}
 .pcard{display:flex;gap:14px;align-items:center;text-align:start;width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;border-radius:18px;padding:14px;transition:background .2s,border-color .2s,transform .2s;position:relative;overflow:hidden}
 .pcard:hover{background:rgba(255,255,255,.09);transform:translateX(-4px)}
 .pcard[aria-current="true"]{background:rgba(255,255,255,.13);border-color:var(--c2)}
-.pcard[aria-current="true"]::before{content:"";position:absolute;inset-block:12px;right:0;width:4px;border-radius:4px;background:var(--c2)}
+.pcard[aria-current="true"]::before{content:"";position:absolute;inset-block:12px;inset-inline-start:0;width:4px;border-radius:4px;background:var(--c2)}
 .pcard .sw{width:56px;height:56px;border-radius:15px;flex:none;background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 .pcard .sw svg{width:28px;height:28px;color:#fff}
 .pcard b{display:block;font:700 16px/1.35 var(--hf)}
@@ -219,7 +221,7 @@ section{position:relative}
 .plan{background:#fff;border-radius:28px;padding:0 0 26px;display:flex;flex-direction:column;box-shadow:0 30px 60px -30px rgba(11,26,79,.35);border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .3s}
 .plan:hover{transform:translateY(-6px)}
 .plan-h{background:var(--ink);color:#fff;padding:26px 24px 22px;text-align:center;position:relative;min-height:138px;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.plan-h .num{position:absolute;top:16px;right:18px;width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--ink);font:900 17px/34px var(--hf)}
+.plan-h .num{position:absolute;top:16px;inset-inline-start:18px;width:34px;height:34px;border-radius:50%;background:var(--sun);color:var(--ink);font:900 17px/34px var(--hf)}
 .plan-h h3{font-size:22px;font-weight:800}
 .plan-h p{margin:4px 0 0;color:#B9BBE6;font-size:14px}
 .price{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:22px 24px 6px;flex-wrap:wrap}
@@ -297,6 +299,16 @@ footer{background:#050D2A;color:#7E81B3;text-align:center;font-size:14px;padding
 .fab svg{width:32px;height:32px;color:#fff}
 
 html:not(.priced) .price,html:not(.priced) .mprice,html:not(.priced) [data-p="from"]{visibility:hidden}
+
+.save[hidden],[data-p][hidden]{display:none}
+.nav .btn{white-space:nowrap}
+@media (max-width:420px){.nav .wrap{gap:10px}.nav .btn{padding:9px 12px;font-size:13px}.logo{font-size:19px}.logo img{height:34px}.lang-btn{padding:7px 9px;min-width:44px}}
+/* ---------- English (LTR) ---------- */
+[dir=ltr] .pcard:hover{transform:translateX(4px)}
+[dir=ltr] .choice:hover .go{transform:translateX(4px)}
+[dir=ltr] .choice .go svg,[dir=ltr] .icon-btn svg{transform:scaleX(-1)}
+[dir=ltr] .loader,[dir=ltr] .hint{direction:ltr}
+[dir=ltr] .hero h1{letter-spacing:-.8px}
 /* ---------- reveal ---------- */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -341,6 +353,7 @@ html:not(.priced) .price,html:not(.priced) .mprice,html:not(.priced) [data-p="fr
       <li><a href="#how">إزاي بنشتغل</a></li>
       <li><a href="#pricing">الأسعار</a></li>
     </ul>
+    <button type="button" class="lang-btn" id="langBtn" aria-label="Read this page in English">EN</button>
     <a class="btn btn-wa js-wa" data-msg="أهلاً، شفت معرض أعمالكم وعايز أستفسر عن موقع لنشاطي." href="#"><svg><use href="#i-wa"/></svg>كلمنا</a>
   </div>
 </header>
@@ -620,13 +633,16 @@ const PROJECTS = [
 /* ====== نهاية الإعدادات ====== */
 
 const $=id=>document.getElementById(id);
+let lang="ar",EN={};
+const tr=s=>lang==="en"?(EN[s]??s):s;
+const L=(ar,en)=>lang==="en"?en:ar;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const wa=msg=>"https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("yr").textContent=new Date().getFullYear();
 
 /* WhatsApp links */
-function setWa(a,msg){a.href=wa(msg||a.dataset.msg||"");a.target="_blank";a.rel="noopener"}
+function setWa(a,msg){a.href=wa(msg||tr(a.dataset.msg||""));a.target="_blank";a.rel="noopener"}
 document.querySelectorAll(".js-wa").forEach(a=>setWa(a));
 
 /* nav + fab */
@@ -648,16 +664,16 @@ const CHOICES = [
   {id:"other",icon:"i-bulb",cc:"#7B5CFF",t:"نشاطي حاجة تانية",s:"وريني كل المواقع",title:"كل أعمالنا",ids:null}
 ];
 const choicesEl=$("choices"),room=$("room"),plist=$("plist"),device=$("device"),frame=$("frame"),loader=$("loader"),hint=$("hint");
-choicesEl.innerHTML=CHOICES.map(c=>`<button type="button" class="choice" data-c="${c.id}" aria-pressed="false" style="--cc:${c.cc}">
-  <span class="ci"><svg><use href="#${c.icon}"/></svg></span><span><b>${esc(c.t)}</b><small>${esc(c.s)}</small></span>
-  <span class="go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>`).join("");
+function renderChoices(){choicesEl.innerHTML=CHOICES.map(c=>`<button type="button" class="choice" data-c="${c.id}" aria-pressed="${choice===c}" style="--cc:${c.cc}">
+  <span class="ci"><svg><use href="#${c.icon}"/></svg></span><span><b>${esc(tr(c.t))}</b><small>${esc(tr(c.s))}</small></span>
+  <span class="go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>`).join("")}
 let list=[],cur=0,mode="phone",loadTimer,firstLoad=true,choice=null;
 choicesEl.addEventListener("click",e=>{const b=e.target.closest(".choice");if(b)pick(b.dataset.c)});
 function pick(id){
   choice=CHOICES.find(c=>c.id===id);
   choicesEl.querySelectorAll(".choice").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===id));
   list=choice.ids?choice.ids.map(i=>PROJECTS.find(p=>p.id===i)).filter(Boolean):PROJECTS.slice();
-  $("roomTitle").innerHTML=esc(choice.title)+` <span>(${list.length})</span>`;
+  paintRoom();
   $("pickHint").hidden=true;
   room.hidden=false;sizeDevice();select(0);
   const y=room.getBoundingClientRect().top+scrollY-80;scrollTo({top:y,behavior:reduce?"auto":"smooth"});
@@ -666,7 +682,7 @@ $("changePick").onclick=()=>{const y=choicesEl.getBoundingClientRect().top+scrol
 function renderList(){
   plist.innerHTML=list.map((p,i)=>`<button type="button" role="listitem" class="pcard" data-i="${i}" style="--c1:${p.c1};--c2:${p.c2}" aria-current="${i===cur}">
     <span class="sw"><svg><use href="#${p.icon}"/></svg></span>
-    <span><b>${esc(p.name)}<span class="tag ${p.live?"live":"demo"}">${p.live?"عميل حقيقي":"نموذج"}</span></b><small>${esc(p.type)}</small></span></button>`).join("");
+    <span><b>${esc(tr(p.name))}<span class="tag ${p.live?"live":"demo"}">${tr(p.live?"عميل حقيقي":"نموذج")}</span></b><small>${esc(tr(p.type))}</small></span></button>`).join("");
 }
 plist.addEventListener("click",e=>{const b=e.target.closest(".pcard");if(b)select(+b.dataset.i,true)});
 function step(d){if(list.length)select((cur+d+list.length)%list.length,true)}
@@ -676,14 +692,12 @@ function select(i,user){
   const multi=list.length>1;$("nextP").hidden=!multi;$("prevP").hidden=!multi;
   device.style.setProperty("--glow",p.c2+"AA");
   loader.style.setProperty("--c1",p.c1);loader.style.setProperty("--c2",p.c2);
-  $("loaderName").textContent=p.name;loader.classList.remove("hide");
-  frame.src=p.url;
-  clearTimeout(loadTimer);loadTimer=setTimeout(()=>loader.classList.add("hide"),9000);
-  $("pName").innerHTML=esc(p.name)+`<span class="tag ${p.live?"live":"demo"}">${p.live?"موقع عميل حقيقي منشور":"نموذج تجريبي"}</span>`;
-  $("pDesc").textContent=p.desc;
-  $("pFeats").innerHTML=p.feats.map(f=>`<li>${esc(f)}</li>`).join("");
+  $("loaderName").textContent=tr(p.name);
+  if(frame.getAttribute("src")!==p.url){loader.classList.remove("hide");frame.src=p.url;
+    clearTimeout(loadTimer);loadTimer=setTimeout(()=>loader.classList.add("hide"),9000)}
+  paintInfo(p);
   $("pOpen").href=p.url;
-  setWa($("pWant"),`أهلاً، شفت موقع «${p.name}» في معرض أعمالكم وعايز موقع زيه لنشاطي.`);
+
   if(user&&innerWidth<=980){const card=plist.querySelector('[aria-current="true"]');card&&card.scrollIntoView({behavior:reduce?"auto":"smooth",inline:"center",block:"nearest"})}
 }
 frame.addEventListener("load",()=>{if(!frame.getAttribute("src"))return;clearTimeout(loadTimer);setTimeout(()=>loader.classList.add("hide"),250);
@@ -712,8 +726,9 @@ setMode("phone");
 
 /* ---------- prices by visitor country ---------- */
 // زوار مصر يشوفوا الجنيه، وأي زائر من بره مصر يشوف الدولار بس (من غير اختيار عملة)
+let ccNow="EG";
 const PRICES={
-  eg:{basic:"500",dash:"1500",dashOld:"3000",m:{a:"200",b:"300"},unit:"جنيه",short:v=>v+" جنيه",
+  eg:{basic:"500",dash:"1500",dashOld:"3000",m:{a:"200",b:"300"},unit:"جنيه",short:v=>L(v+" جنيه","EGP "+v),
       unitDesign:"جنيه تصميم",unitMonth:"جنيه شهرياً",save:"وفّر 1500 جنيه",from:"يبدأ من 500 جنيه",
       sample:"الإجمالي: <b>1,150 ج</b> + شحن القاهرة 50 ج",phone:"0100 907 9976"},
   intl:{basic:"50",dash:"100",dashOld:"",m:{a:"5",b:"10"},unit:"دولار",short:v=>"$"+v,
@@ -722,15 +737,15 @@ const PRICES={
 };
 let P=null;
 function applyPrices(cc){
-  P=PRICES[cc==="EG"?"eg":"intl"];
+  ccNow=cc;P=PRICES[cc==="EG"?"eg":"intl"];
   document.querySelectorAll("[data-p]").forEach(el=>{const v=P[el.dataset.p];if(v===undefined)return;
     if(el.dataset.p==="sample")el.innerHTML=v;else el.textContent=v;
     if(el.dataset.p==="dashOld"||el.dataset.p==="save")el.hidden=!v;});
-  const msg={basic:"أهلاً، شفت معرض أعمالكم وعايز الباقة الأساسية ("+P.short(P.basic)+") لنشاطي.",
-    dash:"أهلاً، شفت معرض أعمالكم وعايز باقة لوحة التحكم الخاصة ("+P.short(P.dash)+")."};
+  const msg={basic:L("أهلاً، شفت معرض أعمالكم وعايز الباقة الأساسية ("+P.short(P.basic)+") لنشاطي.","Hi, I saw your portfolio and I want the Basic plan ("+P.short(P.basic)+")."),
+    dash:L("أهلاً، شفت معرض أعمالكم وعايز باقة لوحة التحكم الخاصة ("+P.short(P.dash)+").","Hi, I saw your portfolio and I want the Own dashboard plan ("+P.short(P.dash)+").")};
   document.querySelectorAll("[data-plan]").forEach(a=>setWa(a,msg[a.dataset.plan]));
   paintMonthly();if(lastResult)showResult(lastResult);
-  document.documentElement.classList.add("priced");
+  document.documentElement.classList.add("priced");walk();
 }
 async function getCountry(){
   try{const c=sessionStorage.getItem("cc");if(c)return c}catch(e){}
@@ -749,8 +764,8 @@ async function getCountry(){
 /* ---------- monthly toggle ---------- */
 const mTxt={a:"لو التحديثات بمعدل مرتين في الأسبوع",b:"لو التحديثات أكتر من 4 مرات أسبوعياً"};
 let mSel="a";
-function paintMonthly(){if(!P)return;$("mVal").textContent=P.m[mSel];$("mTxt").textContent=mTxt[mSel];
-  setWa($("mBtn"),`أهلاً، شفت معرض أعمالكم وعايز باقة المتابعة الشهرية (${P.short(P.basic)} تصميم + ${P.short(P.m[mSel])} شهرياً).`)}
+function paintMonthly(){if(!P)return;$("mVal").textContent=P.m[mSel];$("mTxt").textContent=tr(mTxt[mSel]);
+  setWa($("mBtn"),L(`أهلاً، شفت معرض أعمالكم وعايز باقة المتابعة الشهرية (${P.short(P.basic)} تصميم + ${P.short(P.m[mSel])} شهرياً).`,`Hi, I saw your portfolio and I want the Monthly care plan (${P.short(P.basic)} design + ${P.short(P.m[mSel])} / month).`))}
 document.querySelectorAll(".monthly .seg button").forEach(b=>b.addEventListener("click",()=>{
   mSel=b.dataset.m;document.querySelectorAll(".monthly .seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));paintMonthly();
 }));
@@ -764,7 +779,7 @@ const R=()=>({
   dash:["لوحة التحكم الخاصة · "+P.short(P.dash),"هتعدّل كل حاجة بنفسك في أي وقت، وتوفّر الاشتراك الشهري.","أهلاً، جاوبت الاختبار في معرض أعمالكم وطلعت لي باقة لوحة التحكم الخاصة ("+P.short(P.dash)+")."]
 });
 let lastResult=null;
-function showResult(k){lastResult=k;if(!P)return;const r=R()[k];$("rTitle").textContent=r[0];$("rText").textContent=r[1];setWa($("rBtn"),r[2]);const box=$("result");box.hidden=true;void box.offsetWidth;box.hidden=false}
+function showResult(k){lastResult=k;if(!P)return;const r=(lang==="en"?REN:R)()[k];$("rTitle").textContent=r[0];$("rText").textContent=r[1];setWa($("rBtn"),r[2]);const box=$("result");box.hidden=true;void box.offsetWidth;box.hidden=false}
 document.querySelectorAll(".opts").forEach(g=>g.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
@@ -775,6 +790,148 @@ document.querySelectorAll(".opts").forEach(g=>g.addEventListener("click",e=>{
   }else decide();
 }));
 function decide(){if(ans[2]==="me")showResult("dash");else showResult(ans[1]==="often"?"m300":"m200")}
+const REN=()=>{const b=P.short(P.basic);return{
+  basic:["Basic plan · "+b,EN["شغلك ثابت، فموقع احترافي بتحديث مجاني واحد هيكفيك تماماً."],"Hi, I took the quiz on your portfolio and got the Basic plan ("+b+")."],
+  m200:["Monthly care · "+b+" + "+P.short(P.m.a)+" / month",EN["احنا نحدّث لك الأسعار والأصناف مرتين في الأسبوع وانت مرتاح."],"Hi, I took the quiz on your portfolio and got the Monthly care plan ("+b+" + "+P.short(P.m.a)+" / month)."],
+  m300:["Monthly care · "+b+" + "+P.short(P.m.b)+" / month",EN["تحديثاتك كتير، واحنا نتابعها أول بأول."],"Hi, I took the quiz on your portfolio and got the Monthly care plan ("+b+" + "+P.short(P.m.b)+" / month)."],
+  dash:["Own dashboard · "+P.short(P.dash),EN["هتعدّل كل حاجة بنفسك في أي وقت، وتوفّر الاشتراك الشهري."],"Hi, I took the quiz on your portfolio and got the Own dashboard plan ("+P.short(P.dash)+")."]}};
+/* ---------- English version ---------- */
+EN={
+"صفحات":"Safahat","اختار نشاطك":"Pick your business","ليه موقع؟":"Why a website?","إزاي بنشتغل":"How we work","الأسعار":"Pricing","كلمنا":"Chat with us",
+"مواقع حقيقية شغالة.. مش صور":"Real, working websites.. not screenshots",
+"عايز موقع احترافي لنشاطك":"Want a professional website for your business","ومحتار تبدأ منين؟":"but not sure where to start?",
+"اختار نشاطك وشوف بنفسك: هيظهر لك موقع شغال لنشاط زيك، تقدر تجربه حالاً من غير ما تسيب الصفحة.":"Pick your business and see for yourself: a live website for a business like yours will open right here, ready to try without leaving the page.",
+"عندي محل ملابس أو شنط أو إكسسوارات":"I sell clothes, bags or accessories","وعايز أبيع أونلاين":"and want to sell online",
+"عندي أكل بيتي أو مطعم":"I run a home kitchen or restaurant","وعايز أستقبل طلبات":"and want to take orders",
+"بقدّم خدمة: صيانة، فني، أو أي خدمة":"I offer a service: repairs, maintenance or any service","وعايز العملاء يطلبوني":"and want customers to book me",
+"جمعية أو مبادرة خيرية":"A charity or a community initiative","وعايز أستقبل تبرعات":"and want to receive donations",
+"نشاطي حاجة تانية":"My business is something else","وريني كل المواقع":"Show me all the websites",
+"دوس على اللي يشبه نشاطك":"Tap the one closest to your business",
+"شكل ممتاز على الموبايل":"Looks great on mobile","الطلبات توصلك على واتساب":"Orders arrive on WhatsApp","من غير أي مقدّم":"No upfront payment",
+"متاجر شغالة لنشاط زيك":"Live stores for a business like yours","مواقع أكل شغالة لنشاط زيك":"Live food websites for a business like yours",
+"موقع خدمة شغال لنشاط زيك":"A live service website for a business like yours","موقع تبرعات شغال لجهة زيك":"A live donations website for an organization like yours","كل أعمالنا":"All our work",
+"اختار نشاط تاني":"Pick another business","عميل حقيقي":"Real client","نموذج":"Demo","موقع عميل حقيقي منشور":"Live client website","نموذج تجريبي":"Demo website",
+"مركز صيانة أولاد رمضان":"Awlad Ramadan Repair Center","صيانة أجهزة منزلية · المنصورة":"Home appliance repair · Mansoura",
+"العميل يحدد الجهاز والعطل والعنوان، وطلب الصيانة يوصل جاهز على واتساب، مع اتصال مباشر بكل مهندس.":"Customers pick the appliance, the fault and their address, and the repair request lands on WhatsApp ready to go, with a direct call button for each engineer.",
+"طلب صيانة خطوة بخطوة":"Step-by-step repair request","اتصال بالمهندسين":"Call the engineers","مناطق المنصورة":"Mansoura service areas","يظهر في جوجل":"Shows up on Google",
+"جمعية نافع للتنمية الشاملة":"Nafea Development Association","جمعية خيرية · الخرشية":"Charity · El Khorsheya",
+"صفحة تبرعات كاملة: أسهم الخير، حالة عاجلة، سلة الخير، والتبرع بإنستاباي وفودافون كاش. ولها لوحة تحكم خاصة.":"A full donations page: charity shares, urgent cases, a giving basket, and donations via InstaPay and Vodafone Cash, with its own admin dashboard.",
+"سلة تبرعات":"Donation basket","حالات عاجلة":"Urgent cases","طرق دفع متعددة":"Several payment methods","لوحة تحكم":"Admin dashboard",
+"دانة بوتيك":"Dana Boutique","طُرح وإكسسوارات وتجميل":"Scarves, accessories and beauty",
+"متجر صفحة واحدة: ألوان ودرجات لكل منتج، سلة، تغليف هدية، وشحن حسب المحافظة، والطلب على واتساب.":"A one-page store: colors and shades per product, a cart, gift wrapping, shipping by region, and orders on WhatsApp.",
+"اختيار اللون والدرجة":"Pick color and shade","تغليف هدية":"Gift wrapping","شحن حسب المحافظة":"Shipping by region","سلة مشتريات":"Shopping cart",
+"غُرزة هاند ميد":"Ghorza Handmade","شنط وفساتين وإكسسوارات":"Bags, dresses and accessories",
+"متجر هاند ميد بمقاسات وألوان لكل منتج، سلة، وشحن مجاني فوق مبلغ معين، والطلب كامل على واتساب.":"A handmade store with sizes and colors per product, a cart, free shipping above a set amount, and the full order on WhatsApp.",
+"مقاسات وألوان":"Sizes and colors","شحن مجاني فوق حد":"Free shipping threshold","طريقة الدفع":"Payment method",
+"لقمة هنيّة":"Loqma Haneya","أكل بيتي · صفحة كاملة":"Home food · full page","لقمة هنيّة (صفحة طلب)":"Loqma Haneya (order page)","أكل بيتي · صفحة طلب سريعة":"Home food · quick order page",
+"صفحة أكل بيتي كاملة: منيو بالصور، من احنا، آراء العملاء، وسلة طلبات بتتبعت على واتساب.":"A full home-food page: a photo menu, about us, customer reviews, and an order cart sent on WhatsApp.",
+"منيو بالصور":"Photo menu","آراء العملاء":"Customer reviews","سلة طلبات":"Order cart","رسوم توصيل":"Delivery fees",
+"صفحة طلب بسيطة وسريعة: الأصناف والكميات وملخص الحساب مع التوصيل حسب المنطقة.":"A simple, fast order page: items, quantities and a running total with delivery by area.",
+"كميات + و −":"Quantities + and −","توصيل حسب المنطقة":"Delivery by area","ملخص الحساب":"Order summary","طلب على واتساب":"Order on WhatsApp",
+"عايز زيه لنشاطي":"I want one like this","شوف الأسعار":"See pricing","افتحه كامل":"Open full site","موبايل":"Mobile","كمبيوتر":"Desktop",
+"بيفتح دلوقتي...":"Opening now...","جرّب: اسحب وانزل جوه الشاشة":"Try it: scroll inside the screen",
+"ليه موقع؟":"Why a website?","صفحة الفيسبوك بتعرض.. الموقع بيبيع":"A Facebook page shows.. a website sells",
+"الموقع بيشتغل بدالك وانت مشغول: يعرض، يقنع، ويجمع الطلب كامل قبل ما يوصلك.":"Your website works while you're busy: it shows, convinces, and collects the full order before it reaches you.",
+"الطلب يوصلك جاهز ومنظم":"Orders arrive complete and organized",
+"العميل بيختار المنتج والكمية والعنوان، وانت بتستلم رسالة واحدة مرتبة على واتساب. خلاص.":"The customer picks the product, quantity and address, and you get one tidy WhatsApp message. That's it.",
+"• فستان كتان مقاس M × 1":"• Linen dress, size M × 1","• شنطة يد بيج × 1":"• Beige handbag × 1","الإجمالي:":"Total:","1,150 ج":"EGP 1,150","+ شحن القاهرة 50 ج":"+ Cairo shipping EGP 50","+ الشحن":"+ shipping",
+"تصميم على مقاس نشاطك":"Designed around your business",
+"ألوان وخطوط وشكل مختلف لكل عميل. مطعم مش زي ورشة، ومحل هاند ميد مش زي عيادة. موقعك هيبان إنه بتاعك انت.":"Different colors, fonts and look for every client. A restaurant isn't a workshop, and a handmade shop isn't a clinic. Your website will feel like yours.",
+"شغال 24 ساعة":"Open 24 hours","العميل يتفرج ويطلب الساعة 2 بالليل، وانت ترد الصبح.":"Customers browse and order at 2 AM, and you reply in the morning.",
+"عملاء جداد من جوجل":"New customers from Google","موقع مجهز إن جوجل يفهمه ويعرضه للي بيدوّر على نشاطك.":"Built so Google understands it and shows it to people searching for what you do.",
+"ثقة من أول نظرة":"Trust at first sight","لما تبعت لعميل لينك موقع محترم، بيتعامل معاك كبراند مش كصفحة.":"When you send a customer a link to a polished website, they treat you as a brand, not just a page.",
+"وعايز تعدّل بنفسك؟":"Want to edit it yourself?","ممكن يبقى لموقعك لوحة تحكم خاصة: تضيف منتجات، تغيّر أسعار وصور، في أي وقت ومن موبايلك.":"Your website can have its own dashboard: add products, change prices and photos, anytime, from your phone.",
+"من الفكرة لموقع شغال":"From idea to a live website","في 4 خطوات":"in 4 steps",
+"تكلمنا واتساب":"Message us on WhatsApp","تحكي لنا عن نشاطك وتبعت الصور والأسعار.":"Tell us about your business and send your photos and prices.",
+"نصمم ونوريك":"We design and show you","بتشوف موقعك على لينك معاينة قبل أي حاجة.":"You see your website on a preview link before anything else.",
+"تعديل وموافقة":"Revise and approve","نظبط اللي محتاجه لحد ما يعجبك، وبعدها بس تدفع.":"We adjust whatever you need until you love it, and only then you pay.",
+"ابعته لعملائك":"Share it with customers","الموقع ينزل على لينك تحطه في كل مكان.":"Your website goes live on a link you can share everywhere.",
+"3 أنظمة..":"3 plans..","واختار الأنسب لشغلك":"pick the one that fits you",
+"كل الأنظمة فيها نفس التصميم الاحترافي. الفرق في مين بيحدّث الموقع بعد ما ينزل.":"Every plan gets the same professional design. The difference is who updates the website after launch.",
+"الباقة الأساسية":"Basic plan","موقعك جاهز ومحترم":"Your polished website, ready","تدفعها مرة واحدة":"One-time payment",
+"تصميم الموقع بالكامل بشكل احترافي":"Full professional website design","منتجاتك أو خدماتك بالصور والأسعار":"Your products or services with photos and prices",
+"أزرار واتساب واتصال مباشر":"WhatsApp and direct call buttons","تحديث واحد مجاني بعد المعاينة والموافقة":"One free update after preview and approval",
+"تناسبك لو أسعارك وأصنافك وصورك ثابتة ومش محتاج تعديلات مستمرة.":"Best if your prices, items and photos rarely change.","اختار الأساسية":"Choose Basic",
+"باقة المتابعة الشهرية":"Monthly care plan","واحنا نحدّث لك كل حاجة":"We keep everything updated for you",
+"+ اشتراك شهري حسب عدد التحديثات":"+ a monthly fee based on how often you update",
+"مرتين في الأسبوع":"Twice a week","أكتر من 4 مرات أسبوعياً":"More than 4 times a week",
+"لو التحديثات بمعدل مرتين في الأسبوع":"For about two updates a week","لو التحديثات أكتر من 4 مرات أسبوعياً":"For more than 4 updates a week",
+"كل مميزات الباقة الأساسية":"Everything in Basic","نحدّث الأسعار ونضيف الأصناف والصور":"We update prices and add items and photos",
+"أي تعديل تطلبه.. ابعته واتساب واحنا ننفذ":"Need a change? Send it on WhatsApp and we do it",
+"تناسبك لو عندك أصناف وأسعار بتتغير ومش فاضي تتابع بنفسك.":"Best if your items and prices change and you're too busy to handle it.","اختار المتابعة":"Choose Monthly care",
+"تحكم كامل في موقعك":"Full control of your website","باقة لوحة التحكم الخاصة":"Own dashboard plan","موقعك في إيدك انت":"Your website in your hands",
+"تصميم الموقع + لوحة تحكم خاصة بيك":"Website design + your own dashboard","تضيف أصناف ومنتجات جديدة وتحذف":"Add and remove items and products",
+"تعدّل الأسعار والصور بنفسك في أي وقت":"Edit prices and photos yourself, anytime","من غير ما تحتاج ترجع لنا في كل تعديل":"No need to come back to us for every change",
+"تناسبك لو بتغيّر كتير وعايز تتحكم في كل حاجة لوحدك.":"Best if you change things often and want full control.","اختار لوحة التحكم":"Choose Dashboard",
+"بتشوف موقعك على لينك معاينة قبل التسليم النهائي.":"You see your website on a preview link before final delivery.",
+"مفيش أي مقدّم:":"No upfront payment:","بتدفع بعد التسليم والمعاينة، ولما الموقع يعجبك.":"you pay after delivery and preview, once you're happy with it.",
+"الدومين باسمك (.com) والاستضافة المدفوعة مش ضمن السعر لو حبيتها.":"A custom domain (.com) and paid hosting are not included, if you want them.",
+"محتار؟ جاوب سؤالين ونقولك الأنسب":"Not sure? Answer two questions and we'll suggest a plan","بياخد 5 ثواني.":"Takes 5 seconds.",
+"أسعارك وأصنافك بتتغير قد إيه؟":"How often do your prices and items change?","نادراً، ثابتة تقريباً":"Rarely, they're mostly fixed","مرتين في الأسبوع كده":"About twice a week","كتير، كل يوم تقريباً":"A lot, almost daily",
+"تحب مين يعمل التعديلات؟":"Who should make the changes?","انتوا، أنا هبعت وبس":"You, I'll just send them","أنا بنفسي من الموبايل":"Me, from my phone","ابدأ بيها":"Start with it",
+"شغلك ثابت، فموقع احترافي بتحديث مجاني واحد هيكفيك تماماً.":"Your content is stable, so a professional website with one free update is all you need.",
+"احنا نحدّث لك الأسعار والأصناف مرتين في الأسبوع وانت مرتاح.":"We update your prices and items twice a week while you relax.",
+"تحديثاتك كتير، واحنا نتابعها أول بأول.":"You update a lot, and we keep up with every change.",
+"هتعدّل كل حاجة بنفسك في أي وقت، وتوفّر الاشتراك الشهري.":"You edit everything yourself anytime and skip the monthly fee.",
+"المتابعة الشهرية":"Monthly care","لوحة التحكم الخاصة":"Own dashboard","شهرياً":"/ month",
+"أسئلة بتتسأل كتير":"Frequently asked","قبل ما تكلمنا":"Before you message us",
+"هدفع إمتى؟ وهل فيه مقدّم؟":"When do I pay? Is there a deposit?",
+"مفيش مقدّم خالص. بنصمم موقعك، وتشوفه كامل على لينك معاينة، ونعدّل اللي محتاجه. وبعد التسليم ولما الموقع يعجبك، ساعتها بس تدفع.":"No deposit at all. We design your website, you see it in full on a preview link, and we adjust what you need. You pay only after delivery, once you're happy with it.",
+"محتاج أجهّز إيه؟":"What do I need to prepare?",
+"صور منتجاتك أو شغلك، الأسعار، رقم الواتساب، واسم نشاطك. ولو عندك لوجو أو ألوان مفضلة ابعتها، ولو مفيش احنا نقترح.":"Photos of your products or work, your prices, your WhatsApp number and your business name. Send a logo or favorite colors if you have them; if not, we'll suggest some.",
+"الموقع هيبقى على لينك إيه؟":"What link will my website be on?",
+"بننشره على لينك جاهز تقدر تبعته لعملائك على طول. ولو عايز دومين باسمك زي yourname.com، بتشتريه من شركة الدومين ونربطه لك.":"We publish it on a ready link you can share with customers right away. If you want your own domain like yourname.com, you buy it from a domain registrar and we connect it for you.",
+"أقدر أرقّي الباقة بعدين؟":"Can I upgrade later?",
+"طبعاً. تبدأ بالأساسية، ولما شغلك يكبر نضيف المتابعة أو لوحة التحكم، وبتدفع فرق الإضافة بس من غير ما نعيد الشغل من الأول.":"Of course. Start with Basic, and as your business grows we add Monthly care or a dashboard. You pay only for the addition, without starting over.",
+"العميل بيطلب إزاي؟":"How do customers order?",
+"بيختار من الموقع ويدوس زرار واحد، فتتفتح له رسالة واتساب فيها الطلب كامل بالأسعار والعنوان، يبعتها لك وخلاص. جرّبها بنفسك في أي موقع فوق.":"They choose on the website and tap one button, and a WhatsApp message opens with the full order, prices and address, ready to send to you. Try it yourself on any website above.",
+"جاهز يبقى لنشاطك موقع زي ده؟":"Ready for a website like this?",
+"ابعت لنا على واتساب نوع نشاطك، ونقولك الشكل والنظام المناسب ليك. ومفيش أي مقدّم: تدفع بعد ما تستلم ويعجبك.":"Send us your type of business on WhatsApp and we'll suggest the right look and plan. And no upfront payment: you pay after delivery, once you're happy.",
+"ابدأ مشروعك على واتساب":"Start your project on WhatsApp","ارجع شوف المواقع":"Back to the websites","أو اتصل:":"Or call:",
+"صفحات · تصميم صفحات إلكترونية احترافية":"Safahat · Professional web page design","صفحات، الصفحة الرئيسية":"Safahat, home",
+"الموقع السابق":"Previous website","نوع الشاشة":"Screen type","الموقع التالي":"Next website","عدد التحديثات":"Update frequency","اختار نشاطك ":"Pick your business",
+"صفحات: تصميم صفحات إلكترونية احترافية":"Safahat: professional web page design","كلمنا على واتساب":"Chat with us on WhatsApp",
+"جنيه":"EGP","جنيه تصميم":"EGP design","جنيه شهرياً":"EGP / month","يبدأ من 500 جنيه":"From EGP 500","وفّر 1500 جنيه":"Save EGP 1,500",
+"دولار":"USD","دولار تصميم":"USD design","دولار شهرياً":"USD / month","يبدأ من 50 دولار":"From $50",
+"أهلاً، شفت معرض أعمالكم وعايز أستفسر عن موقع لنشاطي.":"Hi, I saw your portfolio and I'd like to ask about a website for my business.",
+"أهلاً، شفت معرض أعمالكم وعايز موقع لنشاطي.":"Hi, I saw your portfolio and I want a website for my business.",
+"أهلاً، شفت معرض أعمالكم وعايز أستفسر.":"Hi, I saw your portfolio and have a question."
+};
+const orig=new Map();
+const AR_RE=/[\u0600-\u06FF]/;
+function walk(){
+  if(lang==="ar"){orig.forEach((v,n)=>{if(n.isConnected)n.nodeValue=v});orig.clear();
+    document.querySelectorAll("[data-ar-label]").forEach(e=>{e.setAttribute(e.dataset.arAttr,e.dataset.arLabel);delete e.dataset.arLabel});return}
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("script,style")?2:(AR_RE.test(n.nodeValue)?1:2)});
+  let n;const todo=[];while(n=w.nextNode())todo.push(n);
+  todo.forEach(n=>{const t=n.nodeValue.trim();const e=EN[t];if(e!==undefined){orig.set(n,n.nodeValue);n.nodeValue=n.nodeValue.replace(t,e)}});
+  document.querySelectorAll("[aria-label],img[alt]").forEach(e=>{const a=e.hasAttribute("aria-label")?"aria-label":"alt",v=e.getAttribute(a);
+    if(AR_RE.test(v)&&EN[v]!==undefined){e.dataset.arLabel=v;e.dataset.arAttr=a;e.setAttribute(a,EN[v])}});
+}
+const META={ar:[document.title,document.querySelector('meta[name=description]').content],
+  en:["Safahat | Professional websites for your business: try our work","Try our real client websites and demos inside an interactive phone, and see our plans: a professional website, monthly care, or your own dashboard."]};
+function setLang(l,save){
+  lang=l;const h=document.documentElement;h.lang=l;h.dir=l==="en"?"ltr":"rtl";
+  document.title=META[l][0];document.querySelector('meta[name=description]').content=META[l][1];
+  $("langBtn").textContent=l==="en"?"عربي":"EN";$("langBtn").setAttribute("aria-label",l==="en"?"اقرأ الصفحة بالعربي":"Read this page in English");
+  if(save){try{localStorage.setItem("lang",l)}catch(e){}}
+  walk();
+  renderChoices();if(!room.hidden&&choice){paintRoom();select(cur)}
+  if(P)applyPrices(ccNow);
+  document.querySelectorAll(".js-wa[data-msg]").forEach(a=>setWa(a));
+  walk();
+}
+$("langBtn").onclick=()=>setLang(lang==="en"?"ar":"en",true);
+
+function paintRoom(){$("roomTitle").innerHTML=esc(tr(choice.title))+` <span>(${list.length})</span>`}
+function paintInfo(p){
+  $("pName").innerHTML=esc(tr(p.name))+`<span class="tag ${p.live?"live":"demo"}">${tr(p.live?"موقع عميل حقيقي منشور":"نموذج تجريبي")}</span>`;
+  $("pDesc").textContent=tr(p.desc);
+  $("pFeats").innerHTML=p.feats.map(f=>`<li>${esc(tr(f))}</li>`).join("");
+  setWa($("pWant"),L(`أهلاً، شفت موقع «${p.name}» في معرض أعمالكم وعايز موقع زيه لنشاطي.`,`Hi, I saw the «${EN[p.name]||p.name}» website in your portfolio and I want one like it for my business.`));
+}
+renderChoices();
+{let l="ar";try{l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("lang")||"ar"}catch(e){}if(l==="en")setLang("en")}
 getCountry().then(applyPrices);
 })();
 </script>
