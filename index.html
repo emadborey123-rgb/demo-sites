@@ -617,6 +617,9 @@ const PROJECTS = [
   {id:"nafea",live:true,name:"جمعية نافع للتنمية الشاملة",type:"جمعية خيرية · الخرشية",icon:"i-heart",c1:"#0B4F40",c2:"#C29A45",
    url:"https://nafea.pages.dev/",desc:"صفحة تبرعات كاملة: أسهم الخير، حالة عاجلة، سلة الخير، والتبرع بإنستاباي وفودافون كاش. ولها لوحة تحكم خاصة.",
    feats:["سلة تبرعات","حالات عاجلة","طرق دفع متعددة","لوحة تحكم"]},
+  {id:"amr",live:false,name:"المعلم عمرو",type:"معلم قرآن وتجويد · حصص أونلاين",icon:"i-clock",c1:"#0E1B2B",c2:"#B8682F",
+   url:"https://amr-quran.pages.dev/",desc:"صفحة معلم بحجز حقيقي: الطالب يختار المادة والمواعيد بتوقيت بلده، يشوف السعر بعملته، ويدفع. والمعلم عنده لوحة تحكم للمواعيد والحجوزات.",
+   feats:["حجز مواعيد بتوقيت الطالب","السعر بعملة الزائر","باقات شهرية","لوحة تحكم"]},
   {id:"dana",live:false,name:"دانة بوتيك",type:"طُرح وإكسسوارات وتجميل",icon:"i-gem",c1:"#3A1530",c2:"#E2457A",
    url:"accessories-starter/",desc:"متجر صفحة واحدة: ألوان ودرجات لكل منتج، سلة، تغليف هدية، وشحن حسب المحافظة، والطلب على واتساب.",
    feats:["اختيار اللون والدرجة","تغليف هدية","شحن حسب المحافظة","سلة مشتريات"]},
@@ -660,6 +663,7 @@ const CHOICES = [
   {id:"shop",icon:"i-bag",cc:"#E2457A",t:"عندي محل ملابس أو شنط أو إكسسوارات",s:"وعايز أبيع أونلاين",title:"متاجر شغالة لنشاط زيك",ids:["dana","ghorza"]},
   {id:"food",icon:"i-food",cc:"#FF8A1F",t:"عندي أكل بيتي أو مطعم",s:"وعايز أستقبل طلبات",title:"مواقع أكل شغالة لنشاط زيك",ids:["loqma-adv","loqma"]},
   {id:"service",icon:"i-wrench",cc:"#2E5BFF",t:"بقدّم خدمة: صيانة، فني، أو أي خدمة",s:"وعايز العملاء يطلبوني",title:"موقع خدمة شغال لنشاط زيك",ids:["awlad"]},
+  {id:"teach",icon:"i-clock",cc:"#B8682F",t:"مدرّس أو معلم قرآن أو مدرب",s:"وعايز الطلاب يحجزوا معايا",title:"موقع معلم شغال لنشاط زيك",ids:["amr"]},
   {id:"charity",icon:"i-heart",cc:"#12936F",t:"جمعية أو مبادرة خيرية",s:"وعايز أستقبل تبرعات",title:"موقع تبرعات شغال لجهة زيك",ids:["nafea"]},
   {id:"other",icon:"i-bulb",cc:"#7B5CFF",t:"نشاطي حاجة تانية",s:"وريني كل المواقع",title:"كل أعمالنا",ids:null}
 ];
@@ -805,6 +809,7 @@ EN={
 "عندي أكل بيتي أو مطعم":"I run a home kitchen or restaurant","وعايز أستقبل طلبات":"and want to take orders",
 "بقدّم خدمة: صيانة، فني، أو أي خدمة":"I offer a service: repairs, maintenance or any service","وعايز العملاء يطلبوني":"and want customers to book me",
 "جمعية أو مبادرة خيرية":"A charity or a community initiative","وعايز أستقبل تبرعات":"and want to receive donations",
+"مدرّس أو معلم قرآن أو مدرب":"A teacher, Quran tutor or trainer","وعايز الطلاب يحجزوا معايا":"and want students to book with me","موقع معلم شغال لنشاط زيك":"A live teacher website for a business like yours","المعلم عمرو":"Teacher Amr","معلم قرآن وتجويد · حصص أونلاين":"Quran & Tajweed teacher · online lessons","صفحة معلم بحجز حقيقي: الطالب يختار المادة والمواعيد بتوقيت بلده، يشوف السعر بعملته، ويدفع. والمعلم عنده لوحة تحكم للمواعيد والحجوزات.":"A teacher page with real booking: students pick the subject and time slots in their own time zone, see the price in their currency, and pay. The teacher gets a dashboard for slots and bookings.","حجز مواعيد بتوقيت الطالب":"Booking in the student's time zone","السعر بعملة الزائر":"Price in the visitor's currency","باقات شهرية":"Monthly plans",
 "نشاطي حاجة تانية":"My business is something else","وريني كل المواقع":"Show me all the websites",
 "دوس على اللي يشبه نشاطك":"Tap the one closest to your business",
 "شكل ممتاز على الموبايل":"Looks great on mobile","الطلبات توصلك على واتساب":"Orders arrive on WhatsApp","من غير أي مقدّم":"No upfront payment",
