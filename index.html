@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>صفحات | مواقع احترافية لنشاطك: جرّب أعمالنا بنفسك</title>
-<meta name="description" content="جرّب مواقعنا الحقيقية والديمو جوه موبايل تفاعلي، واعرف أنظمة الأسعار: موقع احترافي من 500 جنيه، متابعة شهرية، أو لوحة تحكم خاصة بيك.">
+<meta name="description" content="جرّب مواقعنا الحقيقية والديمو جوه موبايل تفاعلي، واعرف أنظمة الأسعار: موقع احترافي، متابعة شهرية، أو لوحة تحكم خاصة بيك.">
 <meta name="theme-color" content="#081338">
 <link rel="icon" type="image/png" href="brand/favicon.png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <meta property="og:image" content="https://emadborey123-rgb.github.io/demo-sites/brand/og.jpg">
-<meta property="og:title" content="موقعك الاحترافي يبدأ من 500 جنيه">
+<meta property="og:title" content="صفحات | موقع احترافي لنشاطك">
 <meta property="og:description" content="افتح، جرّب مواقع حقيقية شغالة بنفسك، واختار النظام اللي يناسب شغلك.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -296,6 +296,7 @@ footer{background:#050D2A;color:#7E81B3;text-align:center;font-size:14px;padding
 .fab.on{transform:scale(1)}
 .fab svg{width:32px;height:32px;color:#fff}
 
+html:not(.priced) .price,html:not(.priced) .mprice,html:not(.priced) [data-p="from"]{visibility:hidden}
 /* ---------- reveal ---------- */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -360,7 +361,7 @@ footer{background:#050D2A;color:#7E81B3;text-align:center;font-size:14px;padding
     <ul class="trust rv d4">
       <li><svg><use href="#i-check"/></svg>شكل ممتاز على الموبايل</li>
       <li><svg><use href="#i-check"/></svg>الطلبات توصلك على واتساب</li>
-      <li><svg><use href="#i-check"/></svg>يبدأ من 500 جنيه</li>
+      <li><svg><use href="#i-check"/></svg><span data-p="from"></span></li>
       <li><svg><use href="#i-check"/></svg>من غير أي مقدّم</li>
     </ul>
 
@@ -422,7 +423,7 @@ footer{background:#050D2A;color:#7E81B3;text-align:center;font-size:14px;padding
         <span class="ic" style="background:rgba(37,211,102,.18);color:var(--wa)"><svg><use href="#i-wa"/></svg></span>
         <h3>الطلب يوصلك جاهز ومنظم</h3>
         <p>العميل بيختار المنتج والكمية والعنوان، وانت بتستلم رسالة واحدة مرتبة على واتساب. خلاص.</p>
-        <div class="mini-order">• فستان كتان مقاس M × 1<br>• شنطة يد بيج × 1<br>الإجمالي: <b>1,150 ج</b> + شحن القاهرة 50 ج</div>
+        <div class="mini-order">• فستان كتان مقاس M × 1<br>• شنطة يد بيج × 1<br><span data-p="sample"></span></div>
       </div>
       <div class="bx b2 rv d1">
         <span class="ic" style="background:#ECE6FF;color:#6A4DF0"><svg><use href="#i-palette"/></svg></span>
@@ -479,7 +480,7 @@ footer{background:#050D2A;color:#7E81B3;text-align:center;font-size:14px;padding
     <div class="plans">
       <article class="plan rv">
         <div class="plan-h"><span class="num">1</span><h3>الباقة الأساسية</h3><p>موقعك جاهز ومحترم</p></div>
-        <div class="price"><b>500</b><span>جنيه</span></div>
+        <div class="price"><b data-p="basic"></b><span data-p="unit"></span></div>
         <p class="price-note">تدفعها مرة واحدة</p>
         <ul>
           <li><svg><use href="#i-check"/></svg>تصميم الموقع بالكامل بشكل احترافي</li>
@@ -488,19 +489,19 @@ footer{background:#050D2A;color:#7E81B3;text-align:center;font-size:14px;padding
           <li><svg><use href="#i-check"/></svg>تحديث واحد مجاني بعد المعاينة والموافقة</li>
         </ul>
         <div class="fit"><svg><use href="#i-bulb"/></svg><span>تناسبك لو أسعارك وأصنافك وصورك ثابتة ومش محتاج تعديلات مستمرة.</span></div>
-        <a class="btn btn-ink js-wa" data-msg="أهلاً، شفت معرض أعمالكم وعايز الباقة الأساسية (500 جنيه) لنشاطي." href="#"><svg><use href="#i-wa"/></svg>اختار الأساسية</a>
+        <a class="btn btn-ink js-wa" data-plan="basic" href="#"><svg><use href="#i-wa"/></svg>اختار الأساسية</a>
       </article>
 
       <article class="plan rv d1">
         <div class="plan-h"><span class="num">2</span><h3>باقة المتابعة الشهرية</h3><p>واحنا نحدّث لك كل حاجة</p></div>
-        <div class="price"><b>500</b><span>جنيه تصميم</span></div>
+        <div class="price"><b data-p="basic"></b><span data-p="unitDesign"></span></div>
         <p class="price-note">+ اشتراك شهري حسب عدد التحديثات</p>
         <div class="monthly">
           <div class="seg" role="group" aria-label="عدد التحديثات">
-            <button type="button" data-m="200" aria-pressed="true">مرتين في الأسبوع</button>
-            <button type="button" data-m="300" aria-pressed="false">أكتر من 4 مرات أسبوعياً</button>
+            <button type="button" data-m="a" aria-pressed="true">مرتين في الأسبوع</button>
+            <button type="button" data-m="b" aria-pressed="false">أكتر من 4 مرات أسبوعياً</button>
           </div>
-          <div class="mprice"><b id="mVal">200</b> <span>جنيه شهرياً</span><small id="mTxt">لو التحديثات بمعدل مرتين في الأسبوع</small></div>
+          <div class="mprice"><b id="mVal"></b> <span data-p="unitMonth"></span><small id="mTxt">لو التحديثات بمعدل مرتين في الأسبوع</small></div>
         </div>
         <ul>
           <li><svg><use href="#i-check"/></svg>كل مميزات الباقة الأساسية</li>
@@ -508,13 +509,13 @@ footer{background:#050D2A;color:#7E81B3;text-align:center;font-size:14px;padding
           <li><svg><use href="#i-check"/></svg>أي تعديل تطلبه.. ابعته واتساب واحنا ننفذ</li>
         </ul>
         <div class="fit"><svg><use href="#i-bulb"/></svg><span>تناسبك لو عندك أصناف وأسعار بتتغير ومش فاضي تتابع بنفسك.</span></div>
-        <a class="btn btn-ink js-wa" id="mBtn" data-msg="أهلاً، شفت معرض أعمالكم وعايز باقة المتابعة الشهرية (500 تصميم + 200 شهرياً)." href="#"><svg><use href="#i-wa"/></svg>اختار المتابعة</a>
+        <a class="btn btn-ink js-wa" id="mBtn" href="#"><svg><use href="#i-wa"/></svg>اختار المتابعة</a>
       </article>
 
       <article class="plan star rv d2">
         <div class="plan-h"><span class="num">3</span><span class="ribbon">تحكم كامل في موقعك</span><h3>باقة لوحة التحكم الخاصة</h3><p>موقعك في إيدك انت</p></div>
-        <div class="price"><s>3000</s><b>1500</b><span>جنيه</span></div>
-        <p class="price-note"><span class="save">وفّر 1500 جنيه</span></p>
+        <div class="price"><s data-p="dashOld"></s><b data-p="dash"></b><span data-p="unit"></span></div>
+        <p class="price-note"><span class="save" data-p="save"></span></p>
         <ul>
           <li><svg><use href="#i-check"/></svg>تصميم الموقع + لوحة تحكم خاصة بيك</li>
           <li><svg><use href="#i-check"/></svg>تضيف أصناف ومنتجات جديدة وتحذف</li>
@@ -522,13 +523,13 @@ footer{background:#050D2A;color:#7E81B3;text-align:center;font-size:14px;padding
           <li><svg><use href="#i-check"/></svg>من غير ما تحتاج ترجع لنا في كل تعديل</li>
         </ul>
         <div class="fit"><svg><use href="#i-bulb"/></svg><span>تناسبك لو بتغيّر كتير وعايز تتحكم في كل حاجة لوحدك.</span></div>
-        <a class="btn btn-sun js-wa" data-msg="أهلاً، شفت معرض أعمالكم وعايز باقة لوحة التحكم الخاصة (1500 جنيه)." href="#"><svg><use href="#i-wa"/></svg>اختار لوحة التحكم</a>
+        <a class="btn btn-sun js-wa" data-plan="dash" href="#"><svg><use href="#i-wa"/></svg>اختار لوحة التحكم</a>
       </article>
     </div>
 
     <div class="terms">
       <div class="rv"><svg><use href="#i-shield"/></svg><span>بتشوف موقعك على لينك معاينة قبل التسليم النهائي.</span></div>
-      <div class="rv d1"><svg><use href="#i-shield"/></svg><span><b>مفيش ولا جنيه مقدّم:</b> بتدفع بعد التسليم والمعاينة، ولما الموقع يعجبك.</span></div>
+      <div class="rv d1"><svg><use href="#i-shield"/></svg><span><b>مفيش أي مقدّم:</b> بتدفع بعد التسليم والمعاينة، ولما الموقع يعجبك.</span></div>
       <div class="rv d2"><svg><use href="#i-shield"/></svg><span>الدومين باسمك (.com) والاستضافة المدفوعة مش ضمن السعر لو حبيتها.</span></div>
     </div>
 
@@ -582,7 +583,7 @@ footer{background:#050D2A;color:#7E81B3;text-align:center;font-size:14px;padding
       <a class="btn btn-wa js-wa" data-msg="أهلاً، شفت معرض أعمالكم وعايز موقع لنشاطي." href="#"><svg><use href="#i-wa"/></svg>ابدأ مشروعك على واتساب</a>
       <a class="btn btn-ghost" href="#showroom">ارجع شوف المواقع</a>
     </div>
-    <span class="phone-num rv d3">أو اتصل: <a href="tel:+201009079976">0100 907 9976</a></span>
+    <span class="phone-num rv d3">أو اتصل: <a href="tel:+201009079976" data-p="phone">0100 907 9976</a></span>
   </div>
 </section>
 </main>
@@ -709,23 +710,61 @@ $("vPhone").onclick=()=>setMode("phone");$("vLaptop").onclick=()=>setMode("lapto
 new ResizeObserver(sizeDevice).observe(device.parentElement);
 setMode("phone");
 
+/* ---------- prices by visitor country ---------- */
+// زوار مصر يشوفوا الجنيه، وأي زائر من بره مصر يشوف الدولار بس (من غير اختيار عملة)
+const PRICES={
+  eg:{basic:"500",dash:"1500",dashOld:"3000",m:{a:"200",b:"300"},unit:"جنيه",short:v=>v+" جنيه",
+      unitDesign:"جنيه تصميم",unitMonth:"جنيه شهرياً",save:"وفّر 1500 جنيه",from:"يبدأ من 500 جنيه",
+      sample:"الإجمالي: <b>1,150 ج</b> + شحن القاهرة 50 ج",phone:"0100 907 9976"},
+  intl:{basic:"50",dash:"100",dashOld:"",m:{a:"5",b:"10"},unit:"دولار",short:v=>"$"+v,
+      unitDesign:"دولار تصميم",unitMonth:"دولار شهرياً",save:"",from:"يبدأ من 50 دولار",
+      sample:"الإجمالي: <b>$45</b> + الشحن",phone:"+20 100 907 9976"}
+};
+let P=null;
+function applyPrices(cc){
+  P=PRICES[cc==="EG"?"eg":"intl"];
+  document.querySelectorAll("[data-p]").forEach(el=>{const v=P[el.dataset.p];if(v===undefined)return;
+    if(el.dataset.p==="sample")el.innerHTML=v;else el.textContent=v;
+    if(el.dataset.p==="dashOld"||el.dataset.p==="save")el.hidden=!v;});
+  const msg={basic:"أهلاً، شفت معرض أعمالكم وعايز الباقة الأساسية ("+P.short(P.basic)+") لنشاطي.",
+    dash:"أهلاً، شفت معرض أعمالكم وعايز باقة لوحة التحكم الخاصة ("+P.short(P.dash)+")."};
+  document.querySelectorAll("[data-plan]").forEach(a=>setWa(a,msg[a.dataset.plan]));
+  paintMonthly();if(lastResult)showResult(lastResult);
+  document.documentElement.classList.add("priced");
+}
+async function getCountry(){
+  try{const c=sessionStorage.getItem("cc");if(c)return c}catch(e){}
+  const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||"");
+  const tries=[
+    ()=>fetch("https://api.country.is/").then(r=>r.json()).then(j=>j.country),
+    ()=>fetch("https://ipapi.co/country/").then(r=>r.ok?r.text():null).then(t=>t&&t.trim()),
+    ()=>fetch("https://ipwho.is/?fields=country_code").then(r=>r.json()).then(j=>j.country_code)
+  ];
+  for(const t of tries){
+    try{const c=await Promise.race([t(),new Promise((_,rj)=>setTimeout(()=>rj(0),3500))]);
+      if(c&&/^[A-Z]{2}$/.test(c)){try{sessionStorage.setItem("cc",c)}catch(e){}return c}}catch(e){}
+  }
+  return tz==="Africa/Cairo"?"EG":"XX";
+}
 /* ---------- monthly toggle ---------- */
-const mTxt={200:"لو التحديثات بمعدل مرتين في الأسبوع",300:"لو التحديثات أكتر من 4 مرات أسبوعياً"};
+const mTxt={a:"لو التحديثات بمعدل مرتين في الأسبوع",b:"لو التحديثات أكتر من 4 مرات أسبوعياً"};
+let mSel="a";
+function paintMonthly(){if(!P)return;$("mVal").textContent=P.m[mSel];$("mTxt").textContent=mTxt[mSel];
+  setWa($("mBtn"),`أهلاً، شفت معرض أعمالكم وعايز باقة المتابعة الشهرية (${P.short(P.basic)} تصميم + ${P.short(P.m[mSel])} شهرياً).`)}
 document.querySelectorAll(".monthly .seg button").forEach(b=>b.addEventListener("click",()=>{
-  const v=b.dataset.m;document.querySelectorAll(".monthly .seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  $("mVal").textContent=v;$("mTxt").textContent=mTxt[v];
-  setWa($("mBtn"),`أهلاً، شفت معرض أعمالكم وعايز باقة المتابعة الشهرية (500 تصميم + ${v} شهرياً).`);
+  mSel=b.dataset.m;document.querySelectorAll(".monthly .seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));paintMonthly();
 }));
 
 /* ---------- quiz ---------- */
 const ans={};
-const R={
-  basic:["الباقة الأساسية · 500 جنيه","شغلك ثابت، فموقع احترافي بتحديث مجاني واحد هيكفيك تماماً.","أهلاً، جاوبت الاختبار في معرض أعمالكم وطلعت لي الباقة الأساسية (500 جنيه)."],
-  m200:["المتابعة الشهرية · 500 + 200 شهرياً","احنا نحدّث لك الأسعار والأصناف مرتين في الأسبوع وانت مرتاح.","أهلاً، جاوبت الاختبار في معرض أعمالكم وطلعت لي باقة المتابعة الشهرية (500 + 200 شهرياً)."],
-  m300:["المتابعة الشهرية · 500 + 300 شهرياً","تحديثاتك كتير، واحنا نتابعها أول بأول.","أهلاً، جاوبت الاختبار في معرض أعمالكم وطلعت لي باقة المتابعة الشهرية (500 + 300 شهرياً)."],
-  dash:["لوحة التحكم الخاصة · 1500 جنيه","هتعدّل كل حاجة بنفسك في أي وقت، وتوفّر الاشتراك الشهري.","أهلاً، جاوبت الاختبار في معرض أعمالكم وطلعت لي باقة لوحة التحكم الخاصة (1500 جنيه)."]
-};
-function showResult(k){const r=R[k];$("rTitle").textContent=r[0];$("rText").textContent=r[1];setWa($("rBtn"),r[2]);const box=$("result");box.hidden=true;void box.offsetWidth;box.hidden=false}
+const R=()=>({
+  basic:["الباقة الأساسية · "+P.short(P.basic),"شغلك ثابت، فموقع احترافي بتحديث مجاني واحد هيكفيك تماماً.","أهلاً، جاوبت الاختبار في معرض أعمالكم وطلعت لي الباقة الأساسية ("+P.short(P.basic)+")."],
+  m200:["المتابعة الشهرية · "+P.short(P.basic)+" + "+P.short(P.m.a)+" شهرياً","احنا نحدّث لك الأسعار والأصناف مرتين في الأسبوع وانت مرتاح.","أهلاً، جاوبت الاختبار في معرض أعمالكم وطلعت لي باقة المتابعة الشهرية ("+P.short(P.basic)+" + "+P.short(P.m.a)+" شهرياً)."],
+  m300:["المتابعة الشهرية · "+P.short(P.basic)+" + "+P.short(P.m.b)+" شهرياً","تحديثاتك كتير، واحنا نتابعها أول بأول.","أهلاً، جاوبت الاختبار في معرض أعمالكم وطلعت لي باقة المتابعة الشهرية ("+P.short(P.basic)+" + "+P.short(P.m.b)+" شهرياً)."],
+  dash:["لوحة التحكم الخاصة · "+P.short(P.dash),"هتعدّل كل حاجة بنفسك في أي وقت، وتوفّر الاشتراك الشهري.","أهلاً، جاوبت الاختبار في معرض أعمالكم وطلعت لي باقة لوحة التحكم الخاصة ("+P.short(P.dash)+")."]
+});
+let lastResult=null;
+function showResult(k){lastResult=k;if(!P)return;const r=R()[k];$("rTitle").textContent=r[0];$("rText").textContent=r[1];setWa($("rBtn"),r[2]);const box=$("result");box.hidden=true;void box.offsetWidth;box.hidden=false}
 document.querySelectorAll(".opts").forEach(g=>g.addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
@@ -736,6 +775,7 @@ document.querySelectorAll(".opts").forEach(g=>g.addEventListener("click",e=>{
   }else decide();
 }));
 function decide(){if(ans[2]==="me")showResult("dash");else showResult(ans[1]==="often"?"m300":"m200")}
+getCountry().then(applyPrices);
 })();
 </script>
 </body>
