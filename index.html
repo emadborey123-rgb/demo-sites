@@ -612,9 +612,9 @@ html:not(.priced) .price,html:not(.priced) .mprice,html:not(.priced) [data-p="fr
 const WA = "201009079976";
 // live:true = موقع عميل حقيقي منشور ، live:false = نموذج تجريبي
 const PROJECTS = [
-  {id:"awlad",live:true,name:"مركز صيانة أولاد رمضان",type:"صيانة أجهزة منزلية · المنصورة",icon:"i-wrench",c1:"#0F3B3A",c2:"#E2873B",
-   url:"https://awlad-ramadan.pages.dev/",desc:"العميل يحدد الجهاز والعطل والعنوان، وطلب الصيانة يوصل جاهز على واتساب، مع اتصال مباشر بكل مهندس.",
-   feats:["طلب صيانة خطوة بخطوة","اتصال بالمهندسين","مناطق المنصورة","يظهر في جوجل"]},
+  {id:"drfresh",live:true,name:"دكتور فريش",type:"منتج منظف حلة الغسالة · المنصورة",icon:"i-cart",c1:"#071A4A",c2:"#7CCB45",
+   url:"https://drfresh.pages.dev/",desc:"صفحة منتج بتبيع: صور حقيقية قبل وبعد، اختيار الريحة، أسعار كراتين للتجار، والطلب يوصل جاهز على واتساب.",
+   feats:["اختيار الريحة","أسعار جملة للكراتين","أسئلة شائعة","طلب على واتساب"]},
   {id:"nafea",live:true,name:"جمعية نافع للتنمية الشاملة",type:"جمعية خيرية · الخرشية",icon:"i-heart",c1:"#0B4F40",c2:"#C29A45",
    url:"https://nafea.pages.dev/",desc:"صفحة تبرعات كاملة: أسهم الخير، حالة عاجلة، سلة الخير، والتبرع بإنستاباي وفودافون كاش. ولها لوحة تحكم خاصة.",
    feats:["سلة تبرعات","حالات عاجلة","طرق دفع متعددة","لوحة تحكم"]},
@@ -662,9 +662,9 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 /* ---------- choose your business -> live previews ---------- */
 // كل اختيار بيعرض المواقع اللي ids بتاعتها هنا (من PROJECTS فوق)
 const CHOICES = [
-  {id:"shop",icon:"i-bag",cc:"#E2457A",t:"عندي محل ملابس أو شنط أو إكسسوارات",s:"وعايز أبيع أونلاين",title:"متاجر شغالة لنشاط زيك",ids:["dana","ghorza"]},
+  {id:"shop",icon:"i-bag",cc:"#E2457A",t:"عندي محل ملابس أو شنط أو إكسسوارات",s:"وعايز أبيع أونلاين",title:"متاجر شغالة لنشاط زيك",ids:["drfresh","dana","ghorza"]},
   {id:"food",icon:"i-food",cc:"#FF8A1F",t:"عندي أكل بيتي أو مطعم",s:"وعايز أستقبل طلبات",title:"مواقع أكل شغالة لنشاط زيك",ids:["loqma-adv","loqma"]},
-  {id:"service",icon:"i-wrench",cc:"#2E5BFF",t:"بقدّم خدمة: صيانة، فني، أو أي خدمة",s:"وعايز العملاء يطلبوني",title:"موقع خدمة شغال لنشاط زيك",ids:["awlad"]},
+  {id:"service",icon:"i-wrench",cc:"#2E5BFF",t:"بقدّم خدمة: صيانة، فني، أو أي خدمة",s:"وعايز العملاء يطلبوني",title:"كل أعمالنا",ids:null},
   {id:"teach",icon:"i-clock",cc:"#B8682F",t:"مدرّس أو معلم قرآن أو مدرب",s:"وعايز الطلاب يحجزوا معايا",title:"موقع معلم شغال لنشاط زيك",ids:["amr"]},
   {id:"charity",icon:"i-heart",cc:"#12936F",t:"جمعية أو مبادرة خيرية",s:"وعايز أستقبل تبرعات",title:"موقع تبرعات شغال لجهة زيك",ids:["nafea"]},
   {id:"other",icon:"i-bulb",cc:"#7B5CFF",t:"نشاطي حاجة تانية",s:"وريني كل المواقع",title:"كل أعمالنا",ids:null}
@@ -820,7 +820,7 @@ EN={
 "متاجر شغالة لنشاط زيك":"Live stores for a business like yours","مواقع أكل شغالة لنشاط زيك":"Live food websites for a business like yours",
 "موقع خدمة شغال لنشاط زيك":"A live service website for a business like yours","موقع تبرعات شغال لجهة زيك":"A live donations website for an organization like yours","كل أعمالنا":"All our work",
 "اختار نشاط تاني":"Pick another business","عميل حقيقي":"Real client","نموذج":"Demo","موقع عميل حقيقي منشور":"Live client website","نموذج تجريبي":"Demo website",
-"مركز صيانة أولاد رمضان":"Awlad Ramadan Repair Center","صيانة أجهزة منزلية · المنصورة":"Home appliance repair · Mansoura",
+"دكتور فريش":"Dr. Fresh","منتج منظف حلة الغسالة · المنصورة":"Washer drum cleaner product · Mansoura","صفحة منتج بتبيع: صور حقيقية قبل وبعد، اختيار الريحة، أسعار كراتين للتجار، والطلب يوصل جاهز على واتساب.":"A product page that sells: real before/after photos, scent choice, carton prices for retailers, and orders arrive ready on WhatsApp.","اختيار الريحة":"Scent choice","أسعار جملة للكراتين":"Wholesale carton prices","أسئلة شائعة":"FAQ","مركز صيانة أولاد رمضان":"Awlad Ramadan Repair Center","صيانة أجهزة منزلية · المنصورة":"Home appliance repair · Mansoura",
 "العميل يحدد الجهاز والعطل والعنوان، وطلب الصيانة يوصل جاهز على واتساب، مع اتصال مباشر بكل مهندس.":"Customers pick the appliance, the fault and their address, and the repair request lands on WhatsApp ready to go, with a direct call button for each engineer.",
 "طلب صيانة خطوة بخطوة":"Step-by-step repair request","اتصال بالمهندسين":"Call the engineers","مناطق المنصورة":"Mansoura service areas","يظهر في جوجل":"Shows up on Google",
 "جمعية نافع للتنمية الشاملة":"Nafea Development Association","جمعية خيرية · الخرشية":"Charity · El Khorsheya",
