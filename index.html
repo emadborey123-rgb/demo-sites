@@ -176,12 +176,18 @@ section{position:relative}
 @media (max-width:980px){
   .room-grid{grid-template-columns:1fr;gap:22px}
   .side{display:contents}
-  .plist{order:1}.device-col{order:2}.pinfo{order:3;text-align:center}.feat-chips,.pinfo .actions{justify-content:center}
-  .plist{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 18px 12px;margin:0 -18px;scrollbar-width:none}
-  .plist::-webkit-scrollbar{display:none}
-  .pcard{flex:0 0 min(78vw,300px);scroll-snap-align:center}
+  .device-col{order:1}.pinfo{order:2;text-align:center;margin-top:0}.plist{order:3}.feat-chips,.pinfo .actions{justify-content:center}
+  .plist{gap:8px}
+  .plist::before{content:attr(data-label);font:700 15px var(--hf);color:#C9CBF0;margin-bottom:2px}
+  .pcard{padding:10px 12px;border-radius:14px}
   .pcard:hover{transform:none}
   .device-col{position:static}
+}
+@media (max-width:480px){
+  .device-col{margin-inline:-12px}
+  .device .frame{border-radius:36px}
+  .device .scr{inset:6px;border-radius:30px}
+  .device .notch{top:13px;width:80px;height:22px}
 }
 
 /* ---------- why ---------- */
@@ -385,7 +391,7 @@ html:not(.priced) .price,html:not(.priced) .mprice,html:not(.priced) [data-p="fr
       </div>
       <div class="room-grid">
         <div class="side">
-          <div class="plist" id="plist" role="list"></div>
+          <div class="plist" id="plist" role="list" data-label="مواقع تانية تقدر تتفرج عليها"></div>
           <div class="pinfo" aria-live="polite">
             <h3 id="pName"></h3>
             <p id="pDesc"></p>
@@ -613,7 +619,7 @@ const WA = "201009079976";
 // live:true = موقع عميل حقيقي منشور ، live:false = نموذج تجريبي
 const PROJECTS = [
   {id:"drfresh",live:true,name:"دكتور فريش",type:"منتج منظف حلة الغسالة · المنصورة",icon:"i-cart",c1:"#071A4A",c2:"#7CCB45",
-   url:"https://drfresh.pages.dev/",desc:"صفحة منتج بتبيع: صور حقيقية قبل وبعد، اختيار الريحة، أسعار كراتين للتجار، والطلب يوصل جاهز على واتساب.",
+   url:"https://drfresh.online/",desc:"صفحة منتج بتبيع: صور حقيقية قبل وبعد، اختيار الريحة، أسعار كراتين للتجار، والطلب يوصل جاهز على واتساب.",
    feats:["اختيار الريحة","أسعار جملة للكراتين","أسئلة شائعة","طلب على واتساب"]},
   {id:"nafea",live:true,name:"جمعية نافع للتنمية الشاملة",type:"جمعية خيرية · الخرشية",icon:"i-heart",c1:"#0B4F40",c2:"#C29A45",
    url:"https://nafea.pages.dev/",desc:"صفحة تبرعات كاملة: أسهم الخير، حالة عاجلة، سلة الخير، والتبرع بإنستاباي وفودافون كاش. ولها لوحة تحكم خاصة.",
@@ -687,6 +693,7 @@ function pick(id){
 $("pOpen").addEventListener("click",()=>{const p=list[cur];if(p)T("open","",p.id)});
 $("changePick").onclick=()=>{const y=choicesEl.getBoundingClientRect().top+scrollY-120;scrollTo({top:y,behavior:reduce?"auto":"smooth"})};
 function renderList(){
+  plist.dataset.label=tr("مواقع تانية تقدر تتفرج عليها");
   plist.innerHTML=list.map((p,i)=>`<button type="button" role="listitem" class="pcard" data-i="${i}" style="--c1:${p.c1};--c2:${p.c2}" aria-current="${i===cur}">
     <span class="sw"><svg><use href="#${p.icon}"/></svg></span>
     <span><b>${esc(tr(p.name))}<span class="tag ${p.live?"live":"demo"}">${tr(p.live?"عميل حقيقي":"نموذج")}</span></b><small>${esc(tr(p.type))}</small></span></button>`).join("");
@@ -706,27 +713,36 @@ function select(i,user){
   $("pOpen").href=p.url;
   if(!seenDemo.has(p.id)){seenDemo.add(p.id);T("demo","",p.id)}
 
-  if(user&&innerWidth<=980){const card=plist.querySelector('[aria-current="true"]');card&&card.scrollIntoView({behavior:reduce?"auto":"smooth",inline:"center",block:"nearest"})}
+  if(user&&innerWidth<=980&&device.getBoundingClientRect().top<0){const y=device.parentElement.getBoundingClientRect().top+scrollY-80;scrollTo({top:y,behavior:reduce?"auto":"smooth"})}
 }
 frame.addEventListener("load",()=>{if(!frame.getAttribute("src"))return;clearTimeout(loadTimer);setTimeout(()=>loader.classList.add("hide"),250);
   if(firstLoad){firstLoad=false;hint.classList.remove("hide");setTimeout(()=>hint.classList.add("hide"),4500)}});
 $("scr").addEventListener("pointerdown",()=>hint.classList.add("hide"));
 
 /* device sizing */
+// الموبايل: الموقع بيتعرض بمقاسه الحقيقي من غير تصغير (التصغير بـ transform كان بيلخبط الشريط الثابت والسكرول جوه الإطار)
+// الكمبيوتر: 1280 بكسل متصغرة بـ zoom في كروم/إيدج (بيتعامل صح مع الصفحة جوه)، وtransform في باقي المتصفحات
+const zoomOK=(()=>{const b=navigator.userAgentData&&navigator.userAgentData.brands||[];return b.some(x=>/Chromium/.test(x.brand)&&+x.version>=128)})();
 function sizeDevice(){
   if(room.hidden)return;
-  const col=device.parentElement.clientWidth;
-  let W,H,vw,vh,pad;
+  const col=device.parentElement.clientWidth,small=innerWidth<=980;
+  let W,H,vw,vh;
+  frame.style.transform="none";frame.style.zoom="";
   if(mode==="phone"){
-    W=Math.round(Math.min(340,col-10,Math.max(250,(innerHeight-260)/2.05)));H=Math.round(W*2.05);vw=390;pad=12;
-    vh=Math.round((H-pad*2-32)*vw/(W-pad*2));frame.style.top="32px";
+    const pad=innerWidth<=480?6:12;
+    vw=Math.round(Math.min(375,col-pad*2-4));
+    const maxH=small?innerHeight*.74:innerHeight-200;
+    const sh=Math.round(Math.max(440,Math.min(vw*2.05,maxH)));
+    W=vw+pad*2;H=sh+pad*2;vh=sh-32;frame.style.top="32px";
   }else{
-    W=Math.min(760,col-30);H=Math.round(W*.64);vw=1280;pad=14;
-    vh=Math.round((H-pad*2)*vw/(W-pad*2));frame.style.top="0";
+    W=Math.min(760,col-30);H=Math.round(W*.64);vw=1280;
+    const k=(W-28)/vw;vh=Math.round((H-28)/k);frame.style.top="0";
+    if(zoomOK)frame.style.zoom=k;else frame.style.transform=`scale(${k})`;
   }
   device.style.width=W+"px";device.style.height=H+"px";
-  frame.style.width=vw+"px";frame.style.height=vh+"px";frame.style.transform=`scale(${(W-pad*2)/vw})`;
+  frame.style.width=vw+"px";frame.style.height=vh+"px";
 }
+addEventListener("resize",sizeDevice);
 function setMode(m){mode=m;device.classList.toggle("laptop",m==="laptop");$("vPhone").setAttribute("aria-pressed",m==="phone");$("vLaptop").setAttribute("aria-pressed",m==="laptop");sizeDevice()}
 $("vPhone").onclick=()=>setMode("phone");$("vLaptop").onclick=()=>setMode("laptop");
 new ResizeObserver(sizeDevice).observe(device.parentElement);
@@ -837,7 +853,7 @@ EN={
 "منيو بالصور":"Photo menu","آراء العملاء":"Customer reviews","سلة طلبات":"Order cart","رسوم توصيل":"Delivery fees",
 "صفحة طلب بسيطة وسريعة: الأصناف والكميات وملخص الحساب مع التوصيل حسب المنطقة.":"A simple, fast order page: items, quantities and a running total with delivery by area.",
 "كميات + و −":"Quantities + and −","توصيل حسب المنطقة":"Delivery by area","ملخص الحساب":"Order summary","طلب على واتساب":"Order on WhatsApp",
-"عايز زيه لنشاطي":"I want one like this","شوف الأسعار":"See pricing","افتحه كامل":"Open full site","موبايل":"Mobile","كمبيوتر":"Desktop",
+"عايز زيه لنشاطي":"I want one like this","شوف الأسعار":"See pricing","افتحه كامل":"Open full site","مواقع تانية تقدر تتفرج عليها":"More sites you can try","موبايل":"Mobile","كمبيوتر":"Desktop",
 "بيفتح دلوقتي...":"Opening now...","جرّب: اسحب وانزل جوه الشاشة":"Try it: scroll inside the screen",
 "ليه موقع؟":"Why a website?","صفحة الفيسبوك بتعرض.. الموقع بيبيع":"A Facebook page shows.. a website sells",
 "الموقع بيشتغل بدالك وانت مشغول: يعرض، يقنع، ويجمع الطلب كامل قبل ما يوصلك.":"Your website works while you're busy: it shows, convinces, and collects the full order before it reaches you.",
