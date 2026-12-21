@@ -98,7 +98,8 @@ section.blk{padding:4.5rem 0}
 
 /* category tabs */
 .tabs-bar{position:sticky;top:68px;z-index:30;background:rgba(252,247,242,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:.7rem 0;margin-bottom:1.4rem}
-.tabs{display:flex;gap:.6rem;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:.6rem;padding-bottom:2px}
+@media (max-width:640px){.tabs{gap:.45rem}.tabs .tab{padding:.45rem .85rem;font-size:.9rem}}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1.15rem;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:700;color:var(--plum2);transition:.2s}
 .tab .c{font-size:.75rem;background:var(--blush);color:var(--rose2);border-radius:999px;padding:0 .5rem}
