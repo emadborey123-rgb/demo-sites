@@ -183,6 +183,15 @@ section{position:relative}
   .pcard:hover{transform:none}
   .device-col{position:static}
 }
+/* زائر من التليفون: من غير إطار معاينة؛ يختار الموقع ويفتحه كامل */
+@media (max-width:760px){
+  .device-col{display:none}
+  .plist{order:1}.pinfo{order:2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px 16px;scroll-margin-top:84px}
+  .plist::before{display:none}
+  .pinfo .actions{flex-direction:column;align-items:stretch}
+  .pinfo .actions .btn{justify-content:center}
+  #pOpen{order:-1;background:#fff;color:var(--ink);border-color:#fff}
+}
 @media (max-width:480px){
   .device-col{margin-inline:-12px}
   .device .frame{border-radius:36px}
@@ -707,13 +716,14 @@ function select(i,user){
   device.style.setProperty("--glow",p.c2+"AA");
   loader.style.setProperty("--c1",p.c1);loader.style.setProperty("--c2",p.c2);
   $("loaderName").textContent=tr(p.name);
-  if(frame.getAttribute("src")!==p.url){loader.classList.remove("hide");frame.src=p.url;
+  if(!PHONE.matches&&frame.getAttribute("src")!==p.url){loader.classList.remove("hide");frame.src=p.url;
     clearTimeout(loadTimer);loadTimer=setTimeout(()=>loader.classList.add("hide"),9000)}
   paintInfo(p);
   $("pOpen").href=p.url;
   if(!seenDemo.has(p.id)){seenDemo.add(p.id);T("demo","",p.id)}
 
-  if(user&&innerWidth<=980&&device.getBoundingClientRect().top<0){const y=device.parentElement.getBoundingClientRect().top+scrollY-80;scrollTo({top:y,behavior:reduce?"auto":"smooth"})}
+  if(user&&PHONE.matches){const pi=document.querySelector(".pinfo");pi.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}
+  else if(user&&innerWidth<=980&&device.getBoundingClientRect().top<0){const y=device.parentElement.getBoundingClientRect().top+scrollY-80;scrollTo({top:y,behavior:reduce?"auto":"smooth"})}
 }
 frame.addEventListener("load",()=>{if(!frame.getAttribute("src"))return;clearTimeout(loadTimer);setTimeout(()=>loader.classList.add("hide"),250);
   if(firstLoad){firstLoad=false;hint.classList.remove("hide");setTimeout(()=>hint.classList.add("hide"),4500)}});
@@ -722,6 +732,7 @@ $("scr").addEventListener("pointerdown",()=>hint.classList.add("hide"));
 /* device sizing */
 // الموبايل: الموقع بيتعرض بمقاسه الحقيقي من غير تصغير (التصغير بـ transform كان بيلخبط الشريط الثابت والسكرول جوه الإطار)
 // الكمبيوتر: 1280 بكسل متصغرة بـ zoom في كروم/إيدج (بيتعامل صح مع الصفحة جوه)، وtransform في باقي المتصفحات
+const PHONE=matchMedia("(max-width:760px)");
 const zoomOK=(()=>{const b=navigator.userAgentData&&navigator.userAgentData.brands||[];return b.some(x=>/Chromium/.test(x.brand)&&+x.version>=128)})();
 function sizeDevice(){
   if(room.hidden)return;
@@ -743,6 +754,7 @@ function sizeDevice(){
   frame.style.width=vw+"px";frame.style.height=vh+"px";
 }
 addEventListener("resize",sizeDevice);
+PHONE.addEventListener("change",()=>{const p=list[cur];if(!PHONE.matches&&p&&frame.getAttribute("src")!==p.url){loader.classList.remove("hide");frame.src=p.url}sizeDevice()});
 function setMode(m){mode=m;device.classList.toggle("laptop",m==="laptop");$("vPhone").setAttribute("aria-pressed",m==="phone");$("vLaptop").setAttribute("aria-pressed",m==="laptop");sizeDevice()}
 $("vPhone").onclick=()=>setMode("phone");$("vLaptop").onclick=()=>setMode("laptop");
 new ResizeObserver(sizeDevice).observe(device.parentElement);
