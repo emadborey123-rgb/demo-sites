@@ -627,6 +627,9 @@ html:not(.priced) .price,html:not(.priced) .mprice,html:not(.priced) [data-p="fr
 const WA = "201009079976";
 // live:true = موقع عميل حقيقي منشور ، live:false = نموذج تجريبي
 const PROJECTS = [
+  {id:"elamlaq",live:true,name:"العملاق ستور",type:"صيانة موبايلات وإكسسوارات",icon:"i-wrench",c1:"#128A3A",c2:"#FFD21F",
+   url:"https://elamlaq-store.pages.dev/",desc:"العميل يختار ماركة وموديل موبايله والعطل، وطلب الصيانة يوصل جاهز على واتساب. وفيه متجر إكسسوارات بسلة، ومنتجات الماركة الخاصة بالمحل، ولوحة تحكم للأسعار والصور.",
+   feats:["طلب صيانة خطوة بخطوة","متجر إكسسوارات","سلة مشتريات","لوحة تحكم"]},
   {id:"drfresh",live:true,name:"دكتور فريش",type:"منتج منظف حلة الغسالة · المنصورة",icon:"i-cart",c1:"#071A4A",c2:"#7CCB45",
    url:"https://drfresh.online/",desc:"صفحة منتج بتبيع: صور حقيقية قبل وبعد، اختيار الريحة، أسعار كراتين للتجار، والطلب يوصل جاهز على واتساب.",
    feats:["اختيار الريحة","أسعار جملة للكراتين","أسئلة شائعة","طلب على واتساب"]},
@@ -677,9 +680,9 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 /* ---------- choose your business -> live previews ---------- */
 // كل اختيار بيعرض المواقع اللي ids بتاعتها هنا (من PROJECTS فوق)
 const CHOICES = [
-  {id:"shop",icon:"i-bag",cc:"#E2457A",t:"عندي محل ملابس أو شنط أو إكسسوارات",s:"وعايز أبيع أونلاين",title:"متاجر شغالة لنشاط زيك",ids:["drfresh","dana","ghorza"]},
+  {id:"shop",icon:"i-bag",cc:"#E2457A",t:"عندي محل ملابس أو شنط أو إكسسوارات",s:"وعايز أبيع أونلاين",title:"متاجر شغالة لنشاط زيك",ids:["elamlaq","drfresh","dana","ghorza"]},
   {id:"food",icon:"i-food",cc:"#FF8A1F",t:"عندي أكل بيتي أو مطعم",s:"وعايز أستقبل طلبات",title:"مواقع أكل شغالة لنشاط زيك",ids:["loqma-adv","loqma"]},
-  {id:"service",icon:"i-wrench",cc:"#2E5BFF",t:"بقدّم خدمة: صيانة، فني، أو أي خدمة",s:"وعايز العملاء يطلبوني",title:"كل أعمالنا",ids:null},
+  {id:"service",icon:"i-wrench",cc:"#2E5BFF",t:"بقدّم خدمة: صيانة، فني، أو أي خدمة",s:"وعايز العملاء يطلبوني",title:"موقع خدمة شغال لنشاط زيك",ids:["elamlaq"]},
   {id:"teach",icon:"i-clock",cc:"#B8682F",t:"مدرّس أو معلم قرآن أو مدرب",s:"وعايز الطلاب يحجزوا معايا",title:"موقع معلم شغال لنشاط زيك",ids:["amr"]},
   {id:"charity",icon:"i-heart",cc:"#12936F",t:"جمعية أو مبادرة خيرية",s:"وعايز أستقبل تبرعات",title:"موقع تبرعات شغال لجهة زيك",ids:["nafea"]},
   {id:"other",icon:"i-bulb",cc:"#7B5CFF",t:"نشاطي حاجة تانية",s:"وريني كل المواقع",title:"كل أعمالنا",ids:null}
@@ -848,7 +851,9 @@ EN={
 "متاجر شغالة لنشاط زيك":"Live stores for a business like yours","مواقع أكل شغالة لنشاط زيك":"Live food websites for a business like yours",
 "موقع خدمة شغال لنشاط زيك":"A live service website for a business like yours","موقع تبرعات شغال لجهة زيك":"A live donations website for an organization like yours","كل أعمالنا":"All our work",
 "اختار نشاط تاني":"Pick another business","عميل حقيقي":"Real client","نموذج":"Demo","موقع عميل حقيقي منشور":"Live client website","نموذج تجريبي":"Demo website",
-"دكتور فريش":"Dr. Fresh","منتج منظف حلة الغسالة · المنصورة":"Washer drum cleaner product · Mansoura","صفحة منتج بتبيع: صور حقيقية قبل وبعد، اختيار الريحة، أسعار كراتين للتجار، والطلب يوصل جاهز على واتساب.":"A product page that sells: real before/after photos, scent choice, carton prices for retailers, and orders arrive ready on WhatsApp.","اختيار الريحة":"Scent choice","أسعار جملة للكراتين":"Wholesale carton prices","أسئلة شائعة":"FAQ","مركز صيانة أولاد رمضان":"Awlad Ramadan Repair Center","صيانة أجهزة منزلية · المنصورة":"Home appliance repair · Mansoura",
+"دكتور فريش":"Dr. Fresh","منتج منظف حلة الغسالة · المنصورة":"Washer drum cleaner product · Mansoura","صفحة منتج بتبيع: صور حقيقية قبل وبعد، اختيار الريحة، أسعار كراتين للتجار، والطلب يوصل جاهز على واتساب.":"A product page that sells: real before/after photos, scent choice, carton prices for retailers, and orders arrive ready on WhatsApp.","اختيار الريحة":"Scent choice","أسعار جملة للكراتين":"Wholesale carton prices","أسئلة شائعة":"FAQ","مركز صيانة أولاد رمضان":"Awlad Ramadan Repair Center",
+"العملاق ستور":"El Amlaq Store","صيانة موبايلات وإكسسوارات":"Phone repair and accessories","متجر إكسسوارات":"Accessories shop",
+"العميل يختار ماركة وموديل موبايله والعطل، وطلب الصيانة يوصل جاهز على واتساب. وفيه متجر إكسسوارات بسلة، ومنتجات الماركة الخاصة بالمحل، ولوحة تحكم للأسعار والصور.":"Customers pick their phone brand, model and fault, and the repair request lands on WhatsApp ready to go. It also has an accessories shop with a cart, the store's own product line, and a dashboard for prices and photos.","صيانة أجهزة منزلية · المنصورة":"Home appliance repair · Mansoura",
 "العميل يحدد الجهاز والعطل والعنوان، وطلب الصيانة يوصل جاهز على واتساب، مع اتصال مباشر بكل مهندس.":"Customers pick the appliance, the fault and their address, and the repair request lands on WhatsApp ready to go, with a direct call button for each engineer.",
 "طلب صيانة خطوة بخطوة":"Step-by-step repair request","اتصال بالمهندسين":"Call the engineers","مناطق المنصورة":"Mansoura service areas","يظهر في جوجل":"Shows up on Google",
 "جمعية نافع للتنمية الشاملة":"Nafea Development Association","جمعية خيرية · الخرشية":"Charity · El Khorsheya",
