@@ -625,9 +625,9 @@ html:not(.priced) .price,html:not(.priced) .mprice,html:not(.priced) [data-p="fr
 "use strict";
 /* ====== الإعدادات: عدّل هنا ====== */
 const WA = "201009079976";
-// live:true = موقع عميل حقيقي منشور ، live:false = نموذج تجريبي
+// live:true = موقع عميل حقيقي منشور ، live:false = نموذج تجريبي ، hide:true = مخفي مؤقتاً (امسحها عشان يرجع)
 const PROJECTS = [
-  {id:"elamlaq",live:true,name:"العملاق ستور",type:"صيانة موبايلات وإكسسوارات",icon:"i-wrench",c1:"#128A3A",c2:"#FFD21F",
+  {id:"elamlaq",hide:true,live:true,name:"العملاق ستور",type:"صيانة موبايلات وإكسسوارات",icon:"i-wrench",c1:"#128A3A",c2:"#FFD21F",
    url:"https://elamlaq-store.pages.dev/",desc:"العميل يختار ماركة وموديل موبايله والعطل، وطلب الصيانة يوصل جاهز على واتساب. وفيه متجر إكسسوارات بسلة، ومنتجات الماركة الخاصة بالمحل، ولوحة تحكم للأسعار والصور.",
    feats:["طلب صيانة خطوة بخطوة","متجر إكسسوارات","سلة مشتريات","لوحة تحكم"]},
   {id:"drfresh",live:true,name:"دكتور فريش",type:"منتج منظف حلة الغسالة · المنصورة",icon:"i-cart",c1:"#071A4A",c2:"#7CCB45",
@@ -660,7 +660,7 @@ const PROJECTS = [
 const $=id=>document.getElementById(id);
 let lang="ar",EN={};
 const tr=s=>lang==="en"?(EN[s]??s):s;
-const L=(ar,en)=>lang==="en"?en:ar;
+const L=(ar,en)=>lang==="en"?en:ar,SHOWN=PROJECTS.filter(p=>!p.hide);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const wa=msg=>"https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
 const T=(...a)=>{try{window.sfT&&window.sfT(...a)}catch(e){}},seenDemo=new Set();
@@ -685,7 +685,7 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 const CHOICES = [
   {id:"shop",icon:"i-bag",cc:"#E2457A",t:"عندي محل ملابس أو شنط أو إكسسوارات",s:"وعايز أبيع أونلاين",title:"متاجر شغالة لنشاط زيك",ids:["elamlaq","drfresh","naqla","dana","ghorza"]},
   {id:"food",icon:"i-food",cc:"#FF8A1F",t:"عندي أكل بيتي أو مطعم",s:"وعايز أستقبل طلبات",title:"مواقع أكل شغالة لنشاط زيك",ids:["loqma-adv","loqma"]},
-  {id:"service",icon:"i-wrench",cc:"#2E5BFF",t:"بقدّم خدمة: صيانة، فني، أو أي خدمة",s:"وعايز العملاء يطلبوني",title:"موقع خدمة شغال لنشاط زيك",ids:["elamlaq"]},
+  {id:"service",icon:"i-wrench",cc:"#2E5BFF",t:"بقدّم خدمة: صيانة، فني، أو أي خدمة",s:"وعايز العملاء يطلبوني",title:"موقع خدمة شغال لنشاط زيك",ids:["elamlaq","amr"]},
   {id:"teach",icon:"i-clock",cc:"#B8682F",t:"مدرّس أو معلم قرآن أو مدرب",s:"وعايز الطلاب يحجزوا معايا",title:"موقع معلم شغال لنشاط زيك",ids:["amr"]},
   {id:"charity",icon:"i-heart",cc:"#12936F",t:"جمعية أو مبادرة خيرية",s:"وعايز أستقبل تبرعات",title:"موقع تبرعات شغال لجهة زيك",ids:["nafea"]},
   {id:"other",icon:"i-bulb",cc:"#7B5CFF",t:"نشاطي حاجة تانية",s:"وريني كل المواقع",title:"كل أعمالنا",ids:null}
@@ -699,7 +699,7 @@ choicesEl.addEventListener("click",e=>{const b=e.target.closest(".choice");if(b)
 function pick(id){
   choice=CHOICES.find(c=>c.id===id);T("choice","",id);
   choicesEl.querySelectorAll(".choice").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===id));
-  list=choice.ids?choice.ids.map(i=>PROJECTS.find(p=>p.id===i)).filter(Boolean):PROJECTS.slice();
+  list=choice.ids?choice.ids.map(i=>SHOWN.find(p=>p.id===i)).filter(Boolean):SHOWN.slice();
   paintRoom();
   $("pickHint").hidden=true;
   room.hidden=false;sizeDevice();select(0);

@@ -45,7 +45,7 @@ nav{display:flex;gap:4px;order:0;flex:1}nav a{flex:none;color:inherit;text-decor
 .ld{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ld button{background:#fff;padding-inline:14px}.ld button:hover{background:var(--blu);color:#fff}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.hero .nt{margin-bottom:16px}.hero .t{font-weight:700;margin-top:22px;font-size:16px}
 .rd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 6px}.rd div{border-top:3px solid var(--nk);padding-top:6px}.rd dt{font-size:14px}.rd dd{margin:0;font-size:clamp(20px,2.4vw,30px);line-height:1.2}
-.truck{margin-bottom:-2px}.slot{animation:drop .35s ease-out}@keyframes drop{from{transform:translateY(-40px);opacity:0}}
+.truck{margin-bottom:-2px}.wh{transform-box:fill-box;transform-origin:center}.fly{position:fixed;z-index:20;pointer-events:none;margin:0}
 @media(max-width:820px){.hg{grid-template-columns:minmax(0,1fr);gap:12px}.hg>div:first-child{display:contents}.hg>div:first-child>*{margin-block:0}.hg>div:last-child{order:1}.hero .t,.ld,.cta,.hg .nt{order:2}.hero h1{font-size:clamp(38px,10.5vw,60px)}.hero .nt{margin-bottom:16px!important}}
 </style>
 <main id="top"><section class="band hero yf"><div class="in hg"><div>
@@ -159,20 +159,52 @@ function pic(p){const c=p.c,n=p.s,z=n.length>6?30:n.length>4?38:50,w=p.pk.split(
  if(p.k=='s')return`<svg viewBox="0 0 170 200" aria-hidden="true"><ellipse cx="85" cy="190" rx="72" ry="8" fill="#0002"/><path d="M22 14Q85 24 148 14L152 30Q164 100 152 180Q85 198 18 180Q6 100 18 30Z" fill="#fdfbf3"/><path d="M128 18l20-4 4 16q12 70 0 150-14 5-28 6 14-84 4-168z" fill="#d9d5c6"/><path d="M12 72Q85 84 158 72Q161 104 158 138Q85 150 12 138Q9 104 12 72z" fill="${c}"/><path d="M24 26Q85 36 146 26" fill="none" stroke="${c}" stroke-width="4" stroke-dasharray="9 5"/><path d="M85 42l11 11-11 11-11-11z" fill="${c}"/>${tx(85,z>40?129:123,z,n)}${tx(85,172,20,w,'#131d4f')}</svg>`;
  if(p.k=='t')return`<svg viewBox="0 0 170 200" aria-hidden="true"><ellipse cx="85" cy="190" rx="66" ry="8" fill="#0002"/><path d="M60 26q25-26 50 0" fill="none" stroke="#6d7690" stroke-width="6"/><rect x="28" y="28" width="114" height="160" rx="5" fill="#d9deea"/><path d="M112 28h25q5 0 5 5v150q0 5-5 5h-25z" fill="#a8b0c6"/><rect x="28" y="60" width="114" height="92" fill="${c}"/><path d="M85 66l9 9-9 9-9-9z" fill="#fbbd1c"/><path d="M28 42h114M28 174h114" stroke="#8790aa" stroke-width="3"/>${tx(85,122,31,n)}${tx(85,144,17,w)}</svg>`;
  return`<svg viewBox="0 0 190 200" aria-hidden="true"><ellipse cx="95" cy="186" rx="84" ry="8" fill="#0002"/><path d="M14 58L44 30H176L146 58z" fill="#e6bd84"/><path d="M146 58L176 30V154L146 184z" fill="#a87a43"/><rect x="14" y="58" width="132" height="126" fill="#cf9f63"/><path d="M68 58l30-28h20L90 58v18H68z" fill="#f3dcb4"/><rect x="14" y="88" width="132" height="66" fill="${c}"/><path d="M146 88l30-28v62l-30 32z" fill="${c}"/><path d="M146 88l30-28v62l-30 32z" fill="#0004"/>${tx(80,z>40?137:132,Math.min(z,44),n)}${tx(80,175,15,w,'#3a2208')}</svg>`}
-let last=0;
-function truck(o){const C=10,R=4,N=C*R,sw=59,sh=43,x0=262,fy=300,n=o.w?Math.min(N,Math.max(1,Math.ceil(o.w/o.cap*N))):0;let a=[],cu=0;
- for(const l of o.L){cu+=l.w;const e=Math.round(cu/o.w*n);while(a.length<e)a.push(l.p)}
- let g='';a.forEach((p,i)=>{const r=i/C|0,x=x0+i%C*sw,y=fy-(r+1)*sh,m=i>=last?' class="slot"':'';
- g+=`<g${m}>`+(p.k=='s'?`<path d="M${x+5} ${y+3}Q${x+29} ${y-2} ${x+54} ${y+3}Q${x+60} ${y+21} ${x+54} ${y+41}Q${x+29} ${y+45} ${x+5} ${y+41}Q${x-1} ${y+21} ${x+5} ${y+3}z" fill="#fdfbf3" stroke="#131d4f" stroke-width="1.5"/><path d="M${x+11} ${y+1.5}h37v41h-37z" fill="${p.c}"/>`:`<rect x="${x+1}" y="${y+1}" width="57" height="41" fill="${p.k=='t'?'#d9deea':'#dcae72'}" stroke="#131d4f" stroke-width="1.5"/><path d="M${x+2} ${y+10}h55v23h-55z" fill="${p.c}"/>`)+tx(x+29.5,y+27.5,p.s.length>5?12:p.s.length>3?15:20,p.s)+'</g>'});last=a.length;
- let dm='';for(let i=0;i<20;i++)dm+=`<path d="M${270+i*30} 304l13 13-13 13-13-13z" fill="${i%2?'#fff':'#fbbd1c'}"/>`;
- let st='';for(let i=0;i<=5;i++)st+=`<rect x="${254+i*119}" y="${i%5?210:112}" width="8" height="94" fill="#1b3aa6"/>`;
- const wh=x=>`<circle cx="${x}" cy="362" r="42" fill="#1a1d2c"/><circle cx="${x}" cy="362" r="24" fill="#e8ebf5"/><circle cx="${x}" cy="362" r="15" fill="#d3231c"/><circle cx="${x}" cy="362" r="6" fill="#fbbd1c"/>`;
- return`<svg viewBox="0 0 880 420" role="img" aria-label="عربية نقل محمّلة ${ton(o.w)} من ${ton(o.cap)}"><rect y="394" width="880" height="26" fill="#131d4f"/><path d="M30 407h90M190 407h90M350 407h90M510 407h90M670 407h90M830 407h50" stroke="#fbbd1c" stroke-width="4"/><ellipse cx="450" cy="396" rx="420" ry="7" fill="#0005"/>
- <rect x="254" y="112" width="8" height="190" fill="#1b3aa6"/><rect x="849" y="112" width="8" height="190" fill="#1b3aa6"/>${g}${st}<path d="M254 252h603" stroke="#1b3aa6" stroke-width="7"/>
+// العربية: مشهد ثابت بيتحرك، والحمولة بتتحدّث لوحدها
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,C=10,NS=40;
+const piece=(p,i)=>{const x=262+i%C*59,y=300-((i/C|0)+1)*43;return(p.k=='s'?`<path d="M${x+5} ${y+3}Q${x+29} ${y-2} ${x+54} ${y+3}Q${x+60} ${y+21} ${x+54} ${y+41}Q${x+29} ${y+45} ${x+5} ${y+41}Q${x-1} ${y+21} ${x+5} ${y+3}z" fill="#fdfbf3" stroke="#131d4f" stroke-width="1.5"/><path d="M${x+11} ${y+1.5}h37v41h-37z" fill="${p.c}"/>`:`<rect x="${x+1}" y="${y+1}" width="57" height="41" fill="${p.k=='t'?'#d9deea':'#dcae72'}" stroke="#131d4f" stroke-width="1.5"/><path d="M${x+2} ${y+10}h55v23h-55z" fill="${p.c}"/>`)+tx(x+29.5,y+27.5,p.s.length>5?12:p.s.length>3?15:20,p.s)};
+function scene(){let dm='',st='',ds='';for(let i=0;i<20;i++)dm+=`<path d="M${270+i*30} 304l13 13-13 13-13-13z" fill="${i%2?'#fff':'#fbbd1c'}"/>`;
+ for(let i=0;i<=5;i++)st+=`<rect x="${254+i*119}" y="${i%5?210:112}" width="8" height="94" fill="#1b3aa6"/>`;
+ for(let i=0;i<12;i++)ds+=`<path d="M${i*160-160} 407h90" stroke="#fbbd1c" stroke-width="4"/>`;
+ const wh=x=>`<g class="wh"><circle cx="${x}" cy="362" r="42" fill="#1a1d2c"/><circle cx="${x}" cy="362" r="24" fill="#e8ebf5"/>${[0,72,144,216,288].map(d=>`<circle cx="${x}" cy="343" r="4" fill="#1a1d2c" transform="rotate(${d} ${x} 362)"/>`).join('')}<circle cx="${x}" cy="362" r="11" fill="#d3231c"/><circle cx="${x}" cy="362" r="4" fill="#fbbd1c"/></g>`;
+ const palm=(x,h)=>`<path d="M${x} 394q6-${h/2} 0-${h}h7q5 ${h/2} 1 ${h}z"/><path d="M${x+3} ${394-h}q-34-24-48 10 26-16 48-10q-20-36-44-26 26 4 44 26q34-24 50 10-26-16-50-10q18-38 44-26-28 4-44 26z"/>`;
+ const town='<path d="M20 394V250h90v144zM122 394V210h70v184zM300 394V270h120v124zM470 394V190h64v204zM546 394V262h96v132zM720 394V232h84v162z"/><path d="M236 394V170l10-26 10 26v224zM230 214h32v10h-32zM340 270q30-46 60 0zM668 394V160l9-24 9 24v234zM661 206h32v10h-32z"/>'+palm(440,96)+palm(694,84)+palm(836,110);
+ const win='<path d="M36 272h16v22H36zM76 272h16v22H76zM36 316h16v22H36zM76 316h16v22H76zM138 234h14v24h-14zM164 234h14v24h-14zM138 282h14v24h-14zM164 282h14v24h-14zM486 214h12v22h-12zM508 214h12v22h-12zM486 262h12v22h-12zM508 262h12v22h-12zM566 286h18v22h-18zM604 286h18v22h-18zM738 256h16v24h-16zM772 256h16v24h-16zM738 306h16v24h-16zM772 306h16v24h-16z"/>';
+ $('truck').innerHTML=`<svg viewBox="0 0 880 420" role="img" id="tk"><defs><linearGradient id="fa"><stop stop-color="#fbbd1c"/><stop offset="1" stop-color="#fbbd1c" stop-opacity="0"/></linearGradient></defs><g id="far">${[-880,0].map(x=>`<g transform="translate(${x})"><g fill="#f2a90b">${town}</g><g fill="#fbbd1c">${win}</g></g>`).join('')}</g><path d="M-1 100h120v294H-1z" fill="url(#fa)"/><path d="M-1 100h120v294H-1z" fill="url(#fa)" transform="matrix(-1 0 0 1 880 0)"/>
+ <rect y="394" width="880" height="26" fill="#131d4f"/><g id="road">${ds}</g><g id="car"><ellipse cx="450" cy="396" rx="420" ry="7" fill="#0005"/><g id="bodyg"><rect x="254" y="112" width="8" height="190" fill="#1b3aa6"/><rect x="849" y="112" width="8" height="190" fill="#1b3aa6"/><g id="load"></g><g id="falls"></g>${st}<path d="M254 252h603" stroke="#1b3aa6" stroke-width="7"/>
  <rect x="244" y="300" width="622" height="34" fill="#d3231c"/>${dm}<rect x="244" y="334" width="622" height="14" fill="#131d4f"/>
  <path d="M236 346H34q-14 0-14-16V262q0-14 12-20l28-10 26-88q5-16 22-16h128z" fill="#d3231c"/><path d="M196 128h40v218h-40z" fill="#a81812"/><path d="M104 146h76v82H80l20-74q2-8 4-8z" fill="#bfe3f2"/><path d="M112 146h28l-22 82H90z" fill="#e6f6fc"/><path d="M190 140v196" stroke="#8f120d" stroke-width="3"/><rect x="160" y="244" width="22" height="7" rx="3" fill="#fbbd1c"/>
- <path d="M20 284h216v18H20z" fill="#fbbd1c"/><path d="M50 284l9 9-9 9-9-9zM90 284l9 9-9 9-9-9zM130 284l9 9-9 9-9-9zM170 284l9 9-9 9-9-9zM210 284l9 9-9 9-9-9z" fill="#1b3aa6"/><circle cx="34" cy="264" r="11" fill="#fff3c4" stroke="#8f120d" stroke-width="3"/><rect x="8" y="322" width="70" height="22" rx="4" fill="#e8ebf5"/><path d="M96 128l10-26h120l10 26z" fill="#1b3aa6"/>${tx(168,123,20,'نقلة','#fff')}
- ${wh(140)}${wh(650)}${wh(746)}</svg>`}
+ <path d="M20 284h216v18H20z" fill="#fbbd1c"/><path d="M50 284l9 9-9 9-9-9zM90 284l9 9-9 9-9-9zM130 284l9 9-9 9-9-9zM170 284l9 9-9 9-9-9zM210 284l9 9-9 9-9-9z" fill="#1b3aa6"/><circle cx="34" cy="264" r="11" fill="#fff3c4" stroke="#8f120d" stroke-width="3"/><rect x="8" y="322" width="70" height="22" rx="4" fill="#e8ebf5"/><path d="M96 128l10-26h120l10 26z" fill="#1b3aa6"/>${tx(168,123,20,'نقلة','#fff')}</g>${wh(140)}${wh(650)}${wh(746)}</g></svg>`}
+scene();
+let mv=[],sp=0,goal=1,seen=true,job=0,slots=[],pq=null,pw=0,pg=0,rf=0;
+// السرعة بتزيد وتقل بالتدريج، والحركة بتقف لو المشهد مش ظاهر
+function drive(v){goal=v;cancelAnimationFrame(rf);if(calm)return;const t=()=>{sp+=(goal-sp)*.09;if(Math.abs(goal-sp)<.02)sp=goal;mv.forEach(a=>{a.playbackRate=sp;if(sp&&seen){if(a.playState!='running')a.play()}else a.pause()});if(sp!=goal&&seen)rf=requestAnimationFrame(t)};t()}
+if(!calm){const L=(e,f,d)=>{const a=e.animate(f,{duration:d,iterations:Infinity});a.pause();mv.push(a)},X=(a,b)=>[{transform:`translateX(${a}px)`},{transform:`translateX(${b}px)`}];
+ L($('road'),X(0,160),1000);L($('far'),X(0,880),26000);document.querySelectorAll('.wh').forEach(w=>L(w,[{transform:'rotate(0)'},{transform:'rotate(-360deg)'}],1650));
+ $('car').animate(X(900,0),{duration:1500,easing:'cubic-bezier(.2,.7,.3,1)'});sp=1;
+ const vis=new IntersectionObserver(e=>{seen=e[0].isIntersecting;drive(goal)});vis.observe($('truck'))}
+function count(id,a,b,ms,fmt){const e=$(id),t0=performance.now(),j=job,f=t=>{if(j!=job)return;const k=Math.min(1,Math.max(0,(t-t0)/ms));e.textContent=fmt(k==1?b:Math.round(a+(b-a)*k));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function haul(o){job++;const j=job;$('falls').innerHTML='';const want={};let tot=0;
+ for(const l of o.L)tot+=want[l.p.id]=Math.max(1,Math.round(l.w/o.cap*NS));while(tot>NS){const k=Object.keys(want).reduce((a,b)=>want[b]>want[a]?b:a);want[k]--;tot--}
+ const have={},keep=slots.filter(i=>(have[i]=(have[i]||0)+1)<=(want[i]||0)),base=keep.length;
+ for(const l of o.L)for(let n=keep.filter(i=>i==l.p.id).length;n<want[l.p.id];n++)keep.push(l.p.id);
+ const up=pq&&o.L.find(l=>l.q>(pq[l.p.id]||0)),units=up?up.q-(pq[up.p.id]||0):0,was=slots;slots=keep;pq={...S.cart};
+ const w0=pw,g0=pg;pw=o.w;pg=o.g;$('tk').setAttribute('aria-label',o.w?`عربية نقل محمّلة ${ton(o.w)} من ${ton(o.cap)}`:'عربية نقل فاضية');
+ const ld=$('load');ld.getAnimations().forEach(a=>a.cancel());
+ if(!calm&&seen&&!slots.length&&was.length){ld.animate([{transform:'none',opacity:1},{transform:'translate(260px,-30px)',opacity:0}],{duration:420,easing:'ease-in'}).onfinish=()=>{if(j==job)ld.innerHTML=''};count('r1',w0,0,420,ton);count('r3',g0,0,420,egp);return}
+ const N=!calm&&seen&&units?Math.min(units,10):0,k=slots.length-base;
+ ld.innerHTML=slots.map((i,n)=>`<g${N&&n>=base?' opacity="0"':''}>${piece(by[i],n)}</g>`).join('');
+ if(!N){drive(1);return}
+ drive(0);const gap=150,ms=360;count('r1',w0,o.w,300+N*gap+ms,ton);count('r3',g0,o.g,300+N*gap+ms,egp);
+ for(let i=0;i<N;i++){const at=k?base+Math.min(k-1,Math.floor(i*k/N)):slots.length-1,g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=piece(up.p,at);$('falls').append(g);
+  const turn=(i%2?1:-1)*14;g.style.cssText='transform-box:fill-box;transform-origin:center';
+  g.animate([{transform:`translate(${i%2?46:-30}px,-330px) rotate(${turn}deg)`},{transform:'none'}],{duration:ms,delay:300+i*gap,easing:'cubic-bezier(.5,0,.9,.6)',fill:'both'}).onfinish=()=>{if(j!=job)return;
+   if(k){for(let n=base;n<=at;n++)ld.children[n]?.removeAttribute('opacity')}g.remove();
+   $('bodyg').animate([{transform:'none'},{transform:'translateY(5px)'},{transform:'translateY(-1px)'},{transform:'none'}],{duration:190});if(i==N-1)setTimeout(()=>j==job&&drive(1),350)}}}
+// الصنف بيطير من الكارت للطلبية
+function fly(id){const svg=document.querySelector(`#c-${id} .pic svg`);if(calm||!svg)return;const a=svg.getBoundingClientRect(),dk=document.querySelector('.dock'),t=getComputedStyle(dk).display=='none'?document.querySelector('.hd .sec'):dk,b=t.getBoundingClientRect(),c=svg.cloneNode(true);
+ c.setAttribute('class','fly');c.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;document.body.append(c);
+ const x=b.left+b.width/2-a.left-a.width/2,y=b.top+b.height/2-a.top-a.height/2;
+ c.animate([{transform:'none',opacity:1},{transform:`translate(${x*.35}px,${Math.min(y*.35,0)-50}px) scale(.75) rotate(-8deg)`,opacity:1,offset:.4},{transform:`translate(${x}px,${y}px) scale(.12)`,opacity:.7}],{duration:620,easing:'ease-in-out'}).onfinish=()=>{c.remove();t.animate([{transform:'none'},{transform:'scale(1.07)'},{transform:'none'}],{duration:220})}}
 const card=p=>{const q=S.cart[p.id]||0,ti=p.t.reduce((a,[m],i)=>q>=m?i:a,-1),nx=p.t[ti+1];
  const hint=q?(nx?`زوّد ${f(nx[0]-q)} ${un(p)} والسعر ينزل لـ ${egp(nx[1])}`:`وصلت لأحسن سعر. وفّرت ${egp((p.t[0][1]-unit(p,q))*q)}`):`أقل كمية ${p.t[0][0]} ${un(p)}، ووزن الواحدة ${p.kg} كجم`;
  return`<article class="card" id="c-${p.id}"><div class="pic" style="background:color-mix(in srgb,${p.c} 26%,var(--bg))">${pic(p)}</div><div class="bd"><div><h3>${p.n}</h3><span class="sm">${p.pk}، ${(p.t[0][1]/p.kg).toFixed(1)} ج للكيلو</span></div><div class="tier">${p.t.map(([m,v],i)=>`<div class="${i==ti?'on':''}">من ${m}<b>${egp(v)}</b></div>`).join('')}</div><p class="hint">${hint}</p>${q?`<div class="qty"><button id="p-${p.id}" data-a="${p.id}" data-d="1" aria-label="زوّد ${p.n}">+</button><input id="i-${p.id}" data-q="${p.id}" type="number" inputmode="numeric" min="0" value="${q}" aria-label="كمية ${p.n}"><button id="m-${p.id}" data-a="${p.id}" data-d="-1" aria-label="قلّل ${p.n}">−</button></div>`:`<button class="sec" id="p-${p.id}" data-a="${p.id}" data-d="1" style="margin-top:auto">ضيف ${p.t[0][0]} ${un(p)}</button>`}</div></article>`};
@@ -181,7 +213,7 @@ function goods(){const q=norm($('q').value),s=$('sort').value;let a=P.filter(p=>
  $('grid').innerHTML=a.map(card).join('')||'<div class="empty" style="grid-column:1/-1"><p>مفيش صنف بالاسم ده في القسم ده. جرّب كلمة تانية أو اعرض كل الأصناف.</p><button class="sec" id="all">اعرض كل الأصناف</button></div>';
  $('cats').innerHTML=['الكل',...new Set(P.map(p=>p.cat))].map((c,i)=>`<button id="k${i}" data-c="${c}" aria-pressed="${c==S.cat}">${c}</button>`).join('')}
 function sums(){const o=calc(),pc=o.w/o.cap*100,z=S.zone,low=z&&o.w&&o.w<1000;
- $('r1').textContent=ton(o.w);$('r2').textContent=o.w?o.vn:'فاضية';$('r3').textContent=egp(o.g);$('truck').innerHTML=truck(o);
+ $('r1').textContent=ton(o.w);$('r2').textContent=o.w?o.vn:'فاضية';$('r3').textContent=egp(o.g);haul(o);
  $('hc').textContent=o.L.length?`(${o.L.length})`:'';$('d1').textContent=o.w?ton(o.w)+' على '+o.vn:'الطلبية فاضية';$('d2').textContent=egp(o.g);
  $('lines').innerHTML=o.L.length?o.L.map(l=>`<div class="ln"><div class="n"><strong>${l.p.n}</strong><br><span class="sm">${l.p.pk}، ${egp(l.u)} للواحدة</span></div><input class="lq" id="l-${l.p.id}" data-q="${l.p.id}" type="number" inputmode="numeric" min="0" value="${l.q}" aria-label="كمية ${l.p.n}"><span class="lt">${egp(l.t)}</span><button class="x" data-x="${l.p.id}" aria-label="شيل ${l.p.n}">×</button></div>`).join('')+'<button class="gho" id="clr" style="margin-top:12px">فضّي الطلبية</button>':'<div class="empty" style="background:var(--bg)"><p>العربية فاضية. ضيف أول صنف وهنحسبلك الوزن والنقل على طول.</p><a class="btn pri" href="#goods">شوف الأصناف</a></div>';
  $('ft').textContent=o.w?`${o.vn}: ${ton(o.w)} من ${ton(o.cap)}`:'لسه مفيش حمولة';$('fb').style.width=pc+'%';
@@ -196,7 +228,7 @@ $('ld').innerHTML=['rice','sugar','flour','oil','tuna'].map(i=>`<button id="h-${
 $('bd').innerHTML=P.filter(p=>p.k=='s').map(p=>`<tr><td>${p.s}</td><td>${egp(p.t[0][1])}</td><td class="p">${egp(p.t[0][1]/p.kg*1000)}</td><td><span class="ch ${p.ch>0?'up':p.ch<0?'dn':''}">${p.ch>0?'▲ ':p.ch<0?'▼ ':''}${p.ch?Math.abs(p.ch)+'%':'ثابت'}</span></td></tr>`).join('');
 $('zone').innerHTML=Z.map((z,i)=>`<option value="${i}">${z[0]}</option>`).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.a)add(d.a,+d.d);else if(d.x)set(d.x,0);else if(d.c){S.cat=d.c;all()}else if(d.z){S.zone=+d.z;all()}
+ if(d.a){if(+d.d>0&&b.closest('.card'))fly(d.a);add(d.a,+d.d)}else if(d.x)set(d.x,0);else if(d.c){S.cat=d.c;all()}else if(d.z){S.zone=+d.z;all()}
  else if(b.id=='clr'||b.id=='h-clr'){S.cart={};all()}else if(b.id=='all'){S.cat='الكل';$('q').value='';all()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.q)set(t.dataset.q,t.value);else if(t.id=='zone'){S.zone=+t.value;all()}else if(t.id=='pay'){S.pay=t.selectedIndex;save()}else if(t.id=='sort')goods()});
 $('q').addEventListener('input',goods);
