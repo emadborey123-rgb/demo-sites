@@ -639,6 +639,9 @@ const PROJECTS = [
   {id:"amr",live:false,name:"المعلم عمرو",type:"معلم قرآن وتجويد · حصص أونلاين",icon:"i-clock",c1:"#0E1B2B",c2:"#B8682F",
    url:"https://amr-quran.pages.dev/",desc:"صفحة معلم بحجز حقيقي: الطالب يختار المادة والمواعيد بتوقيت بلده، يشوف السعر بعملته، ويدفع. والمعلم عنده لوحة تحكم للمواعيد والحجوزات.",
    feats:["حجز مواعيد بتوقيت الطالب","السعر بعملة الزائر","باقات شهرية","لوحة تحكم"]},
+  {id:"naqla",live:false,name:"نقلة للجملة الغذائية",type:"مواد غذائية بالجملة · للتجار",icon:"i-cart",c1:"#1B3AA6",c2:"#FBBD1C",
+   url:"naqla/",desc:"موقع جملة للتجار الكبار: العربية بتتحمّل قدامك مع كل صنف، والسعر بينزل بشرايح الكمية، والوزن والنقل بيتحسبوا، وعرض السعر يوصل على واتساب.",
+   feats:["أسعار بشرايح الكمية","تحميل العربية بالوزن","حساب النقل حسب المنطقة","عرض سعر جاهز"]},
   {id:"dana",live:false,name:"دانة بوتيك",type:"طُرح وإكسسوارات وتجميل",icon:"i-gem",c1:"#3A1530",c2:"#E2457A",
    url:"accessories-starter/",desc:"متجر صفحة واحدة: ألوان ودرجات لكل منتج، سلة، تغليف هدية، وشحن حسب المحافظة، والطلب على واتساب.",
    feats:["اختيار اللون والدرجة","تغليف هدية","شحن حسب المحافظة","سلة مشتريات"]},
@@ -680,7 +683,7 @@ document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 /* ---------- choose your business -> live previews ---------- */
 // كل اختيار بيعرض المواقع اللي ids بتاعتها هنا (من PROJECTS فوق)
 const CHOICES = [
-  {id:"shop",icon:"i-bag",cc:"#E2457A",t:"عندي محل ملابس أو شنط أو إكسسوارات",s:"وعايز أبيع أونلاين",title:"متاجر شغالة لنشاط زيك",ids:["elamlaq","drfresh","dana","ghorza"]},
+  {id:"shop",icon:"i-bag",cc:"#E2457A",t:"عندي محل ملابس أو شنط أو إكسسوارات",s:"وعايز أبيع أونلاين",title:"متاجر شغالة لنشاط زيك",ids:["elamlaq","drfresh","naqla","dana","ghorza"]},
   {id:"food",icon:"i-food",cc:"#FF8A1F",t:"عندي أكل بيتي أو مطعم",s:"وعايز أستقبل طلبات",title:"مواقع أكل شغالة لنشاط زيك",ids:["loqma-adv","loqma"]},
   {id:"service",icon:"i-wrench",cc:"#2E5BFF",t:"بقدّم خدمة: صيانة، فني، أو أي خدمة",s:"وعايز العملاء يطلبوني",title:"موقع خدمة شغال لنشاط زيك",ids:["elamlaq"]},
   {id:"teach",icon:"i-clock",cc:"#B8682F",t:"مدرّس أو معلم قرآن أو مدرب",s:"وعايز الطلاب يحجزوا معايا",title:"موقع معلم شغال لنشاط زيك",ids:["amr"]},
@@ -859,6 +862,9 @@ EN={
 "جمعية نافع للتنمية الشاملة":"Nafea Development Association","جمعية خيرية · الخرشية":"Charity · El Khorsheya",
 "صفحة تبرعات كاملة: أسهم الخير، حالة عاجلة، سلة الخير، والتبرع بإنستاباي وفودافون كاش. ولها لوحة تحكم خاصة.":"A full donations page: charity shares, urgent cases, a giving basket, and donations via InstaPay and Vodafone Cash, with its own admin dashboard.",
 "سلة تبرعات":"Donation basket","حالات عاجلة":"Urgent cases","طرق دفع متعددة":"Several payment methods","لوحة تحكم":"Admin dashboard",
+"نقلة للجملة الغذائية":"Naqla Wholesale Foods","مواد غذائية بالجملة · للتجار":"Wholesale food · for traders",
+"موقع جملة للتجار الكبار: العربية بتتحمّل قدامك مع كل صنف، والسعر بينزل بشرايح الكمية، والوزن والنقل بيتحسبوا، وعرض السعر يوصل على واتساب.":"A wholesale site for big traders: a truck fills up as you add items, prices drop with quantity tiers, weight and freight are calculated, and the quote goes to WhatsApp.",
+"أسعار بشرايح الكمية":"Quantity price tiers","تحميل العربية بالوزن":"Truck loading by weight","حساب النقل حسب المنطقة":"Freight by region","عرض سعر جاهز":"Ready price quote",
 "دانة بوتيك":"Dana Boutique","طُرح وإكسسوارات وتجميل":"Scarves, accessories and beauty",
 "متجر صفحة واحدة: ألوان ودرجات لكل منتج، سلة، تغليف هدية، وشحن حسب المحافظة، والطلب على واتساب.":"A one-page store: colors and shades per product, a cart, gift wrapping, shipping by region, and orders on WhatsApp.",
 "اختيار اللون والدرجة":"Pick color and shade","تغليف هدية":"Gift wrapping","شحن حسب المحافظة":"Shipping by region","سلة مشتريات":"Shopping cart",
