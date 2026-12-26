@@ -1,0 +1,41 @@
+// id, الاسم, القسم, النوع, العبوة, الوزن كجم, الشرايح [كمية, سعر], اللون, الاسم على العبوة, التغيير %
+const P=[
+['rice','رز عريض الحبة، كسر 5%','بقوليات وحبوب','s','شيكارة 25 كجم',25,[[10,760],[40,738],[120,715]],'#1b3aa6','رز',-1.3],
+['rice2','رز رفيع الحبة','بقوليات وحبوب','s','شيكارة 25 كجم',25,[[10,690],[40,672],[120,650]],'#0f7f86','رز رفيع',0],
+['sugar','سكر أبيض ناعم','سكر ودقيق','s','شيكارة 50 كجم',50,[[10,1480],[40,1445],[100,1410]],'#d3231c','سكر',2.1],
+['flour','دقيق فاخر، استخراج 72%','سكر ودقيق','s','شيكارة 50 كجم',50,[[10,1120],[40,1090],[100,1060]],'#c27a00','دقيق',-0.8],
+['lentil','عدس أصفر مجروش','بقوليات وحبوب','s','شيكارة 25 كجم',25,[[10,1325],[30,1290],[80,1255]],'#d8590b','عدس',1.4],
+['fava','فول بلدي للتدميس','بقوليات وحبوب','s','شيكارة 25 كجم',25,[[10,1450],[30,1410],[80,1370]],'#74451f','فول',-2.2],
+['beans','فاصوليا بيضا','بقوليات وحبوب','s','شيكارة 25 كجم',25,[[10,1625],[30,1585],[80,1540]],'#2f7a3a','فاصوليا',0.6],
+['oil','زيت عباد شمس','زيوت وسمن','c','كرتونة 12 × 800 مل',9.5,[[20,840],[60,818],[200,795]],'#c98a00','زيت',0],
+['fry','زيت قلي للمطاعم','زيوت وسمن','t','صفيحة 16 لتر',15.5,[[10,1290],[30,1255],[80,1220]],'#b3261e','زيت قلي',0],
+['ghee','سمنة نباتي','زيوت وسمن','c','كرتونة 6 × 1.5 كجم',9.8,[[20,735],[60,715],[150,694]],'#0f7f86','سمنة',0],
+['pasta','مكرونة قلم','مكرونة ومعلبات','c','كرتونة 20 × 400 جم',8.5,[[25,232],[100,225],[300,217]],'#1b3aa6','مكرونة',0],
+['verm','شعرية','مكرونة ومعلبات','c','كرتونة 20 × 400 جم',8.5,[[25,240],[100,232],[300,224]],'#8a2f7a','شعرية',0],
+['paste','صلصة طماطم','مكرونة ومعلبات','c','كرتونة 24 × 300 جم',8.6,[[20,408],[80,396],[200,382]],'#d3231c','صلصة',0],
+['tuna','تونة قطع','مكرونة ومعلبات','c','كرتونة 48 × 140 جم',9,[[10,1680],[40,1635],[120,1590]],'#165a8c','تونة',0],
+['tea','شاي أسود ناعم','شاي وملح','c','كرتونة 40 × 250 جم',10.8,[[5,2480],[20,2415],[60,2350]],'#7a2413','شاي',0],
+['salt','ملح طعام ناعم','شاي وملح','c','كرتونة 24 × 700 جم',17.5,[[20,132],[80,126],[200,119]],'#4a5a80','ملح',0]
+].map(a=>({id:a[0],n:a[1],cat:a[2],k:a[3],pk:a[4],kg:a[5],t:a[6],c:a[7],s:a[8],ch:a[9]})),by=Object.fromEntries(P.map(p=>[p.id,p]));
+const Z=[['استلام من المخزن',0,'نفس اليوم'],['القاهرة الكبرى',1,'خلال يوم'],['الدلتا',1.4,'يوم لـ يومين'],['الإسكندرية والبحيرة',1.6,'يومين'],['مدن القناة',1.5,'يومين'],['شمال الصعيد',2.2,'يومين لـ 3 أيام'],['جنوب الصعيد',3,'3 لـ 4 أيام'],['البحر الأحمر ومطروح',2.8,'3 لـ 4 أيام']];
+const V=[['ربع نقل',1500,450],['جامبو',5000,1200],['نقل 10 طن',10000,2300],['تريلا',25000,4400]];
+
+const T0=Object.fromEntries(P.map(p=>[p.id,p.t.map(x=>[...x])])),C0=Object.fromEntries(P.map(p=>[p.id,p.ch]));
+const SHELF={rice:12,rice2:12,sugar:24,flour:6,lentil:12,fava:12,beans:12,oil:18,fry:12,ghee:18,pasta:24,verm:24,paste:18,tuna:36,tea:24,salt:36},PALLET={s25:40,s50:20,c:80,t:36};
+const DBK='naqla-db-1',BRK='naqla-brand-1',store={get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let DB={price:{},out:{},st:{},orders:[]};
+function loadDB(){DB={price:{},out:{},st:{},orders:[],...store.get(DBK,{})};for(const p of P){const b=+DB.price[p.id],o=T0[p.id],k=b>0?b/o[0][1]:1;p.t=o.map(([m,v],i)=>[m,i?Math.round(v*k):b>0?b:v]);p.ch=k==1?C0[p.id]:Math.round((k-1)*1000)/10;p.out=!!DB.out[p.id]}}
+const saveDB=()=>{store.set(DBK,DB);loadDB()};loadDB();
+// اسم الشركة وألوانها: من الرابط ?n=الاسم&c=رقم اللون، أو من زرار «خلّيه باسم شركتي»
+const PAL=[['أصفر وأزرق','#fbbd1c','#1b3aa6','#d3231c','#131d4f'],['أخضر','#a5d86e','#14532d','#c8420c','#10331f'],['سماوي','#8fd0f5','#0b3b82','#d92d23','#0b2550'],['برتقالي','#ff9f55','#5b1e6b','#c0194a','#3a1145']];
+const MARK='نقلة';let BR={n:'',c:0,...store.get(BRK,{})};
+{const q=new URLSearchParams(location.search),n=q.get('n'),c=q.get('c');if(n!==null||c!==null){if(n!==null)BR.n=n.trim().slice(0,28);if(c!==null)BR.c=PAL[+c]?+c:0;store.set(BRK,BR)}BR.c=PAL[BR.c]?BR.c:0;BR.n=String(BR.n||'')}
+const brand=()=>BR.n||MARK,signSize=n=>Math.min(22,Math.floor(210/Math.max(6,n.length)));
+function paintBrand(){const[,y,b,r,k]=PAL[BR.c],st=document.documentElement.style;st.setProperty('--yel',y);st.setProperty('--blu',b);st.setProperty('--red',r);st.setProperty('--nk',k);
+ st.setProperty('--trim',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='44' height='22'><path d='M0 0L11 11 0 22zM44 0L33 11 44 22z' fill='${r}'/><path d='M22 2l9 9-9 9-9-9z' fill='${y}'/><path d='M22 7l4 4-4 4-4-4z' fill='#fff'/></svg>`)}")`);
+ document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=brand());const t=document.querySelector('#tk-sign');if(t){t.textContent=brand();t.setAttribute('font-size',signSize(brand()))}}
+const brandLink=(page='')=>{const u=new URL(page||'./',location.href);u.search='';u.hash='';if(BR.n)u.searchParams.set('n',BR.n);if(BR.c)u.searchParams.set('c',BR.c);return u.href};
+// طلبيات تجريبية للوحة: الوقت بيتحسب من دلوقتي
+const totOf=(items,z)=>{let g=0,w=0;for(const[i,q]of Object.entries(items)){const p=by[i];if(!p)continue;g+=T0[i].reduce((a,[m,v])=>q>=m?v:a,T0[i][0][1])*q;w+=p.kg*q}const v=V.find(x=>w<=x[1])||V[3];return{g,w,tot:g+(z?v[2]*Math.ceil(w/v[1])*Z[z][1]:0)}};
+const SEED=[[1045,14,'سوبر ماركت النخيل','المنصورة',{rice:40,sugar:20,oil:60},2,0],[1044,47,'مطعم أبو سالم','طنطا',{fry:30,flour:10,rice2:20},2,0],[1043,96,'أولاد رضوان للتجارة','المنيا',{sugar:100,rice:120,pasta:100},5,1],[1042,150,'هايبر الواحة','مدينة نصر',{tuna:40,paste:80,tea:20,oil:60},1,2],[1041,205,'بقالة الحاج فتحي','شبرا',{pasta:50,verm:25,salt:40,sugar:10},1,3],[1040,260,'فندق المرسى','الإسكندرية',{ghee:60,lentil:30,beans:10,rice:40},3,3]].map(([id,m,who,area,items,z,st])=>({id,at:Date.now()-m*6e4,who,area,items,st,...totOf(items,z)}));
+const orders=()=>[...DB.orders,...SEED].map(o=>({...o,st:DB.st[o.id]??o.st})).sort((a,b)=>b.at-a.at);
