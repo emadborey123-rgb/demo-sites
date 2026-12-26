@@ -6,7 +6,7 @@
 <meta property="og:title" content="نقلة: حمّل نقلتك بسعر الجملة">
 <meta property="og:description" content="اختار الأصناف وشوف العربية بتتحمّل والسعر بينزل كل ما الكمية تزيد.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://emadborey123-rgb.github.io/demo-sites/naqla/og.jpg">
+<meta property="og:image" content="https://naqla-wholesale.pages.dev/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Cpath d='M21 1l20 20-20 20L1 21z' fill='%231b3aa6'/%3E%3Cpath d='M21 7l14 14-14 14L7 21z' fill='%23fbbd1c'/%3E%3Cpath d='M21 13l8 8-8 8-8-8z' fill='%23d3231c'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
@@ -45,7 +45,7 @@ nav{display:flex;gap:4px;order:0;flex:1}nav a{flex:none;color:inherit;text-decor
 .ld{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ld button{background:#fff;padding-inline:14px}.ld button:hover{background:var(--blu);color:#fff}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.hero .nt{margin-bottom:16px}.hero .t{font-weight:700;margin-top:22px;font-size:16px}
 .rd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 6px}.rd div{border-top:3px solid var(--nk);padding-top:6px}.rd dt{font-size:14px}.rd dd{margin:0;font-size:clamp(20px,2.4vw,30px);line-height:1.2}
-.truck{margin-bottom:-2px}.wh{transform-box:fill-box;transform-origin:center}.fly{position:fixed;z-index:20;pointer-events:none;margin:0}
+.truck{margin-bottom:-2px}#still{min-height:44px;background:none;padding:4px 0;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:4px}.fly{position:fixed;z-index:20;pointer-events:none;margin:0}
 @media(max-width:820px){.hg{grid-template-columns:minmax(0,1fr);gap:12px}.hg>div:first-child{display:contents}.hg>div:first-child>*{margin-block:0}.hg>div:last-child{order:1}.hero .t,.ld,.cta,.hg .nt{order:2}.hero h1{font-size:clamp(38px,10.5vw,60px)}.hero .nt{margin-bottom:16px!important}}
 </style>
 <main id="top"><section class="band hero yf"><div class="in hg"><div>
@@ -55,7 +55,7 @@ nav{display:flex;gap:4px;order:0;flex:1}nav a{flex:none;color:inherit;text-decor
 <div class="cta"><a class="btn pri" href="#goods">شوف كل الأصناف</a><a class="btn gho" href="#order">راجع الطلبية</a></div>
 <p class="nt" style="font-size:14px;margin-top:16px">موقع تجريبي: الشركة والأسعار والأرقام كلها للعرض فقط.</p></div>
 <div><dl class="rd"><div><dt>الوزن</dt><dd class="d" id="r1"></dd></div><div><dt>العربية المناسبة</dt><dd class="d" id="r2"></dd></div><div><dt>قيمة البضاعة</dt><dd class="d" id="r3"></dd></div></dl>
-<div class="truck" id="truck"></div></div></div></section><div class="trim"></div>
+<div class="truck" id="truck"></div><button id="still" type="button">وقّف الحركة</button></div></div></section><div class="trim"></div>
 
 <style>
 #board{background:var(--blu);color:#fff}#board p{color:#dde4ff}#board table{width:100%;border-collapse:collapse;margin-top:24px;font-variant-numeric:tabular-nums}
@@ -160,7 +160,9 @@ function pic(p){const c=p.c,n=p.s,z=n.length>6?30:n.length>4?38:50,w=p.pk.split(
  if(p.k=='t')return`<svg viewBox="0 0 170 200" aria-hidden="true"><ellipse cx="85" cy="190" rx="66" ry="8" fill="#0002"/><path d="M60 26q25-26 50 0" fill="none" stroke="#6d7690" stroke-width="6"/><rect x="28" y="28" width="114" height="160" rx="5" fill="#d9deea"/><path d="M112 28h25q5 0 5 5v150q0 5-5 5h-25z" fill="#a8b0c6"/><rect x="28" y="60" width="114" height="92" fill="${c}"/><path d="M85 66l9 9-9 9-9-9z" fill="#fbbd1c"/><path d="M28 42h114M28 174h114" stroke="#8790aa" stroke-width="3"/>${tx(85,122,31,n)}${tx(85,144,17,w)}</svg>`;
  return`<svg viewBox="0 0 190 200" aria-hidden="true"><ellipse cx="95" cy="186" rx="84" ry="8" fill="#0002"/><path d="M14 58L44 30H176L146 58z" fill="#e6bd84"/><path d="M146 58L176 30V154L146 184z" fill="#a87a43"/><rect x="14" y="58" width="132" height="126" fill="#cf9f63"/><path d="M68 58l30-28h20L90 58v18H68z" fill="#f3dcb4"/><rect x="14" y="88" width="132" height="66" fill="${c}"/><path d="M146 88l30-28v62l-30 32z" fill="${c}"/><path d="M146 88l30-28v62l-30 32z" fill="#0004"/>${tx(80,z>40?137:132,Math.min(z,44),n)}${tx(80,175,15,w,'#3a2208')}</svg>`}
 // العربية: مشهد ثابت بيتحرك، والحمولة بتتحدّث لوحدها
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,C=10,NS=40;
+// الحركة شغالة دايمًا بطلب صاحب الموقع، وزرار «وقّف الحركة» للي مش عايزها
+let calm=false;try{calm=localStorage.getItem('naqla-still')=='1'}catch{}
+const C=10,NS=40;
 const piece=(p,i)=>{const x=262+i%C*59,y=300-((i/C|0)+1)*43;return(p.k=='s'?`<path d="M${x+5} ${y+3}Q${x+29} ${y-2} ${x+54} ${y+3}Q${x+60} ${y+21} ${x+54} ${y+41}Q${x+29} ${y+45} ${x+5} ${y+41}Q${x-1} ${y+21} ${x+5} ${y+3}z" fill="#fdfbf3" stroke="#131d4f" stroke-width="1.5"/><path d="M${x+11} ${y+1.5}h37v41h-37z" fill="${p.c}"/>`:`<rect x="${x+1}" y="${y+1}" width="57" height="41" fill="${p.k=='t'?'#d9deea':'#dcae72'}" stroke="#131d4f" stroke-width="1.5"/><path d="M${x+2} ${y+10}h55v23h-55z" fill="${p.c}"/>`)+tx(x+29.5,y+27.5,p.s.length>5?12:p.s.length>3?15:20,p.s)};
 function scene(){let dm='',st='',ds='';for(let i=0;i<20;i++)dm+=`<path d="M${270+i*30} 304l13 13-13 13-13-13z" fill="${i%2?'#fff':'#fbbd1c'}"/>`;
  for(let i=0;i<=5;i++)st+=`<rect x="${254+i*119}" y="${i%5?210:112}" width="8" height="94" fill="#1b3aa6"/>`;
@@ -175,13 +177,19 @@ function scene(){let dm='',st='',ds='';for(let i=0;i<20;i++)dm+=`<path d="M${270
  <path d="M236 346H34q-14 0-14-16V262q0-14 12-20l28-10 26-88q5-16 22-16h128z" fill="#d3231c"/><path d="M196 128h40v218h-40z" fill="#a81812"/><path d="M104 146h76v82H80l20-74q2-8 4-8z" fill="#bfe3f2"/><path d="M112 146h28l-22 82H90z" fill="#e6f6fc"/><path d="M190 140v196" stroke="#8f120d" stroke-width="3"/><rect x="160" y="244" width="22" height="7" rx="3" fill="#fbbd1c"/>
  <path d="M20 284h216v18H20z" fill="#fbbd1c"/><path d="M50 284l9 9-9 9-9-9zM90 284l9 9-9 9-9-9zM130 284l9 9-9 9-9-9zM170 284l9 9-9 9-9-9zM210 284l9 9-9 9-9-9z" fill="#1b3aa6"/><circle cx="34" cy="264" r="11" fill="#fff3c4" stroke="#8f120d" stroke-width="3"/><rect x="8" y="322" width="70" height="22" rx="4" fill="#e8ebf5"/><path d="M96 128l10-26h120l10 26z" fill="#1b3aa6"/>${tx(168,123,20,'نقلة','#fff')}</g>${wh(140)}${wh(650)}${wh(746)}</g></svg>`}
 scene();
-let mv=[],sp=0,goal=1,seen=true,job=0,slots=[],pq=null,pw=0,pg=0,rf=0;
-// السرعة بتزيد وتقل بالتدريج، والحركة بتقف لو المشهد مش ظاهر
-function drive(v){goal=v;cancelAnimationFrame(rf);if(calm)return;const t=()=>{sp+=(goal-sp)*.09;if(Math.abs(goal-sp)<.02)sp=goal;mv.forEach(a=>{a.playbackRate=sp;if(sp&&seen){if(a.playState!='running')a.play()}else a.pause()});if(sp!=goal&&seen)rf=requestAnimationFrame(t)};t()}
-if(!calm){const L=(e,f,d)=>{const a=e.animate(f,{duration:d,iterations:Infinity});a.pause();mv.push(a)},X=(a,b)=>[{transform:`translateX(${a}px)`},{transform:`translateX(${b}px)`}];
- L($('road'),X(0,160),1000);L($('far'),X(0,880),26000);document.querySelectorAll('.wh').forEach(w=>L(w,[{transform:'rotate(0)'},{transform:'rotate(-360deg)'}],1650));
- $('car').animate(X(900,0),{duration:1500,easing:'cubic-bezier(.2,.7,.3,1)'});sp=1;
- const vis=new IntersectionObserver(e=>{seen=e[0].isIntersecting;drive(goal)});vis.observe($('truck'))}
+let sp=0,goal=1,seen=true,job=0,slots=[],pq=null,pw=0,pg=0,rf=0,dist=0,last=0;
+// الطريق والمباني والعجل بيتحركوا بالمسافة نفسها، والسرعة بتزيد وتقل بالتدريج
+const wheels=[...document.querySelectorAll('.wh')].map((e,i)=>[e,[140,650,746][i]]);
+function tick(t){rf=0;const dt=Math.min(50,t-(last||t));last=t;sp+=(goal-sp)*Math.min(1,dt/180);if(Math.abs(goal-sp)<.01)sp=goal;dist+=dt*.16*sp;
+ $('road').setAttribute('transform',`translate(${(dist%160).toFixed(1)} 0)`);$('far').setAttribute('transform',`translate(${(dist*.22%880).toFixed(1)} 0)`);
+ for(const[e,x]of wheels)e.setAttribute('transform',`rotate(${(-dist*1.364%360).toFixed(1)} ${x} 362)`);
+ if(seen&&(sp||goal))rf=requestAnimationFrame(tick)}
+function drive(v){goal=calm?0:v;if(!rf&&seen&&(sp||goal)){last=0;rf=requestAnimationFrame(tick)}}
+const enter=()=>{sp=1;$('car').animate([{transform:'translateX(900px)'},{transform:'translateX(0)'}],{duration:1500,easing:'cubic-bezier(.2,.7,.3,1)'})};
+if(!calm)enter();
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;drive(goal)}).observe($('truck'));
+const still=()=>{$('still').textContent=calm?'شغّل الحركة':'وقّف الحركة'};still();
+$('still').onclick=()=>{calm=!calm;try{localStorage.setItem('naqla-still',calm?'1':'0')}catch{}still();if(!calm)enter();drive(1)};
 function count(id,a,b,ms,fmt){const e=$(id),t0=performance.now(),j=job,f=t=>{if(j!=job)return;const k=Math.min(1,Math.max(0,(t-t0)/ms));e.textContent=fmt(k==1?b:Math.round(a+(b-a)*k));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function haul(o){job++;const j=job;$('falls').innerHTML='';const want={};let tot=0;
  for(const l of o.L)tot+=want[l.p.id]=Math.max(1,Math.round(l.w/o.cap*NS));while(tot>NS){const k=Object.keys(want).reduce((a,b)=>want[b]>want[a]?b:a);want[k]--;tot--}
