@@ -33,7 +33,7 @@ const MARK='نقلة';let BR={n:'',c:0,...store.get(BRK,{})};
 const brand=()=>BR.n||MARK,signSize=n=>Math.min(22,Math.floor(210/Math.max(6,n.length)));
 function paintBrand(){const[,y,b,r,k]=PAL[BR.c],st=document.documentElement.style;st.setProperty('--yel',y);st.setProperty('--blu',b);st.setProperty('--red',r);st.setProperty('--nk',k);
  st.setProperty('--trim',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='44' height='22'><path d='M0 0L11 11 0 22zM44 0L33 11 44 22z' fill='${r}'/><path d='M22 2l9 9-9 9-9-9z' fill='${y}'/><path d='M22 7l4 4-4 4-4-4z' fill='#fff'/></svg>`)}")`);
- document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=brand());const t=document.querySelector('#tk-sign');if(t){t.textContent=brand();t.setAttribute('font-size',signSize(brand()))}}
+ document.documentElement.classList.toggle('long',brand().length>9);document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=brand());const t=document.querySelector('#tk-sign');if(t){t.textContent=brand();t.setAttribute('font-size',signSize(brand()))}}
 const brandLink=(page='')=>{const u=new URL(page||'./',location.href);u.search='';u.hash='';if(BR.n)u.searchParams.set('n',BR.n);if(BR.c)u.searchParams.set('c',BR.c);return u.href};
 // طلبيات تجريبية للوحة: الوقت بيتحسب من دلوقتي
 const totOf=(items,z)=>{let g=0,w=0;for(const[i,q]of Object.entries(items)){const p=by[i];if(!p)continue;g+=T0[i].reduce((a,[m,v])=>q>=m?v:a,T0[i][0][1])*q;w+=p.kg*q}const v=V.find(x=>w<=x[1])||V[3];return{g,w,tot:g+(z?v[2]*Math.ceil(w/v[1])*Z[z][1]:0)}};

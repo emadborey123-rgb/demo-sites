@@ -29,7 +29,7 @@ select,input{background:var(--bg);border:2px solid var(--line);padding:6px 12px;
 
 <style>
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
-.logo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}.logo svg{flex:none}.qt td,.qt th,#board td,.ch,.tier b{white-space:nowrap}.qt td:first-child{white-space:normal}@media(max-width:820px){.logo{flex:1 1 0;font-size:25px}}@media(max-width:600px){.demo p{flex:1 1 100%}.demo button,.demo a{flex:1;padding-inline:8px}#board td,#board th{padding-inline:3px}#board .p{font-size:15px}#board td{font-size:14px}.ch{min-width:62px;padding-inline:5px}}.hd{display:flex;align-items:center;gap:8px 24px;padding:8px max(5vw,16px);max-width:calc(1240px + 10vw);margin:auto;flex-wrap:wrap}
+.logo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}.logo svg{flex:none}.qt td,.qt th,#board td,.ch,.tier b{white-space:nowrap}.qt td:first-child{white-space:normal}.hd{display:flex;align-items:center;gap:8px 24px;padding:8px max(5vw,16px);max-width:calc(1240px + 10vw);margin:auto;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-size:30px}
 nav{display:flex;gap:4px;order:0;flex:1}nav a{flex:none;color:inherit;text-decoration:none;font-weight:500;padding:9px 12px;white-space:nowrap;border-radius:6px}nav a:hover{background:var(--panel)}
 @media(max-width:820px){.hd .sec{margin-inline-start:auto}nav{order:3;flex:1 0 100%}nav a{padding-inline:10px}}
@@ -147,6 +147,7 @@ footer{background:var(--nk);color:#fff;padding-bottom:110px!important}.fg{displa
 <footer class="band"><div class="in fg"><div><p class="d" style="font-size:40px" data-brand>نقلة</p><p>توريد مواد غذائية بالجملة للتجار والمحلات والمطاعم.</p></div><div><h3>روابط</h3><a href="#goods">الأصناف</a><br><a href="#order">الطلبية</a><br><a href="#account">حساب تاجر</a></div><div><h3>المخزن</h3><p>السبت للخميس، 8 الصبح لـ 6 المغرب</p><a data-t="footer" href="https://wa.me/201009079976" target="_blank" rel="noopener">واتساب: <bdi dir="ltr">0100 907 9976</bdi></a></div><div><h3>عن الديمو</h3><p>ده نموذج تجريبي: الشركة والأسعار والمواعيد والشروط أمثلة للعرض، مش عرض بيع حقيقي.</p></div></div></footer>
 <a class="dock" href="#order"><span id="d1"></span><span id="d2"></span></a>
 
+<style>@media(max-width:820px){.logo{flex:1 1 0;font-size:25px}.long .logo{font-size:19px;gap:7px}}@media(max-width:600px){.demo p{flex:1 1 100%}.demo button,.demo a{flex:1 1 0;padding-inline:6px;white-space:nowrap}#board td,#board th{padding-inline:3px;font-size:14px}#board td:first-child{font-size:18px}#board .p{font-size:15px}.ch{min-width:58px;padding-inline:4px}}@media(max-width:380px){#board td,#board th{font-size:13px}#board .p{font-size:14px}}</style>
 <script src="data.js"></script>
 <script>{
 const WA='201009079976',wl=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
