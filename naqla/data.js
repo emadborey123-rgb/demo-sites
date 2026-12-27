@@ -22,7 +22,7 @@ const V=[['ربع نقل',1500,450],['جامبو',5000,1200],['نقل 10 طن',1
 
 const T0=Object.fromEntries(P.map(p=>[p.id,p.t.map(x=>[...x])])),C0=Object.fromEntries(P.map(p=>[p.id,p.ch]));
 const SHELF={rice:12,rice2:12,sugar:24,flour:6,lentil:12,fava:12,beans:12,oil:18,fry:12,ghee:18,pasta:24,verm:24,paste:18,tuna:36,tea:24,salt:36},PALLET={s25:40,s50:20,c:80,t:36};
-const DBK='naqla-db-1',BRK='naqla-brand-1',store={get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const DBK='naqla-db-2',BRK='naqla-brand-1',store={get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let DB={price:{},out:{},st:{},orders:[]};
 function loadDB(){DB={price:{},out:{},st:{},orders:[],...store.get(DBK,{})};for(const p of P){const b=+DB.price[p.id],o=T0[p.id],k=b>0?b/o[0][1]:1;p.t=o.map(([m,v],i)=>[m,i?Math.round(v*k):b>0?b:v]);p.ch=k==1?C0[p.id]:Math.round((k-1)*1000)/10;p.out=!!DB.out[p.id]}}
 const saveDB=()=>{store.set(DBK,DB);loadDB()};loadDB();
@@ -35,11 +35,6 @@ function paintBrand(){const[,y,b,r,k]=PAL[BR.c],st=document.documentElement.styl
  st.setProperty('--trim',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='44' height='22'><path d='M0 0L11 11 0 22zM44 0L33 11 44 22z' fill='${r}'/><path d='M22 2l9 9-9 9-9-9z' fill='${y}'/><path d='M22 7l4 4-4 4-4-4z' fill='#fff'/></svg>`)}")`);
  document.documentElement.classList.toggle('long',brand().length>9);document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=brand());const t=document.querySelector('#tk-sign');if(t){t.textContent=brand();t.setAttribute('font-size',signSize(brand()))}}
 const brandLink=(page='')=>{const u=new URL(page||'./',location.href);u.search='';u.hash='';if(BR.n)u.searchParams.set('n',BR.n);if(BR.c)u.searchParams.set('c',BR.c);return u.href};
-// طلبيات تجريبية للوحة: الوقت بيتحسب من دلوقتي
-const totOf=(items,z)=>{let g=0,w=0;for(const[i,q]of Object.entries(items)){const p=by[i];if(!p)continue;g+=T0[i].reduce((a,[m,v])=>q>=m?v:a,T0[i][0][1])*q;w+=p.kg*q}const v=V.find(x=>w<=x[1])||V[3];return{g,w,tot:g+(z?v[2]*Math.ceil(w/v[1])*Z[z][1]:0)}};
-const SEED=[[1045,14,'سوبر ماركت النخيل','المنصورة',{rice:40,sugar:20,oil:60},2,0],[1044,47,'مطعم أبو سالم','طنطا',{fry:30,flour:10,rice2:20},2,0],[1043,96,'أولاد رضوان للتجارة','المنيا',{sugar:100,rice:120,pasta:100},5,1],[1042,150,'هايبر الواحة','مدينة نصر',{tuna:40,paste:80,tea:20,oil:60},1,2],[1041,205,'بقالة الحاج فتحي','شبرا',{pasta:50,verm:25,salt:40,sugar:10},1,3],[1040,260,'فندق المرسى','الإسكندرية',{ghee:60,lentil:30,beans:10,rice:40},3,3]].map(([id,m,who,area,items,z,st])=>({id,at:Date.now()-m*6e4,who,area,items,st,...totOf(items,z)}));
-const orders=()=>[...DB.orders,...SEED].map(o=>({...o,st:DB.st[o.id]??o.st})).sort((a,b)=>b.at-a.at);
-
 // صور الأصناف: Pexels، رخصة مجانية للاستخدام التجاري
 const PH={rice:4187615,rice2:17502263,sugar:11477544,flour:5441094,lentil:14177776,fava:32069318,beans:6585312,oil:5737579,fry:5056853,ghee:20689446,pasta:6287454,verm:36346859,paste:5379435,tuna:12001951,tea:31959376,salt:6690838},CPH={'الكل':8108018,'بقوليات وحبوب':14177776,'سكر ودقيق':5441094,'زيوت وسمن':20689446,'مكرونة ومعلبات':4039526,'شاي وملح':31959376};
 const phUrl=(n,w,h)=>`https://images.pexels.com/photos/${n}/pexels-photo-${n}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${h}`;
