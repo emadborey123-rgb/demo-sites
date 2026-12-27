@@ -39,3 +39,8 @@ const brandLink=(page='')=>{const u=new URL(page||'./',location.href);u.search='
 const totOf=(items,z)=>{let g=0,w=0;for(const[i,q]of Object.entries(items)){const p=by[i];if(!p)continue;g+=T0[i].reduce((a,[m,v])=>q>=m?v:a,T0[i][0][1])*q;w+=p.kg*q}const v=V.find(x=>w<=x[1])||V[3];return{g,w,tot:g+(z?v[2]*Math.ceil(w/v[1])*Z[z][1]:0)}};
 const SEED=[[1045,14,'سوبر ماركت النخيل','المنصورة',{rice:40,sugar:20,oil:60},2,0],[1044,47,'مطعم أبو سالم','طنطا',{fry:30,flour:10,rice2:20},2,0],[1043,96,'أولاد رضوان للتجارة','المنيا',{sugar:100,rice:120,pasta:100},5,1],[1042,150,'هايبر الواحة','مدينة نصر',{tuna:40,paste:80,tea:20,oil:60},1,2],[1041,205,'بقالة الحاج فتحي','شبرا',{pasta:50,verm:25,salt:40,sugar:10},1,3],[1040,260,'فندق المرسى','الإسكندرية',{ghee:60,lentil:30,beans:10,rice:40},3,3]].map(([id,m,who,area,items,z,st])=>({id,at:Date.now()-m*6e4,who,area,items,st,...totOf(items,z)}));
 const orders=()=>[...DB.orders,...SEED].map(o=>({...o,st:DB.st[o.id]??o.st})).sort((a,b)=>b.at-a.at);
+
+// صور الأصناف: Pexels، رخصة مجانية للاستخدام التجاري
+const PH={rice:4187615,rice2:17502263,sugar:11477544,flour:5441094,lentil:14177776,fava:32069318,beans:6585312,oil:5737579,fry:5056853,ghee:20689446,pasta:4039526,verm:36346859,paste:5379435,tuna:12001951,tea:31959376,salt:6690838},CPH={'الكل':8108018,'بقوليات وحبوب':14177776,'سكر ودقيق':5441094,'زيوت وسمن':20689446,'مكرونة ومعلبات':4039526,'شاي وملح':31959376};
+const phUrl=(n,w,h)=>`https://images.pexels.com/photos/${n}/pexels-photo-${n}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${h}`;
+const phImg=(n,w,h,cls='',lazy=1)=>`<img class="${cls}" src="${phUrl(n,w*2,h*2)}" width="${w}" height="${h}" alt="" ${lazy?'loading="lazy"':'decoding="sync"'} onerror="this.remove()">`;
