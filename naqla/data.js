@@ -41,6 +41,6 @@ const SEED=[[1045,14,'سوبر ماركت النخيل','المنصورة',{rice
 const orders=()=>[...DB.orders,...SEED].map(o=>({...o,st:DB.st[o.id]??o.st})).sort((a,b)=>b.at-a.at);
 
 // صور الأصناف: Pexels، رخصة مجانية للاستخدام التجاري
-const PH={rice:4187615,rice2:17502263,sugar:11477544,flour:5441094,lentil:14177776,fava:32069318,beans:6585312,oil:5737579,fry:5056853,ghee:20689446,pasta:4039526,verm:36346859,paste:5379435,tuna:12001951,tea:31959376,salt:6690838},CPH={'الكل':8108018,'بقوليات وحبوب':14177776,'سكر ودقيق':5441094,'زيوت وسمن':20689446,'مكرونة ومعلبات':4039526,'شاي وملح':31959376};
+const PH={rice:4187615,rice2:17502263,sugar:11477544,flour:5441094,lentil:14177776,fava:32069318,beans:6585312,oil:5737579,fry:5056853,ghee:20689446,pasta:6287454,verm:36346859,paste:5379435,tuna:12001951,tea:31959376,salt:6690838},CPH={'الكل':8108018,'بقوليات وحبوب':14177776,'سكر ودقيق':5441094,'زيوت وسمن':20689446,'مكرونة ومعلبات':4039526,'شاي وملح':31959376};
 const phUrl=(n,w,h)=>`https://images.pexels.com/photos/${n}/pexels-photo-${n}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${h}`;
 const phImg=(n,w,h,cls='',lazy=1)=>`<img class="${cls}" src="${phUrl(n,w*2,h*2)}" width="${w}" height="${h}" alt="" ${lazy?'loading="lazy"':'decoding="sync"'} onerror="this.remove()">`;
