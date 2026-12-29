@@ -27,13 +27,20 @@ let DB={price:{},out:{},st:{},orders:[]};
 function loadDB(){DB={price:{},out:{},st:{},orders:[],...store.get(DBK,{})};for(const p of P){const b=+DB.price[p.id],o=T0[p.id],k=b>0?b/o[0][1]:1;p.t=o.map(([m,v],i)=>[m,i?Math.round(v*k):b>0?b:v]);p.ch=k==1?C0[p.id]:Math.round((k-1)*1000)/10;p.out=!!DB.out[p.id]}}
 const saveDB=()=>{store.set(DBK,DB);loadDB()};loadDB();
 // اسم الشركة وألوانها: من الرابط ?n=الاسم&c=رقم اللون، أو من زرار «خلّيه باسم شركتي»
-const PAL=[['أصفر وأزرق','#fbbd1c','#1b3aa6','#d3231c','#131d4f'],['أخضر','#a5d86e','#14532d','#c8420c','#10331f'],['سماوي','#8fd0f5','#0b3b82','#d92d23','#0b2550'],['برتقالي','#ff9f55','#5b1e6b','#c0194a','#3a1145']];
+const PAL=[['أصفر وأزرق','#fbbd1c','#0d3f8f','#d3101f','#01245a'],['أخضر','#a5d86e','#14532d','#c8420c','#10331f'],['سماوي','#8fd0f5','#0b3b82','#d92d23','#0b2550'],['برتقالي','#ff9f55','#5b1e6b','#c0194a','#3a1145']];
 const MARK='نقلة';let BR={n:'',c:0,...store.get(BRK,{})};
 {const q=new URLSearchParams(location.search),n=q.get('n'),c=q.get('c');if(n!==null||c!==null){if(n!==null)BR.n=n.trim().slice(0,28);if(c!==null)BR.c=PAL[+c]?+c:0;store.set(BRK,BR)}BR.c=PAL[BR.c]?BR.c:0;BR.n=String(BR.n||'')}
-const brand=()=>BR.n||MARK,signSize=n=>Math.min(22,Math.floor(210/Math.max(6,n.length)));
-function paintBrand(){const[,y,b,r,k]=PAL[BR.c],st=document.documentElement.style;st.setProperty('--yel',y);st.setProperty('--blu',b);st.setProperty('--red',r);st.setProperty('--nk',k);
+const brand=()=>BR.n||MARK;
+// الاسم على العربية والمخزن: سطر أو سطرين، وبيتقاس عشان يملى المساحة
+function signs(){document.querySelectorAll('.tksg').forEach(e=>{const n=brand(),w=n.split(' '),W=+e.dataset.w,H=+e.dataset.h;let L=[n];
+ if(n.length>7&&w.length>1){let b=1,m=1e9;for(let i=1;i<w.length;i++){const k=Math.max(w.slice(0,i).join(' ').length,w.slice(i).join(' ').length);if(k<m){m=k;b=i}}L=[w.slice(0,b).join(' '),w.slice(b).join(' ')]}
+ e.setAttribute('text-anchor','middle');e.setAttribute('direction','rtl');e.setAttribute('font-family','Lalezar,Tahoma');e.setAttribute('font-size',100);e.innerHTML='';
+ const T=L.map(x=>{const t=document.createElementNS('http://www.w3.org/2000/svg','tspan');t.textContent=x;t.setAttribute('x',0);e.append(t);return t});
+ const mw=Math.max(...T.map(t=>t.getComputedTextLength()))||100,z=Math.min(100*W/mw,H/(L.length>1?1.75:.95));e.setAttribute('font-size',z);T.forEach((t,i)=>t.setAttribute('y',z*(L.length>1?(i?.78:-.12):.3)))})}
+document.fonts?.ready.then(()=>signs());document.fonts?.load('40px Lalezar','نقلة').then(()=>signs()).catch(()=>{});
+function paintBrand(){const[,y,b,r,k]=PAL[BR.c],st=document.documentElement.style;st.setProperty('--yel',y);st.setProperty('--blu',b);st.setProperty('--red',r);st.setProperty('--nk',k);st.setProperty('--nv',BR.c?k:'#01245a');st.setProperty('--sgn',BR.c?b:'#12386f');document.documentElement.classList.toggle('c0',!BR.c);
  st.setProperty('--trim',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='44' height='22'><path d='M0 0L11 11 0 22zM44 0L33 11 44 22z' fill='${r}'/><path d='M22 2l9 9-9 9-9-9z' fill='${y}'/><path d='M22 7l4 4-4 4-4-4z' fill='#fff'/></svg>`)}")`);
- document.documentElement.classList.toggle('long',brand().length>9);document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=brand());const t=document.querySelector('#tk-sign');if(t){t.textContent=brand();t.setAttribute('font-size',signSize(brand()))}}
+ document.documentElement.classList.toggle('long',brand().length>9);document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=brand());signs()}
 const brandLink=(page='')=>{const u=new URL(page||'./',location.href);u.search='';u.hash='';if(BR.n)u.searchParams.set('n',BR.n);if(BR.c)u.searchParams.set('c',BR.c);return u.href};
 // صور الأصناف: Pexels، رخصة مجانية للاستخدام التجاري
 const PH={rice:4187615,rice2:17502263,sugar:11477544,flour:5441094,lentil:14177776,fava:32069318,beans:6585312,oil:5737579,fry:5056853,ghee:20689446,pasta:6287454,verm:36346859,paste:5379435,tuna:12001951,tea:31959376,salt:6690838},CPH={'الكل':8108018,'بقوليات وحبوب':14177776,'سكر ودقيق':5441094,'زيوت وسمن':20689446,'مكرونة ومعلبات':4039526,'شاي وملح':31959376};
