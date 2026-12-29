@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>نقلة للجملة الغذائية</title>
-<link rel="preload" as="image" href="hero-cab.webp">
+
 <meta name="description" content="اختار الأصناف وشوف العربية بتتحمّل والسعر بينزل كل ما الكمية تزيد، واستلم عرض السعر على طول.">
 <meta name="theme-color" content="#014d97">
 <meta property="og:title" content="مواد غذائية بالجملة للتجار">
@@ -52,7 +52,7 @@ nav{display:flex;gap:4px;order:0;flex:1}nav a{flex:none;color:inherit;text-decor
 .scene{grid-area:s;position:relative;z-index:3;pointer-events:none;--ct:775px;--rt:1100px}.bgx{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#0053a0,#0167b4 24%,#2787d1 48%,#6fafe5 66%,#bed9f3 80%)}
 .bgx>*{position:absolute}.cl{width:46%;left:8%;top:7%;animation:cl 46s linear infinite alternate}.cl.b{width:30%;left:58%;top:22%;animation-duration:60s;animation-direction:alternate-reverse;opacity:.8}@keyframes cl{from{translate:-22% 0}to{translate:32% 0}}
 .city,.road{right:0;will-change:transform}.city{left:calc(-1*var(--ct));bottom:22%;height:200px;background:url(hero-city.webp) 0 0/var(--ct) 100% repeat-x}.road{left:calc(-1*var(--rt));bottom:0;height:22%;background:linear-gradient(#0000 40%,#01245a90),url(hero-road.webp) 0 0/var(--rt) 100% repeat-x}
-.tkp{position:absolute;left:3.5%;right:7%;bottom:8.5%;aspect-ratio:880/500}#tk{will-change:transform}#tk svg,#tk img,#bodyg,.scene svg.fl{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible}
+.tkp{position:absolute;left:3.5%;right:7%;bottom:8.5%;aspect-ratio:880/420}#tk{will-change:transform}#tk svg,.scene svg.fl{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible}
 .edge{top:0;bottom:0;right:-1px;height:100%;width:clamp(60px,9%,110px);max-width:none}
 .ld{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;max-width:470px}.ld button{background:#fff;color:var(--nk);padding:5px 8px;gap:8px;justify-content:flex-start;min-height:52px;text-align:start;line-height:1.3}.ld button:hover{background:var(--yel)}.ld button:active{transform:scale(.97)}
 .ld i{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;background:#d9e2f0}.ld i img{width:100%;height:100%;object-fit:cover;display:block}.ld #h-clr{background:none;color:#fff;border:2px solid #ffffff80;justify-content:center}.ld #h-clr:hover{background:#ffffff20}
@@ -184,39 +184,34 @@ function pic(p){const c=p.c,n=p.s,z=n.length>6?30:n.length>4?38:50,w=p.pk.split(
 // العربية: مشهد ثابت بيتحرك، والحمولة بتتحدّث لوحدها
 // الحركة شغالة دايمًا بطلب صاحب الموقع، وزرار «وقّف الحركة» للي مش عايزها
 let calm=false;try{calm=localStorage.getItem('naqla-still')=='1'}catch{}
-// الهيرو: العربية من صورة، وجنب الصندوق مفتوح والحمولة بتترص جواه بالمنظور
-const C=10,NS=40,RIM=[[326,425,23,39],[537,433,16,34],[771,434,10.5,32],[809,434,10,30]];
-const Q=[[432,122],[848,277],[848,381],[432,335]];
-const HM=(()=>{const[[a,b],[c,d],[e,f],[g,h]]=Q,x=a-c+e-g,y=b-d+f-h,p=c-e,q=g-e,r=d-f,s=h-f,D=p*s-q*r,G=(x*s-q*y)/D,H=(p*y-x*r)/D;return(u,v)=>{const w=G*u+H*v+1;return[((c-a+G*c)*u+(g-a+H*g)*v+a)/w,((d-b+G*d)*u+(h-b+H*h)*v+b)/w]}})();
-const pt=(u,v)=>HM(u,v).map(n=>n.toFixed(1)).join(' '),quad=(u,v,U,V)=>`M${pt(u,v)}L${pt(U,v)}L${pt(U,V)}L${pt(u,V)}z`;
-const cell=i=>{const u=.012+i%C*.0976,v=.955-((i/C|0)+1)*.222;return[u,v,u+.0976,v+.222]};
-const art=p=>{const n=p.s,z=n.length>5?21:n.length>3?27:36;return(p.k=='s'?`<path d="M8 10Q50 3 92 10Q102 52 92 95Q50 101 8 95Q-2 52 8 10z" fill="#f8f3e4"/><path d="M3 34Q50 40 97 34Q99 54 97 76Q50 82 3 76Q1 54 3 34z" fill="${p.c}"/><path d="M12 16Q50 10 88 16" fill="none" stroke="${p.c}" stroke-width="3" stroke-dasharray="6 4"/><path d="M8 10Q50 3 92 10Q102 52 92 95Q50 101 8 95Q-2 52 8 10z" fill="url(#pl)"/>`:`<path d="M1 3h98v95H1z" fill="${p.k=='t'?'#dfe5f0':'#d6a669'}"/><path d="M42 3h16v95H42z" fill="#fff" opacity=".28"/><path d="M1 32h98v46H1z" fill="${p.c}"/><path d="M1 3h98v95H1z" fill="url(#bx)"/><path d="M1 3h98v95H1z" fill="none" stroke="#0003" stroke-width="2"/>`)+`<text x="50" y="${z>30?67:64}" font-size="${z}" fill="#fff" text-anchor="middle" font-family="Lalezar,Tahoma">${n}</text>`};
-const piece=(p,i)=>{const[u,v,U,V]=cell(i),a=HM(u,v),b=HM(U,v),c=HM(u,V),d=HM(U,V),f=n=>n.toFixed(4);return`<g transform="matrix(${f((b[0]-a[0]+d[0]-c[0])/200)} ${f((b[1]-a[1]+d[1]-c[1])/200)} ${f((c[0]-a[0]+d[0]-b[0])/200)} ${f((c[1]-a[1]+d[1]-b[1])/200)} ${f(a[0])} ${f(a[1])})">${art(p)}</g>`};
-function scene(){const post=u=>`<path d="${quad(u,0,u+.012,1)}" fill="#dfe4ec"/><path d="${quad(u+.008,0,u+.012,1)}" fill="#8f9bb0"/>`,ribs=[...Array(19)].map((_,i)=>`<path d="${quad(i/19,0,i/19+.006,1)}" fill="#ffffff12"/>`).join('');
- $('truck').innerHTML=`<div class="bgx"><img class="cl" src="hero-cloud.webp" alt=""><img class="cl b" src="hero-cloud.webp" alt=""><div class="city" id="far"></div><div class="road" id="road"></div>
- <div class="tkp"><div id="tk" role="img" style="position:absolute;inset:0"><div id="bodyg"><img src="hero-cab.webp" alt="" id="cab"><svg viewBox="0 0 880 500" aria-hidden="true"><defs>${RIM.map(([x,y,a,b],i)=>`<clipPath id="rc${i}"><ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}"/></clipPath>`).join('')}<linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0b1424"/><stop offset=".5" stop-color="#25324a"/><stop offset="1" stop-color="#3b475d"/></linearGradient><linearGradient id="hd" x1="0" x2="1"><stop stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient><radialGradient id="hl"><stop stop-color="#fffbe0"/><stop offset=".25" stop-color="#fff3b8" stop-opacity=".7"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></radialGradient></defs>
- <path d="M424 31L854 233L855 385L424 339z" fill="var(--blu)"/><path d="${quad(0,0,1,1)}" fill="url(#in)"/>${ribs}<path d="${quad(0,.955,1,1)}" fill="#8a6a45"/>
- <g id="load"></g>${post(.325)}${post(.655)}<path d="${quad(0,0,1,.07)}" fill="#0006"/>
- <path d="M424 31L854 233V280L424 120z" fill="var(--blu)"/><path d="M424 31L854 233V280L424 120z" fill="url(#hd)"/><path d="M424 116L854 277V281L424 121z" fill="var(--red)"/>
- <g transform="matrix(1 .425 0 1 540 124)"><text class="tksg" data-w="215" data-h="76" fill="#fff"></text></g><g transform="matrix(.36 .16 0 .36 678 189)"><path d="M0-66L39 0 0 66-39 0z" fill="#3f9be6"/><path d="M0-48L28 0 0 48-28 0z" fill="#fff"/><path d="M0-32L19 0 0 32-19 0z" fill="var(--red)"/></g>
- ${RIM.map(([x,y,a,b],i)=>`<g clip-path="url(#rc${i})"><g transform="translate(${x} ${y}) scale(${a/b} 1)"><g class="wh"><g transform="scale(${b/a} 1) translate(${-x} ${-y})"><image href="hero-cab.webp" width="880" height="500"/></g></g></g></g>`).join('')}
- <g id="lamp" opacity="0"><ellipse cx="190" cy="358" rx="62" ry="48" fill="url(#hl)"/><ellipse cx="50" cy="350" rx="46" ry="40" fill="url(#hl)"/></g></svg></div></div></div>
+// الهيرو: العربية مرسومة، والحمولة بتترص فوقها، والطريق بيجري تحتها
+const C=10,NS=40,WX=[140,650,746];
+const piece=(p,i)=>{const x=262+i%C*59,y=300-((i/C|0)+1)*43;return(p.k=='s'?`<path d="M${x+5} ${y+3}Q${x+29} ${y-2} ${x+54} ${y+3}Q${x+60} ${y+21} ${x+54} ${y+41}Q${x+29} ${y+45} ${x+5} ${y+41}Q${x-1} ${y+21} ${x+5} ${y+3}z" fill="#fdfbf3" stroke="#131d4f" stroke-width="1.5"/><path d="M${x+11} ${y+1.5}h37v41h-37z" fill="${p.c}"/>`:`<rect x="${x+1}" y="${y+1}" width="57" height="41" fill="${p.k=='t'?'#d9deea':'#dcae72'}" stroke="#131d4f" stroke-width="1.5"/><path d="M${x+2} ${y+10}h55v23h-55z" fill="${p.c}"/>`)+tx(x+29.5,y+27.5,p.s.length>5?12:p.s.length>3?15:20,p.s)};
+const cell=i=>[262+i%C*59+29.5,300-((i/C|0)+1)*43+21.5];
+function scene(){let dm='',st='';for(let i=0;i<20;i++)dm+=`<path d="M${270+i*30} 304l13 13-13 13-13-13z" fill="${i%2?'#fff':'var(--yel)'}"/>`;
+ for(let i=0;i<=5;i++)st+=`<rect x="${254+i*119}" y="${i%5?210:112}" width="8" height="94" fill="var(--blu)"/>`;
+ const wh=x=>`<g class="wh"><circle cx="${x}" cy="362" r="42" fill="#1a1d2c"/><circle cx="${x}" cy="362" r="24" fill="#e8ebf5"/>${[0,72,144,216,288].map(d=>`<circle cx="${x}" cy="343" r="4" fill="#1a1d2c" transform="rotate(${d} ${x} 362)"/>`).join('')}<circle cx="${x}" cy="362" r="11" fill="var(--red)"/><circle cx="${x}" cy="362" r="4" fill="var(--yel)"/></g>`;
+  $('truck').innerHTML=`<div class="bgx"><img class="cl" src="hero-cloud.webp" alt=""><img class="cl b" src="hero-cloud.webp" alt=""><div class="city" id="far"></div><div class="road" id="road"></div>
+ <div class="tkp"><div id="tk" role="img" style="position:absolute;inset:0"><svg viewBox="0 0 880 420" aria-hidden="true"><defs><radialGradient id="hl"><stop stop-color="#fffbe0"/><stop offset=".25" stop-color="#fff3b8" stop-opacity=".7"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></radialGradient></defs><ellipse cx="450" cy="396" rx="420" ry="7" fill="#0005"/><g id="bodyg"><rect x="254" y="112" width="8" height="190" fill="var(--blu)"/><rect x="849" y="112" width="8" height="190" fill="var(--blu)"/><g id="load"></g>${st}<path d="M254 252h603" stroke="var(--blu)" stroke-width="7"/>
+ <rect x="244" y="300" width="622" height="34" fill="var(--red)"/>${dm}<rect x="244" y="334" width="622" height="14" fill="var(--nk)"/>
+ <path d="M236 346H34q-14 0-14-16V262q0-14 12-20l28-10 26-88q5-16 22-16h128z" fill="var(--red)"/><path d="M196 128h40v218h-40z" fill="color-mix(in srgb,var(--red) 80%,#000)"/><path d="M104 146h76v82H80l20-74q2-8 4-8z" fill="#bfe3f2"/><path d="M112 146h28l-22 82H90z" fill="#e6f6fc"/><path d="M190 140v196" stroke="color-mix(in srgb,var(--red) 66%,#000)" stroke-width="3"/><rect x="160" y="244" width="22" height="7" rx="3" fill="var(--yel)"/>
+ <path d="M20 284h216v18H20z" fill="var(--yel)"/><path d="M50 284l9 9-9 9-9-9zM90 284l9 9-9 9-9-9zM130 284l9 9-9 9-9-9zM170 284l9 9-9 9-9-9zM210 284l9 9-9 9-9-9z" fill="var(--blu)"/><circle cx="34" cy="264" r="11" fill="#fff3c4" stroke="color-mix(in srgb,var(--red) 66%,#000)" stroke-width="3"/><rect x="8" y="322" width="70" height="22" rx="4" fill="#e8ebf5"/><path d="M92 128l10-34h128l8 34z" fill="var(--blu)"/><g transform="translate(166 111)"><text class="tksg" data-w="112" data-h="30" fill="#fff"></text></g></g>${wh(140)}${wh(650)}${wh(746)}<ellipse id="lamp" opacity="0" cx="30" cy="264" rx="60" ry="46" fill="url(#hl)"/></svg></div></div>
  <svg class="edge" viewBox="0 0 100 800" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0H52Q-34 420 78 800H100z" fill="var(--red)"/><path d="M101 0H76Q-8 420 96 800H101z" fill="var(--nv)"/></svg></div>
- <div class="tkp"><svg class="fl" viewBox="0 0 880 500" aria-hidden="true"><defs><linearGradient id="pl"><stop stop-color="#000" stop-opacity=".22"/><stop offset=".22" stop-color="#fff" stop-opacity=".16"/><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient><linearGradient id="bx" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs><g id="falls"></g></svg></div>`;
+ <div class="tkp"><svg class="fl" viewBox="0 0 880 420" aria-hidden="true"><g id="falls"></g></svg></div>`;
  paintBrand()}
 scene();
-let sp=0,goal=1,seen=true,job=0,slots=[],pq=null,pw=0,pg=0,rf=0,dist=0,last=0,CT=775,RT=1100;
+let sp=0,goal=1,seen=true,job=0,slots=[],pq=null,pw=0,pg=0,rf=0,dist=0,last=0,CT=775,RT=1100,SC=1;
 // الطريق والمدينة والعجل بيتحركوا بنفس المسافة، والسرعة بتزيد وتقل بالتدريج
-const wheels=[...document.querySelectorAll('.wh')],size=()=>{const c=getComputedStyle($('truck'));CT=parseFloat(c.getPropertyValue('--ct'));RT=parseFloat(c.getPropertyValue('--rt'))};size();addEventListener('resize',size);
+const wheels=[...document.querySelectorAll('.wh')],size=()=>{const c=getComputedStyle($('truck'));CT=parseFloat(c.getPropertyValue('--ct'));RT=parseFloat(c.getPropertyValue('--rt'));SC=(document.querySelector('.tkp').clientWidth||880)/880};size();addEventListener('resize',size);
 function tick(t){rf=0;const dt=Math.min(50,t-(last||t));last=t;sp+=(goal-sp)*Math.min(1,dt/260);if(Math.abs(goal-sp)<.01)sp=goal;dist+=dt*.3*sp;
  $('road').style.transform=`translateX(${(dist%RT).toFixed(1)}px)`;$('far').style.transform=`translateX(${(dist*.2%CT).toFixed(1)}px)`;
- $('bodyg').style.translate=`0 ${(Math.sin(dist*.045)*.16*sp).toFixed(3)}%`;
- for(const e of wheels)e.setAttribute('transform',`rotate(${(-dist*1.1%360).toFixed(1)})`);
+ $('bodyg').style.translate=`0 ${(Math.sin(dist*.045)*1.2*sp).toFixed(2)}px`;
+ wheels.forEach((e,i)=>e.setAttribute('transform',`rotate(${(-dist/(42*SC)*57.3%360).toFixed(1)} ${WX[i]} 362)`));
  if(seen&&(sp||goal))rf=requestAnimationFrame(tick)}
 function drive(v){goal=calm?0:v;if(!rf&&seen&&(sp||goal)){last=0;rf=requestAnimationFrame(tick)}}
 function flash(){if(!calm)$('lamp').animate([{opacity:0},{opacity:1,offset:.15},{opacity:.1,offset:.4},{opacity:1,offset:.6},{opacity:0}],{duration:900})}
 const enter=()=>{sp=1;$('tk').animate([{transform:'translateX(112%)'},{transform:'none'}],{duration:1900,easing:'cubic-bezier(.15,.7,.3,1)'}).onfinish=flash};
-if(!calm){$('tk').style.visibility='hidden';const m=$('cab');(m.decode?m.decode():Promise.resolve()).catch(()=>{}).then(()=>{$('tk').style.visibility='';enter()})}
+if(!calm)enter();
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;drive(goal)}).observe($('truck'));
 const still=()=>{$('still').textContent=calm?'شغّل الحركة':'وقّف الحركة';document.querySelectorAll('.cl').forEach(e=>e.style.animationPlayState=calm?'paused':'')};still();
 $('still').onclick=()=>{calm=!calm;try{localStorage.setItem('naqla-still',calm?'1':'0')}catch{}still();if(!calm)enter();drive(1)};
@@ -230,18 +225,18 @@ function haul(o){job++;const j=job;$('falls').innerHTML='';const want={};let tot
  const up=pq&&o.L.find(l=>l.q>(pq[l.p.id]||0)),units=up?up.q-(pq[up.p.id]||0):0,was=slots;slots=keep;pq={...S.cart};
  const w0=pw,g0=pg,b0=from;from=null;pw=o.w;pg=o.g;$('tk').setAttribute('aria-label',o.w?`عربية نقل محمّلة ${ton(o.w)} من ${ton(o.cap)}`:'عربية نقل فاضية');$('gz').style.width=Math.min(100,o.w/o.cap*100)+'%';
  const ld=$('load');ld.getAnimations().forEach(a=>a.cancel());
- if(!calm&&seen&&!slots.length&&was.length){ld.animate([{transform:'none',opacity:1},{transform:'translate(190px,60px)',opacity:0}],{duration:480,easing:'ease-in'}).onfinish=()=>{if(j==job)ld.innerHTML=''};count('r1',w0,0,420,ton);count('r3',g0,0,420,egp);return}
+ if(!calm&&seen&&!slots.length&&was.length){ld.animate([{transform:'none',opacity:1},{transform:'translate(260px,-30px)',opacity:0}],{duration:480,easing:'ease-in'}).onfinish=()=>{if(j==job)ld.innerHTML=''};count('r1',w0,0,420,ton);count('r3',g0,0,420,egp);return}
  const N=!calm&&seen&&units?Math.min(units,10):0,k=slots.length-base;
  ld.innerHTML=slots.map((i,n)=>`<g${N&&n>=base?' opacity="0"':''}>${piece(by[i],n)}</g>`).join('');
  if(!N){drive(1);return}
  drive(0);const gap=170,ms=620,wait=260;count('r1',w0,o.w,wait+N*gap+ms,ton);count('r3',g0,o.g,wait+N*gap+ms,egp);
  const R=document.querySelector('.fl').getBoundingClientRect(),z=880/R.width,B=b0?.getBoundingClientRect(),sx=B?(B.left+B.width/2-R.left)*z:760,sy=B?(B.top+B.height/2-R.top)*z:-160;
- for(let i=0;i<N;i++){const at=k?base+Math.min(k-1,Math.floor(i*k/N)):slots.length-1,[u,v,U,V]=cell(at),[cx,cy]=HM((u+U)/2,(v+V)/2),g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=piece(up.p,at);$('falls').append(g);
+ for(let i=0;i<N;i++){const at=k?base+Math.min(k-1,Math.floor(i*k/N)):slots.length-1,[cx,cy]=cell(at),g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=piece(up.p,at);$('falls').append(g);
   const dx=sx-cx,dy=sy-cy,F=[];g.style.cssText=`opacity:0;transform-origin:${cx}px ${cy}px`;
   for(let n=0;n<=14;n++){const q=n/14,r=1-q,lift=-Math.sin(Math.PI*q)*(B&&dy>250?40:110);F.push({transform:`translate(${(dx*r).toFixed(1)}px,${(dy*r+lift).toFixed(1)}px) rotate(${((i%2?1:-1)*r*q*60).toFixed(1)}deg) scale(${(1+Math.sin(Math.PI*q)*.7).toFixed(3)})`,opacity:n?1:.2})}
   g.animate(F,{duration:ms,delay:wait+i*gap,easing:'cubic-bezier(.4,.1,.7,1)'}).onfinish=()=>{g.remove();if(j!=job)return;
    if(k)for(let n=base;n<=at;n++)ld.children[n]?.removeAttribute('opacity');
-   $('bodyg').animate([{transform:'none'},{transform:'translateY(.8%)'},{transform:'translateY(-.2%)'},{transform:'none'}],{duration:200});if(i==N-1){flash();setTimeout(()=>j==job&&drive(1),700)}}}}
+   $('bodyg').animate([{transform:'none'},{transform:'translateY(5px)'},{transform:'translateY(-1px)'},{transform:'none'}],{duration:200});if(i==N-1){flash();setTimeout(()=>j==job&&drive(1),700)}}}}
 // الصنف بيطير من الكارت للطلبية
 function fly(id){const svg=document.querySelector(`#c-${id} .pic svg`);if(calm||!svg)return;const a=svg.getBoundingClientRect(),dk=document.querySelector('.dock'),t=getComputedStyle(dk).display=='none'?document.querySelector('.hd .sec'):dk,b=t.getBoundingClientRect(),c=svg.cloneNode(true);
  c.setAttribute('class','fly');c.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;document.body.append(c);
