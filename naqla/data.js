@@ -58,3 +58,5 @@ const PH={rice:4187615,rice2:17502263,sugar:11477544,flour:5441094,lentil:141777
 const PHX={8614469:'&crop=focalpoint&fp-x=.86&fp-y=.5&fp-z=2.1',5618033:'&crop=focalpoint&fp-x=.2&fp-y=.55&fp-z=1.8'};
 const phUrl=(n,w,h)=>typeof n=='string'?n:`https://images.pexels.com/photos/${n}/pexels-photo-${n}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${w}&h=${h}${PHX[n]||''}`;
 const phImg=(n,w,h,cls='',lazy=1)=>`<img class="${cls}" src="${phUrl(n,w*2,h*2)}" width="${w}" height="${h}" alt="" ${lazy?'loading="lazy"':'decoding="sync"'} onerror="this.remove()">`;
+// أكواد الخصم: pct نسبة من البضاعة، max أقصى خصم بالجنيه، ship نقل مجاني، min أقل قيمة بضاعة
+const COUPONS={GOMLA5:{t:'خصم 5% على البضاعة',pct:5,min:20000},TAJER10:{t:'خصم 10% لحد 10,000 ج',pct:10,max:10000,min:100000},NAQL:{t:'النقل علينا',ship:1,min:50000}};
